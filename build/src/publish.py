@@ -228,10 +228,19 @@ def push_card_verified(root: str, repo: str, tag: str, token: str | None = None)
     for name in png_names:
         rel = f"assets/{name}"
         if rel in remote_files:
-            _retry(lambda rel=rel: api.delete_file(path_in_repo=rel, repo_id=repo,
-                                                   repo_type="dataset",
-                                                   commit_message=f"remove LFS pointer {rel} (re-upload as blob)"),
-                   f"delete {rel}", attempts=4)
+            try:
+                _retry(lambda rel=rel: api.delete_file(path_in_repo=rel, repo_id=repo,
+                                                       repo_type="dataset",
+                                                       commit_message=f"remove LFS pointer {rel} (re-upload as blob)"),
+                       f"delete {rel}", attempts=2)
+            except Exception as e:  # noqa: BLE001
+                # idempotency: 404 "entry not found" (already deleted in a prior
+                # pass / listing lag) is fine — the asset upload below OVERWRITES
+                # whatever sits at the path, pointer or blob (live 2026-12-27:
+                # a stale listing made delete fail after 4 attempts and killed
+                # card-publish mid-way through run 52101713374)
+                print(f"  note: delete of {rel} skipped ({type(e).__name__}); "
+                      f"the upload below overwrites it")
 
     # 3. standard card files + fresh uploads of the images (now as blobs).
     for f in CARD_FILES:
