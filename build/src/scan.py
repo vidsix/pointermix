@@ -4,13 +4,31 @@ CLI (invoked by build/workflows):
   plan mode   : python scan.py --plan pass0_manifest.json [--matrix-out matrix.json]
   chunk mode  : python scan.py --slice-chunk "<slice>#<source>#<NNN>" \
                           --plan-file pass1_plan.json --out pass1/
+  smoke mode  : python scan.py --smoke   (one shard per representative source; prints IO stats)
 
-Per chunk: open the source shards listed in the plan, read ONLY the policy columns
-(leaf projection for stack-v3 nested fields), write a chunk parquet artifact PLUS a
-sidecar <chunk>_shards.json (per-shard n_rows / row_group_sizes / bytes taken from
-the parquet metadata itself — free at read time) that pass-2 emit consumes as the
-authoritative shard manifest. POP_ONLY=true restricts stack-v3 scanning to stars>=5
-repos (halves streamed bytes). Text/content columns are NEVER projected.
+IO design (v2, 2026-12-27 rewrite — the original fsspec path issued thousands of
+tiny serial HTTP range GETs per shard into HF request-throttling; one real chunk
+took 98 minutes). Now each shard is read through HTTPRangeFile:
+
+  1. resolve the /resolve/ -> CDN redirect ONCE (one 1-byte range GET also
+     yields the total size from Content-Range; no separate HEAD),
+  2. pq.ParquetFile opens the file-like lazily: 2 GETs pull the footer,
+  3. the parquet metadata is used to compute the exact byte ranges of the
+     projected column chunks (text/content columns are never touched),
+  4. ranges are coalesced (gaps <= 256 KiB merged) and fetched CONCURRENTLY
+     (16 workers, per-thread sessions, Retry-After-aware backoff, redirect
+     re-resolution on 403) into a sparse temp file,
+  5. pf.read(columns=...) then serves entirely from the local temp file.
+
+Any read the prefetch did not cover falls back to a lazy single-range GET
+(correctness is guaranteed even if the prefetch plan misses a page; it just
+costs one request). Per-shard stats (n GETs, bytes fetched, wall time) go to
+stderr; stdout stays pure JSON in chunk mode.
+
+POP_ONLY=true restricts stack-v3 scanning to stars>=5 repos (halves streamed
+bytes). The chunk sidecar <chunk>_shards.json (per-shard n_rows / row_group
+sizes / bytes taken from the parquet metadata itself) remains the authoritative
+shard manifest consumed by pass-2 emit.
 """
 
 from __future__ import annotations
@@ -18,10 +36,16 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import queue
 import sys
+import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+import requests
 
 PROJECTION = {
     "web_quality": ["id", "url", "int_score", "score", "language_score", "token_count"],
@@ -42,6 +66,243 @@ PROJECTION = {
 CHUNK_BYTES = 40 * 1024**3 // 10   # ~40 min of streaming per chunk by default
 MAX_MATRIX_JOBS = 240              # GitHub Actions caps job matrices at 256 -> keep headroom
 
+_COALESCE_GAP = 256 * 1024          # merge prefetched ranges separated by <= 256 KiB
+_FETCH_WORKERS = 16                 # concurrent range GETs during prefetch
+_UA = "pointermix-scan/2.0 (+github-actions)"
+
+
+# --------------------------------------------------------------------------- #
+# HTTP range file: redirect-resolved, retry-hardened, temp-file-backed
+# --------------------------------------------------------------------------- #
+
+_local = threading.local()
+
+
+def _session() -> requests.Session:
+    s = getattr(_local, "s", None)
+    if s is None:
+        s = requests.Session()
+        h = {"User-Agent": _UA}
+        tok = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
+        if tok:
+            h["Authorization"] = f"Bearer {tok}"
+        s.headers.update(h)
+        _local.s = s
+    return s
+
+
+class HTTPRangeFile:
+    """File-like over an HTTP URL with batched prefetch into a sparse temp file.
+
+    Reads served from the temp file; anything not prefetched triggers one lazy
+    range GET. 429s honor Retry-After; 403 re-resolves the signed CDN URL once.
+    """
+
+    def __init__(self, url: str):
+        self._src = url
+        self._url = url
+        self._resolve()
+        self.gets = 0
+        self.bytes_fetched = 0
+        self._spans: list[tuple[int, int]] = []   # sorted, disjoint, covered spans
+        self._lock = threading.Lock()
+        self._closed = False
+        self._pos = 0
+        fd, path = tempfile.mkstemp(prefix="pmx_", suffix=".part")
+        self._fd = fd
+        self._tmp = path
+
+    # -- network ------------------------------------------------------------
+    def _resolve(self):
+        """One 1-byte range GET: follows the redirect, yields size + final URL."""
+        r = _request_with_retry(
+            lambda: _session().get(self._src, headers={"Range": "bytes=0-0"},
+                                   timeout=60, allow_redirects=True))
+        cr = r.headers.get("Content-Range", "")
+        if r.status_code == 206 and "/" in cr:
+            self._size = int(cr.rsplit("/", 1)[1])
+        else:
+            self._size = int(r.headers.get("Content-Length", len(r.content)))
+        self._url = r.url
+
+    def _fetch(self, start: int, end: int) -> bytes:
+        """GET [start, end) with retries; writes into the temp file + span list."""
+        end = min(end, self._size)
+        if start >= end:
+            return b""
+        url_state = {"url": self._url}
+        def do():
+            r = _session().get(url_state["url"], headers={"Range": f"bytes={start}-{end - 1}"},
+                               timeout=180, allow_redirects=True)
+            if r.status_code == 403:
+                self._resolve()
+                url_state["url"] = self._url
+                raise _Retry()
+            if r.status_code >= 500 or r.status_code == 429:
+                raise _Retry(r.headers.get("Retry-After"))
+            if r.status_code not in (200, 206):
+                raise RuntimeError(f"HTTP {r.status_code} for range {start}-{end}")
+            if r.status_code == 200:            # server ignored Range: slice
+                body = r.content[start:end]
+            else:
+                want = end - start
+                body = r.content
+                if len(body) < want:
+                    raise RuntimeError(f"short read {len(body)} < {want} at {start}")
+            return body
+        body = _retry_call(do, what=f"range {start}-{end}")
+        with self._lock:
+            os.pwrite(self._fd, body, start)
+            self._spans = _merge_span(self._spans, start, end)
+            self.gets += 1
+            self.bytes_fetched += len(body)
+        return body
+
+    def prefetch(self, ranges: list[tuple[int, int]], workers: int = _FETCH_WORKERS) -> None:
+        """Coalesce ranges and fetch them concurrently."""
+        spans = _coalesce([(s, e) for s, e in ranges if e > s], gap=_COALESCE_GAP)
+        if not spans:
+            return
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            list(ex.map(lambda se: self._fetch(*se), spans))
+        print(f"  prefetch: {len(spans)} GETs, "
+              f"{self.bytes_fetched / 1e6:.1f} MB, {time.time() - t0:.1f}s",
+              file=sys.stderr, flush=True)
+
+    # -- file protocol ------------------------------------------------------
+    def _read_at(self, start: int, length: int) -> bytes:
+        end = min(start + length, self._size)
+        if start >= end:
+            return b""
+        if not _covered(self._spans, start, end):
+            self._fetch(start, end)
+        return os.pread(self._fd, end - start, start)
+
+    def read(self, size: int = -1) -> bytes:
+        if self._closed:
+            raise ValueError("read of closed file")
+        if size is None or size < 0:
+            size = self._size - self._pos
+        size = max(0, min(size, self._size - self._pos))
+        data = self._read_at(self._pos, size)
+        self._pos += size
+        return data
+
+    read1 = read
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        if whence == 0:
+            self._pos = offset
+        elif whence == 1:
+            self._pos += offset
+        elif whence == 2:
+            self._pos = self._size + offset
+        else:
+            raise ValueError(f"bad whence {whence}")
+        return self._pos
+
+    def tell(self) -> int:
+        return self._pos
+
+    def seekable(self) -> bool:
+        return True
+
+    def readable(self) -> bool:
+        return True
+
+    def writable(self) -> bool:
+        return False
+
+    @property
+    def closed(self) -> bool:
+        return self._closed
+
+    def close(self) -> None:
+        if not self._closed:
+            self._closed = True
+            try:
+                os.close(self._fd)
+                os.remove(self._tmp)
+            except OSError:
+                pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+
+class _Retry(Exception):
+    def __init__(self, retry_after=None):
+        super().__init__(retry_after)
+        self.retry_after = retry_after
+
+
+def _request_with_retry(fn, tries: int = 10):
+    last = None
+    for i in range(tries):
+        try:
+            return fn()
+        except _Retry as e:
+            ra = e.retry_after
+            wait = max(2.0 * (2 ** min(i, 5)), 5.0)
+            if ra:
+                try:
+                    wait = max(wait, float(ra))
+                except (TypeError, ValueError):
+                    pass
+            time.sleep(wait)
+        except requests.RequestException as e:   # timeouts / conn resets
+            last = e
+            time.sleep(min(2.0 * (2 ** min(i, 5)), 60.0))
+    raise RuntimeError(f"exhausted {tries} retries: {last or 'HTTP 429/5xx'}")
+
+
+def _retry_call(fn, what: str):
+    return _request_with_retry(fn)
+
+
+def _covered(spans: list[tuple[int, int]], start: int, end: int) -> bool:
+    import bisect
+    i = bisect.bisect_right(spans, (start, float("inf"))) - 1
+    if i < 0:
+        return False
+    s, e = spans[i]
+    return s <= start and end <= e
+
+
+def _merge_span(spans: list[tuple[int, int]], start: int, end: int) -> list[tuple[int, int]]:
+    """Insert [start, end) into the sorted disjoint span list."""
+    import bisect
+    spans = list(spans)
+    bisect.insort(spans, (start, end))
+    out = [spans[0]]
+    for s, e in spans[1:]:
+        ls, le = out[-1]
+        if s <= le:
+            out[-1] = (ls, max(le, e))
+        else:
+            out.append((s, e))
+    return out
+
+
+def _coalesce(ranges: list[tuple[int, int]], gap: int) -> list[tuple[int, int]]:
+    """Sort ranges and merge pairs separated by <= gap bytes."""
+    rs = sorted((s, e) for s, e in ranges if e > s)
+    out: list[tuple[int, int]] = []
+    for s, e in rs:
+        if out and s - out[-1][1] <= gap:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# scanning
+# --------------------------------------------------------------------------- #
 
 def _pack_repo(repo: str, shards: list[tuple[str, int]], target_bytes: int,
                max_chunks: int) -> list[dict]:
@@ -118,38 +379,118 @@ def _slug(repo: str) -> str:
     return repo.split("/")[-1].replace("-", "_").replace(".", "_").lower()
 
 
+def _column_ranges(md, avail: set[str]) -> list[tuple[int, int]]:
+    """Byte ranges of every column chunk whose top-level field is projected."""
+    ranges = []
+    for rg in range(md.num_row_groups):
+        rg_md = md.row_group(rg)
+        for ci in range(rg_md.num_columns):
+            col = rg_md.column(ci)
+            root = col.path_in_schema.split(".")[0]
+            if root not in avail:
+                continue
+            offs = [col.file_offset]
+            if col.dictionary_page_offset is not None:
+                offs.append(col.dictionary_page_offset)
+            if col.data_page_offset is not None:
+                offs.append(col.data_page_offset)
+            start = min(o for o in offs if o is not None)
+            end = max(start, col.file_offset) + col.total_compressed_size
+            ranges.append((start, end))
+    return ranges
+
+
+def _shard_url(repo: str, path: str) -> str:
+    return f"https://huggingface.co/datasets/{repo}/resolve/main/{path}"
+
+
 def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
                out_path: str, pop_only: bool = False) -> dict:
     """Column-projection scan of one chunk; writes chunk parquet + shard sidecar."""
     cols = PROJECTION[projection]
     tables, sidecar = [], []
     n_rows = 0
+    t_start = time.time()
     for p in shard_paths:
-        pf = pq.ParquetFile(f"hf://datasets/{source_repo}/{p}")
-        avail = [c for c in cols if c in pf.schema_arrow.names]
-        md = pf.metadata
-        sidecar.append({"shard_path": p, "n_rows": md.num_rows,
-                        "row_group_sizes": [md.row_group(i).num_rows
-                                            for i in range(md.num_row_groups)],
-                        "bytes": int(pf.file_size if hasattr(pf, "file_size") else 0)})
-        tbl = pf.read(columns=avail)
-        if pop_only and projection == "stack-v3":
-            import pyarrow.compute as pc
-            stars = tbl.column("github_metadata").field("stars") \
-                if "github_metadata" in tbl.column_names else None
-            if stars is not None:
-                tbl = tbl.filter(pc.greater(pc.fill_null(stars, 0), 5))
-        n_rows += tbl.num_rows
-        tables.append(tbl)
+        t0 = time.time()
+        f = HTTPRangeFile(_shard_url(source_repo, p))
+        try:
+            pf = pq.ParquetFile(f)
+            avail = [c for c in cols if c in pf.schema_arrow.names]
+            md = pf.metadata
+            sidecar.append({"shard_path": p, "n_rows": md.num_rows,
+                            "row_group_sizes": [md.row_group(i).num_rows
+                                                for i in range(md.num_row_groups)],
+                            "bytes": f._size})
+            f.prefetch(_column_ranges(md, set(avail)))
+            tbl = pf.read(columns=avail)
+            if pop_only and projection == "stack-v3":
+                import pyarrow.compute as pc
+                stars = tbl.column("github_metadata").field("stars") \
+                    if "github_metadata" in tbl.column_names else None
+                if stars is not None:
+                    tbl = tbl.filter(pc.greater(pc.fill_null(stars, 0), 5))
+            n_rows += tbl.num_rows
+            tables.append(tbl)
+            print(f"  shard {p.split('/')[-1][:60]:60s} rows={md.num_rows:>9,} "
+                  f"GETs={f.gets:>4} MB={f.bytes_fetched / 1e6:7.1f} "
+                  f"t={time.time() - t0:6.1f}s", file=sys.stderr, flush=True)
+        finally:
+            f.close()
     out = pa.concat_tables(tables) if len(tables) > 1 else tables[0]
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     pq.write_table(out, out_path)
     sc_path = out_path.replace(".parquet", "_shards.json")
-    with open(sc_path, "w") as f:
+    with open(sc_path, "w") as fo:
         json.dump({"source": source_repo, "projection": projection, "shards": sidecar,
-                   "rows_read": n_rows}, f, indent=1)
+                   "rows_read": n_rows}, fo, indent=1)
+    print(f"chunk done in {time.time() - t_start:.1f}s "
+          f"({len(shard_paths)} shards, {n_rows:,} rows)", file=sys.stderr)
     return {"out": out_path, "rows": int(n_rows), "projection": projection,
             "sidecar": sc_path}
+
+
+SMOKE_REPOS = [
+    ("HuggingFaceFW/fineweb-edu", "web_quality"),
+    ("HuggingFaceFW/fineweb-2", "fineweb-2"),
+    ("HuggingFaceCode/stack-v3-train", "stack-v3"),
+    ("HuggingFaceFW/finepdfs", "pdfs"),
+]
+
+
+def smoke() -> int:
+    """One shard per representative source through the new IO path."""
+    from huggingface_hub import HfApi
+    api = HfApi(token=os.environ.get("HF_TOKEN"))
+    failures = 0
+    for repo, proj in SMOKE_REPOS:
+        try:
+            files = [p for p in api.list_repo_files(repo_id=repo, repo_type="dataset")
+                     if p.endswith(".parquet")]
+            if not files:
+                print(f"SMOKE {repo}: NO PARQUET FILES FOUND", file=sys.stderr)
+                failures += 1
+                continue
+            shard = sorted(files)[0]
+            t0 = time.time()
+            f = HTTPRangeFile(_shard_url(repo, shard))
+            pf = pq.ParquetFile(f)
+            cols = PROJECTION[proj]
+            avail = [c for c in cols if c in pf.schema_arrow.names]
+            md = pf.metadata
+            f.prefetch(_column_ranges(md, set(avail)))
+            tbl = pf.read(columns=avail)
+            rows = tbl.num_rows
+            f.close()
+            print(f"SMOKE OK {repo}: shard={shard.split('/')[-1][:48]} rows={rows:,} "
+                  f"cols={avail} GETs={f.gets} MB={f.bytes_fetched / 1e6:.1f} "
+                  f"t={time.time() - t0:.1f}s", file=sys.stderr, flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"SMOKE FAIL {repo}: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+            failures += 1
+    print(f"SMOKE RESULT: {'ALL OK' if failures == 0 else f'{failures} FAILURES'}",
+          file=sys.stderr)
+    return 1 if failures else 0
 
 
 def main() -> None:
@@ -159,7 +500,11 @@ def main() -> None:
     ap.add_argument("--slice-chunk", default=None, help="chunk id from the plan")
     ap.add_argument("--plan-file", default="pass1_plan.json", help="plan file (chunk mode)")
     ap.add_argument("--out", default="pass1/", help="output dir for chunk artifacts")
+    ap.add_argument("--smoke", action="store_true", help="one-shard live IO validation")
     a = ap.parse_args()
+
+    if a.smoke:
+        raise SystemExit(smoke())
 
     if a.plan:
         ids = plan_chunks(a.plan)
@@ -170,7 +515,7 @@ def main() -> None:
         return
 
     if not a.slice_chunk:
-        ap.error("either --plan or --slice-chunk is required")
+        ap.error("either --plan, --smoke or --slice-chunk is required")
 
     with open(a.plan_file) as f:
         plan = json.load(f)
