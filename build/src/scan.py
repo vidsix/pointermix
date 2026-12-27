@@ -36,7 +36,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import queue
+import random
+import re
 import sys
 import tempfile
 import threading
@@ -67,8 +68,28 @@ CHUNK_BYTES = 40 * 1024**3 // 10   # ~40 min of streaming per chunk by default
 MAX_MATRIX_JOBS = 240              # GitHub Actions caps job matrices at 256 -> keep headroom
 
 _COALESCE_GAP = 256 * 1024          # merge prefetched ranges separated by <= 256 KiB
-_FETCH_WORKERS = 16                 # concurrent range GETs during prefetch
+_FETCH_WORKERS = 8                  # concurrent range GETs during prefetch (8: gentle
+                                    # on HF request throttling; 16 burst-caused a
+                                    # ~10-min 429 storm per job at fleet cold-start)
+_PACE_MIN = 0.05                   # min seconds between GET launches per job (20/s)
+_RETRIES = 15                      # wide curve: ride out runner-side 429 storms
+_RETRY_CAP = 120.0                 # max per-try wait (seconds)
+_JITTER_MAX = 40.0                 # job-start stagger: de-synchronize the fleet
 _UA = "pointermix-scan/2.0 (+github-actions)"
+
+_PACE_LOCK = threading.Lock()
+_PACE_NEXT = 0.0
+
+
+def _paced() -> None:
+    """Global per-job GET launch pacing: spreads request pressure."""
+    global _PACE_NEXT
+    with _PACE_LOCK:
+        now = time.monotonic()
+        wait = _PACE_NEXT - now
+        _PACE_NEXT = max(now, _PACE_NEXT) + _PACE_MIN
+    if wait > 0:
+        time.sleep(wait)
 
 
 # --------------------------------------------------------------------------- #
@@ -115,6 +136,7 @@ class HTTPRangeFile:
     # -- network ------------------------------------------------------------
     def _resolve(self):
         """One 1-byte range GET: follows the redirect, yields size + final URL."""
+        _paced()
         r = _request_with_retry(
             lambda: _session().get(self._src, headers={"Range": "bytes=0-0"},
                                    timeout=60, allow_redirects=True))
@@ -132,6 +154,7 @@ class HTTPRangeFile:
             return b""
         url_state = {"url": self._url}
         def do():
+            _paced()
             r = _session().get(url_state["url"], headers={"Range": f"bytes={start}-{end - 1}"},
                                timeout=180, allow_redirects=True)
             if r.status_code == 403:
@@ -240,7 +263,7 @@ class _Retry(Exception):
         self.retry_after = retry_after
 
 
-def _request_with_retry(fn, tries: int = 10):
+def _request_with_retry(fn, tries: int = _RETRIES):
     last = None
     for i in range(tries):
         try:
@@ -253,10 +276,10 @@ def _request_with_retry(fn, tries: int = 10):
                     wait = max(wait, float(ra))
                 except (TypeError, ValueError):
                     pass
-            time.sleep(wait)
+            time.sleep(min(wait, _RETRY_CAP))
         except requests.RequestException as e:   # timeouts / conn resets
             last = e
-            time.sleep(min(2.0 * (2 ** min(i, 5)), 60.0))
+            time.sleep(min(2.0 * (2 ** min(i, 5)), _RETRY_CAP))
     raise RuntimeError(f"exhausted {tries} retries: {last or 'HTTP 429/5xx'}")
 
 
@@ -400,7 +423,37 @@ def _column_ranges(md, avail: set[str]) -> list[tuple[int, int]]:
     return ranges
 
 
+_CONV_CACHE: dict[str, list[str]] = {}
+
+
+def _converter_urls(repo: str) -> list[str]:
+    """Parquet conversion URLs for a repo served by datasets-server (1 GET)."""
+    if repo not in _CONV_CACHE:
+        _paced()
+        r = _request_with_retry(
+            lambda: _session().get(f"https://huggingface.co/api/datasets/{repo}/parquet",
+                                   timeout=60, allow_redirects=True))
+        j = r.json()
+        urls = j.get("url") or j.get("parquet_files") or []
+        if isinstance(urls, dict):        # {"config/split": [urls]} shape
+            urls = [u for v in urls.values() for u in v]
+        if not urls:
+            raise RuntimeError(f"no parquet conversion for {repo}")
+        _CONV_CACHE[repo] = list(urls)
+    return _CONV_CACHE[repo]
+
+
 def _shard_url(repo: str, path: str) -> str:
+    """Download URL for one shard. Converter paths (refs%2Fconvert%2Fparquet/...,
+    e.g. DCLM partial-train — the repo's native format is jsonl.zst, only the
+    datasets-server conversion is parquet) map onto the converter endpoint by
+    ordinal; repo files go through the standard /resolve/ path."""
+    if path.startswith(("refs%2Fconvert%2Fparquet", "refs/convert/parquet")):
+        urls = _converter_urls(repo)
+        m = re.search(r"(\d+)", path.rsplit("/", 1)[-1])
+        idx = int(m.group(1)) if m else 0
+        idx = min(idx, len(urls) - 1)
+        return urls[idx]
     return f"https://huggingface.co/datasets/{repo}/resolve/main/{path}"
 
 
@@ -455,6 +508,7 @@ SMOKE_REPOS = [
     ("HuggingFaceFW/fineweb-2", "fineweb-2"),
     ("HuggingFaceCode/stack-v3-train", "stack-v3"),
     ("HuggingFaceFW/finepdfs", "pdfs"),
+    ("mlfoundations/dclm-baseline-1.0", "dclm"),   # converter-URL path
 ]
 
 
@@ -465,15 +519,22 @@ def smoke() -> int:
     failures = 0
     for repo, proj in SMOKE_REPOS:
         try:
-            files = [p for p in api.list_repo_files(repo_id=repo, repo_type="dataset")
-                     if p.endswith(".parquet")]
-            if not files:
-                print(f"SMOKE {repo}: NO PARQUET FILES FOUND", file=sys.stderr)
-                failures += 1
-                continue
-            shard = sorted(files)[0]
+            if proj == "dclm":
+                # native repo is jsonl.zst; the parquet conversion is served by
+                # datasets-server — validate that URL path directly
+                url = _converter_urls(repo)[0]
+                shard = url.rsplit("/", 1)[-1]
+            else:
+                files = [p for p in api.list_repo_files(repo_id=repo, repo_type="dataset")
+                         if p.endswith(".parquet")]
+                if not files:
+                    print(f"SMOKE {repo}: NO PARQUET FILES FOUND", file=sys.stderr)
+                    failures += 1
+                    continue
+                shard = sorted(files)[0]
+                url = _shard_url(repo, shard)
             t0 = time.time()
-            f = HTTPRangeFile(_shard_url(repo, shard))
+            f = HTTPRangeFile(url)
             pf = pq.ParquetFile(f)
             cols = PROJECTION[proj]
             avail = [c for c in cols if c in pf.schema_arrow.names]
@@ -516,6 +577,11 @@ def main() -> None:
 
     if not a.slice_chunk:
         ap.error("either --plan, --smoke or --slice-chunk is required")
+
+    # fleet cold-start stagger: de-synchronize the opening prefetch burst of
+    # the 20 concurrent scan jobs (a synchronized burst triggered a ~10-min
+    # 429 storm per job on 2026-12-27; the stagger + pacing removed it)
+    time.sleep(random.uniform(0, _JITTER_MAX))
 
     with open(a.plan_file) as f:
         plan = json.load(f)
