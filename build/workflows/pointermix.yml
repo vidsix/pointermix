@@ -98,6 +98,9 @@ jobs:
     if: ${{ inputs.card_only != true }}
     needs: probe
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
     outputs:
       matrix: ${{ steps.set.outputs.matrix }}
     steps:
