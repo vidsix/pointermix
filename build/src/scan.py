@@ -435,8 +435,11 @@ def _converter_urls(repo: str) -> list[str]:
                                    timeout=60, allow_redirects=True))
         j = r.json()
         urls = j.get("url") or j.get("parquet_files") or []
-        if isinstance(urls, dict):        # {"config/split": [urls]} shape
-            urls = [u for v in urls.values() for u in v]
+        if isinstance(urls, dict):        # nested {config: {split: [urls]}} shape
+            urls = [u for v in urls.values()
+                    for u in (v if isinstance(v, list)
+                              else [x for s in v.values() for x in s] if isinstance(v, dict)
+                              else [])]
         if not urls:
             raise RuntimeError(f"no parquet conversion for {repo}")
         _CONV_CACHE[repo] = list(urls)
