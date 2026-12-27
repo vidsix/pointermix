@@ -1,0 +1,27 @@
+name: pointermix (scan smoke)
+# Live IO validation of the v2 scan path BEFORE the fleet is committed: scans
+# ONE real shard from each of four representative sources (fineweb-edu,
+# fineweb-2, stack-v3-train, finepdfs) through HTTPRangeFile (footer GETs +
+# batched concurrent range prefetch + lazy-fallback correctness) and prints
+# per-repo rows/GETs/MB/seconds. ~2 minutes; run after ANY scan.py change.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pointermix-smoke
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Smoke - one shard per representative source, v2 IO path
+        run: python build/src/scan.py --smoke
