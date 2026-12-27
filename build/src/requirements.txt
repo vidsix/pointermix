@@ -1,0 +1,9 @@
+# Python 3.11 is pinned by the workflow (actions/setup-python); runtime deps only
+pyarrow>=17
+numpy
+fsspec
+pyroaring
+xxhash
+zstandard
+huggingface_hub>=0.26
+requests

@@ -1,0 +1,38 @@
+name: p3-ping
+on:
+  workflow_dispatch: {}
+  workflow_run:
+    workflows: ['p2-emit']
+    types: [completed]
+concurrency:
+  group: pointermix-p3
+jobs:
+  ping:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event_name == 'workflow_run' }}
+        with:
+          pattern: 'bundle-*'
+          merge-multiple: true
+          path: bundle/
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: HEAD + footer row-count pings on every pointed shard (G8) + build_log merge
+        run: |
+          cp registry.json bundle/registry.json
+          python build/src/ping.py bundle/ --out ping_report.json --base-log build_log.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-pinged
+          path: bundle/
+          retention-days: 90

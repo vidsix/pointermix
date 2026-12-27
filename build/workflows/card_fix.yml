@@ -1,0 +1,55 @@
+name: pointermix (card fix + verify)
+# Card maintenance: re-publishes the card + skeleton and VERIFIES that every
+# image serves inline from git storage (HTTP 200, PNG magic, exact bytes).
+# Two triggers:
+#   * workflow_run  — fires automatically ONCE the one-click build finishes, so
+#     there is no queue contention with the scan fleet and no commit race with
+#     the final bundle publish (this strictly starts after that job ends);
+#   * workflow_dispatch — manual card corrections / image repairs at any time.
+# The HF repo id is re-resolved from HF_TOKEN's namespace (see publish.py).
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'Target HF dataset repo — namespace auto-resolved from HF_TOKEN if it differs'
+        required: false
+        default: 'PointerMix'
+      tag:
+        description: 'version tag'
+        default: 'v4.4'
+  # Auto-fire when the one-click build finishes: the card gets its blob-backed
+  # image re-publish + serving verification exactly once per build, with no
+  # queue contention against the scan fleet and no commit race with the final
+  # bundle publish (this runs strictly AFTER that job ends).
+  workflow_run:
+    workflows: ['pointermix (one-click build)']
+    types: [completed]
+concurrency:
+  group: pointermix-card
+  cancel-in-progress: false
+
+jobs:
+  republish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Registry sanity (card must still match the locked mixture)
+        run: python build/scripts/validate_registry.py
+      - name: Re-publish card with blob-backed images + self-verify serving
+        run: |
+          python build/src/publish.py . --repo "${{ inputs.repo || 'PointerMix' }}" --tag "${{ inputs.tag || 'v4.4' }}" --card-only
+      - name: Publish verification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-verify
+          path: |
+            assets/
+          retention-days: 30

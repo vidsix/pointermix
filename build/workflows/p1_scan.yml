@@ -1,0 +1,71 @@
+name: p1-scan
+on:
+  workflow_dispatch: {}
+  workflow_run:
+    workflows: ['p0-probe']
+    types: [completed]
+concurrency:
+  group: pointermix-p1
+jobs:
+  plan:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event_name == 'workflow_run' }}
+        with:
+          name: pass0
+          run-id: ${{ github.event.workflow_run.id }}
+          path: .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - id: set
+        name: Chunk plan from pass-0 manifest
+        run: |
+          MATRIX=$(python build/src/scan.py --plan pass0_manifest.json)
+          echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pass1-plan
+          path: pass1_plan.json
+          retention-days: 90
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      matrix:
+        slice-chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      fail-fast: false
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      POP_ONLY: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pass1-plan
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event_name == 'workflow_run' }}
+        with:
+          name: pass0
+          run-id: ${{ github.event.workflow_run.id }}
+          path: .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Metadata column projection (content NEVER read)
+        run: |
+          python build/src/scan.py --slice-chunk "${{ matrix.slice-chunk }}" \
+            --plan-file pass1_plan.json --out pass1/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'pass1-${{ matrix.slice-chunk }}'
+          path: pass1/
+          retention-days: 90

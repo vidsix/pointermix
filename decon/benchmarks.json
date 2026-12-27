@@ -1,0 +1,26 @@
+{
+  "_comment": "Decontamination source-of-truth config (2026 suite). Pass 1 fetches each benchmark's canonical repo/dataset, hashes its URL/ID set into decon/urls.sha256 + decon/ids.sha256, and the scan applies them as keep-drop predicates. G5 = zero overlap. Canonical locations are re-verified at pass 0 (probe re-uses datasets-server to confirm reachability); a dead source degrades to URL-prefix matching for that benchmark.",
+  "benchmarks": [
+    {"name": "MMLU", "hf": "cais/mmlu", "github": "hendrycks/test"},
+    {"name": "MMLU-Pro", "hf": "TIGER-Lab/MMLU-Pro", "github": "TIGER-AI-Lab/MMLU-Pro"},
+    {"name": "GSM8K", "hf": "openai/gsm8k", "github": "openai/grade-school-math"},
+    {"name": "MATH", "hf": "hendrycks/competition_math", "github": "hendrycks/MATH"},
+    {"name": "AIME", "hf": "mathieu-aim/AIME_1983_2024", "github": "math-ai/aime_1983_2024"},
+    {"name": "AGIEval", "hf": "dmayhem93/agieval", "github": "ruixiang/AGIEval"},
+    {"name": "GPQA", "hf": "davidrein/gpqa", "github": "Idavidrein/gpqa"},
+    {"name": "HumanEval", "hf": "openai/openai_humaneval", "github": "openai/human-eval"},
+    {"name": "MBPP", "hf": "google-research-datasets/mbpp", "github": "google-research/google-research-datasets/mbpp"},
+    {"name": "BigCodeBench", "hf": "bigcode/bigcodebench", "github": "bigcode-project/bigcodebench"},
+    {"name": "LiveCodeBench", "hf": "LiveCodeBench/LiveCodeBench", "github": "LiveCodeBench/LiveCodeBench"},
+    {"name": "ARC", "hf": "allenai/ai2_arc", "github": "allenai/arc-challenge"},
+    {"name": "HellaSwag", "hf": "Rowan/hellaswag", "github": "rowanhellaswag/hellaswag"},
+    {"name": "TriviaQA", "hf": "mandarjoshi/trivia_qa", "github": "mandarjoshi/trivia_qa"},
+    {"name": "PIQA", "hf": "piqa", "github": "ybisk/piqa"},
+    {"name": "WinoGrande", "hf": "allenai/winogrande", "github": "allenai/winogrande"},
+    {"name": "BoolQ", "hf": "google/boolq", "github": "allenai/BoolQ"},
+    {"name": "OpenBookQA", "hf": "allenai/openbookqa", "github": "allenai/OpenBookQA"},
+    {"name": "SciQ", "hf": "allenai/sciq", "github": "allenai/sciq"},
+    {"name": "NQ", "hf": "google-research-datasets/natural_questions", "github": "google-research-datasets/natural-questions"}
+  ],
+  "method": "URL-exact and doc-ID sha256 hash sets; code benchmarks additionally join by content_id SHA-1 where published (HumanEval/MBPP/BigCodeBench/LiveCodeBench eval-repo files). 13-gram decon remains trainer-side (Llama 3 practice)."
+}

@@ -1,0 +1,76 @@
+{
+  "_comment": "seed shard paths (repo-relative under the parquet conversion ref); probe.py re-discovers live paths via datasets-server when stale",
+  "paths": {
+    "HuggingFaceFW/fineweb-edu": [
+      "default/train/0000.parquet",
+      "default/train/0001.parquet",
+      "default/train/0002.parquet"
+    ],
+    "mlfoundations/dclm-baseline-1.0": [
+      "default/partial-train/0000.parquet",
+      "default/partial-train/0001.parquet",
+      "default/partial-train/0002.parquet"
+    ],
+    "HuggingFaceFW/fineweb-2": [
+      "aai_Latn/test/0000.parquet",
+      "aai_Latn/train/0000.parquet",
+      "aak_Latn/test/0000.parquet"
+    ],
+    "HuggingFaceFW/finewiki": [
+      "en/train/0000.parquet",
+      "en/train/0001.parquet",
+      "en/train/0002.parquet"
+    ],
+    "HuggingFaceFW/finepdfs-edu": [
+      "eng_Latn/train/0000.parquet",
+      "eng_Latn/train/0001.parquet",
+      "eng_Latn/train/0002.parquet"
+    ],
+    "HuggingFaceFW/finepdfs": [
+      "eng_Latn/test/0000.parquet",
+      "eng_Latn/train/0000.parquet",
+      "eng_Latn/train/0001.parquet"
+    ],
+    "HuggingFaceTB/stack-edu": [
+      "C/train/0000.parquet",
+      "C/train/0001.parquet",
+      "CSharp/train/0000.parquet"
+    ],
+    "HuggingFaceCode/stack-v3-train": [
+      "default/train/0000.parquet",
+      "default/train/0001.parquet",
+      "default/train/0002.parquet"
+    ],
+    "nvidia/Nemotron-Pretraining-Code-v3": [
+      "Nemotron-Code-Metadata/train/0000.parquet",
+      "Nemotron-Code-Metadata/train/0001.parquet",
+      "Nemotron-Code-Metadata/train/0002.parquet"
+    ],
+    "IFM/MegaMath": [
+      "default/train/0000.parquet",
+      "default/train/0001.parquet",
+      "default/train/0002.parquet"
+    ],
+    "HuggingFaceTB/finemath": [
+      "finemath-3plus/train/0000.parquet",
+      "finemath-4plus/train/0000.parquet",
+      "infiwebmath-3plus/train/0000.parquet",
+      "infiwebmath-4plus/train/0000.parquet"
+    ],
+    "nvidia/Nemotron-Pretraining-Specialized-v1": [
+      "Nemotron-Pretraining-InfiniByte-Reasoning/train/0000.parquet",
+      "Nemotron-Pretraining-InfiniByte-Reasoning/train/0001.parquet",
+      "Nemotron-Pretraining-InfiniByte-Reasoning/train/0002.parquet"
+    ],
+    "openeurollm/propella-annotations": [
+      "fineweb-2/deu_Latn/0000.parquet",
+      "fineweb-2/deu_Latn/0001.parquet",
+      "fineweb-2/deu_Latn/0002.parquet"
+    ],
+    "open-web-math/open-web-math": [
+      "default/train/0000.parquet",
+      "default/train/0001.parquet",
+      "default/train/0002.parquet"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+name: p0-probe
+on:
+  workflow_dispatch: {}
+concurrency:
+  group: pointermix-p0
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Probes P1-P13 + schema pins + shard-tree manifest (metadata only)
+        run: >
+          python build/src/probe.py
+          --sample-paths build/policy/sample_paths.json
+          --manifest pass0_manifest.json
+          --out build_log_probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pass0
+          path: |
+            pass0_manifest.json
+            build_log_probe.json
+          retention-days: 90

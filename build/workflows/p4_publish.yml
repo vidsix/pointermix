@@ -1,0 +1,45 @@
+name: p4-publish
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'HF dataset repo'
+        required: true
+      tag:
+        description: 'version tag'
+        default: 'v4.3'
+  workflow_run:
+    workflows: ['p3-ping']
+    types: [completed]
+concurrency:
+  group: pointermix-p4
+jobs:
+  publish:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: publish-gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event_name == 'workflow_run' }}
+        with:
+          name: bundle-pinged
+          path: bundle/
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Assemble full bundle + gates G1-G9 (must ALL PASS)
+        run: |
+          cp README.md VERIFICATION.md RUNBOOK.md LICENSE loader.py build_log.json bundle/ || true
+          cp -r build/policy bundle/policy
+          cp -r decon bundle/decon
+          cp registry.json bundle/registry.json
+          python build/src/validate.py bundle/
+      - name: Push to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python build/src/publish.py bundle/ --repo "${{ inputs.repo || 'your-org/pointermix' }}" --tag "${{ inputs.tag || 'v4.3' }}"

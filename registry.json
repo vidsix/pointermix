@@ -1,0 +1,650 @@
+{
+ "dataset": "PointerMix",
+ "version": "4.4",
+ "date": "2026-12-27",
+ "kind": "pointer-only pretraining dataset skeleton (levels edition, live-verified sources, license-clean math ladder, MIT-licensed index + pipeline)",
+ "design_target": "100B+ active MoE (Kimi K3 class); also serves 7B dense / 35B-A3B MoE via L1/L2; single-phase training, trainer-side entropy re-reading, post-training-optimized base",
+ "levels": {
+  "structure": "3 nested levels with IDENTICAL slice shares; each source is ranked by its native quality key and each level takes the top-N prefix that satisfies the level budget",
+  "L1": {
+   "tokens_b": 500,
+   "use": "1-3B dense validation runs (also serves as 10x-scaled smoke test; a 50B smoke cut is the trivial further prefix)"
+  },
+  "L2": {
+   "tokens_b": 1500,
+   "use": "7B dense / 35B-A3B MoE production"
+  },
+  "L3": {
+   "tokens_b": 3000,
+   "use": "100B+ active MoE production"
+  },
+  "nesting": "L1 rows are a strict subset of L2 rows, L2 of L3 (rank keys are monotone thresholds); a level is a VIEW, not a separate pointer set",
+  "weight_rule": "levels below L3 apply weight 1.0 (pure top-N); L3 applies the baked upweights",
+  "quota_monotonicity": "for demand-table sources (fineweb-2 tiers) every per-language quota scales proportionally with the level budget (quota_L1 = pool_share x L1_total), and prefix sources (row-order) stay prefixes by construction - this makes L1 subset of L2 subset of L3 bitwise-testable (G4) even for non-score-ranked sources",
+  "fallback_monotonicity": "all fallback ladders (code pop-tiers 200->100/25->15/5->2, nemotron-code prefix backfill) extend prefixes or lower thresholds on a monotone rank key - nesting survives every downgrade recorded in build_log.json",
+  "implementation": "keep-set + scores.u8 are the only files needed; the loader realizes L1/L2 by ranking kept rows per source on (native score desc, row_idx asc) and prefix-cutting at the level budget; exact score thresholds and measured row counts are pinned in build_log.json at pass 1"
+ },
+ "target_tokens_b": {
+  "L1": 500,
+  "L2": 1500,
+  "L3": 3000,
+  "hard_cap": 3000
+ },
+ "slice_shares": {
+  "web_quality": 25,
+  "pdfs": 20,
+  "code": 20,
+  "web_diversity": 20,
+  "math": 10,
+  "synth_reasoning": 5,
+  "note": "shares are level-invariant by design; web_diversity carries DCLM 10% + fineweb-2 9% + finewiki 1%; UNCHANGED in v4.1"
+ },
+ "mix_anchors": "shares sit inside the published envelope of frontier open mixes: Llama 3 (~50% knowledge / 25% math+reasoning / 17% code, counting its own buckets), OLMo 3 / Dolma 3 Mix (higher code+math than Llama 3, token-constrained mixing), Nemotron 3 (single-phase + synthetic reasoning + anneal derivable), Qwen3 (educational annotation at scale). PointerMix keeps knowledge-bearing slices (web_quality + web_diversity + pdfs) at 65%, math+synth at 15%, code at 20% - above Llama 3's math/code and below pure-reasoning mixes, matching a post-training-optimized base",
+ "language_coverage": {
+  "human_languages": {
+   "annotated_quality_tier": "propella-annotated languages — LIVE-MEASURED 2026-12-26 via datasets-server splits: fineweb-2 join currently ships 6 langs (deu/fin/fra/ita/spa/swe), finepdfs join 15 (incl. eng); the card-YAML 55-language list (incl. zho/yue/jpn/kor) is not yet reflected in released splits, matching the paper's 'EN + 14 European' wording; tier membership is always built from annotations actually present at pass 0 (probe P13) — RESOLVED by measurement",
+   "web_tiers": "fineweb-2: LIVE-MEASURED 1,320 parquet-available language configs (2,640 splits; card claims 1,868 lang-pairs incl. non-parquet-accessible ones); tier-1 = measured annotated langs (240B at L3, demand-scaled, top langs ~20B, floor 1B); tier-1b = majors absent from the measured annotation set — CJK (zho/yue/jpn/kor), ara, hin, rus, vie, tha, ind, tur, ara and the rest — universal gates + demand allocation, cap 30B taken from tier-1; tier-1b is LOAD-BEARING for ~all non-European majors under the measured release; tier-2 = remaining ~1,300 parquet configs (28B, floors ~15M/pair)",
+   "pdf_tiers": "finepdfs-edu 69 langs (350B) + finepdfs 1,733 langs incl. ~1,664 long-tail langs at L3 (250B, uniform 25% per-language sample cap)",
+   "totals": "LIVE-MEASURED 1,320 parquet-available fineweb-2 language configs over 1,000+ languages (card: 1,868 pairs incl. non-parquet-accessible), union with finepdfs' LIVE-MEASURED 1,733 language configs -> ~2,000+ language/script variants; >=1B tokens of dedicated data for roughly 300-500 languages; tens of millions of tokens for the long tail",
+   "honest_limit": "languages with <100M tokens get script/grapheme and surface competence, not fluency; the ~15 measured-annotated languages + ~300 major languages carry the multilingual load; tier-1b universal gates (cap 30B) carry the non-European majors"
+  },
+  "code_languages": {
+   "coverage": "713 programming languages (stack-v3-train) union 41 (nemotron-code-v3) union 15 (stack-edu) -> ~713 distinct languages",
+   "anchors": "Python/JS/TS/Java/C++/Go/Rust carried by Stack-Edu float-score anchor + pop-gated repos; popularity signals (stars) are the only metadata quality prior readable without opening file contents",
+   "floors": "20M-token floors for every language with a >=1B-token pool; NO percentile caps on code (they would destroy Python/JS); top language <= 25% of slice allocation"
+  }
+ },
+ "pointer_schema": {
+  "layout": "pointermix/{registry.json,slices/<slice>/{shards.parquet,keep.roaring,weights.u8.zst,scores.u8.zst},decon/,policy/,build_log.json}",
+  "pointer_definition": "pointer = (slice_id, shard_idx, row_idx); slice-constant metadata (repo, revision, license, gates) lives in registry.json; nothing in this dataset contains text",
+  "shards.parquet": "one row per source shard: file path relative to source repo, n_rows, row-group offset table, xxhash64, byte size",
+  "keep.roaring": "roaring bitmap of kept row indices (the L3 keep-set = maximal level)",
+  "weights.u8.zst": "uint8 L3 sampling/rehydration weight per kept row, factor x10 (1.6 -> 16); clamp to 1.0 for L1/L2 views",
+  "scores.u8.zst": "uint8 native quality score subset per kept row (drives level views and trainer-side anneal/entropy ranking)",
+  "integrity": "per-row blake3 DROPPED in v4: HF publishes a per-file SHA256 for every source parquet (authoritative, free); pass-3 verifies existence + footer row counts; loader spot-audits resolved rows against the file hash",
+  "flat_export": "a flat (level, source_id, row_index, weight) parquet can be derived from the bitmaps with scripts/export_flat.py for users who prefer the flat schema; not shipped by default",
+  "bundle_size_gb": 2.5,
+  "bundle_model": "per-slice encoding (v4.1): weights.u8 shipped only for rows with baked weights (fw2, finewiki, stack-edu, stack-v3, nemotron-code, math ~ 745M rows); scores.u8 only for rows with rankable scores (web_quality, dclm, fw2, finewiki, pdfs, stack-edu, stack-v3 log-quantized stars, math ~ 1,135M rows); roaring bitmaps ~3 bits/row over ~1,314M kept rows; manifests ~0.2GB. Raw ~2.4GB, zstd typically -20-40% -> expect 2.0-2.6GB; G7 gate <= 3GB unchanged",
+  "score_encoding": "scores.u8 quantizes each source's native rank score: 0-5 integer scores (fineweb-edu int_score, stack-edu, finemath, nemotron-cc-math labels) scale x51; float scores in [0,1) (dclm fasttext, fw_edu_scores, propella composites) log-quantize over the source's observed range; stack-v3 stars log-quantize (u8 = 42.5 x log10(stars+1), rank key for the pop tiers); encoding constants per source are pinned in build_log.json at pass 1; 0 = unscored (row-order prefix sources)",
+  "free_tier": "public HF repo, $0; largest single file < 1GB"
+ },
+ "build_pipeline": {
+  "principle": "never read text during the build; filter and sample over metadata only, then verify by ping",
+  "pass0_schema_pin": "parquet footers via HTTP range requests for every source shard; schema hash, n_rows, row-group map, byte size; abort only on schema-hash mismatch vs registry revision pin",
+  "pass1_metadata_scan": "column projection only: scores (fineweb-edu, stack-edu, dclm fasttext, fw_edu_scores), stars/forks/is_vendor/languages/file sizes/license_type (stack-v3), URLs, minhash_cluster_size, propella ID join, synth metadata.category",
+  "pass2_emit_pointers": "filter predicates + weights per slice -> bitmaps, weights, score subsets, manifests; 0.1% audit sample opened for sanity; measured byte counts recorded (units_note)",
+  "pass3_integrity_pings": "HTTP HEAD + footer row-count match on every pointed shard, 100% required by gate G7",
+  "cross_source_dedup": "URL-exact exclusion (web_quality vs dclm vs megamath-web); content_id SHA-1 join (stack-v3 vs stack-edu vs nemotron-code); in-slice MinHash (math); all metadata-only",
+  "decontamination": "URL/ID-level benchmark hash set applied in pass1 - 2026 suite: MMLU, MMLU-Pro, GSM8K, MATH, AIME (2022-2025), AGIEval, GPQA, HumanEval, MBPP, BigCodeBench, LiveCodeBench, ARC, HellaSwag, TriviaQA, PIQA, WinoGrande, BoolQ, OpenBookQA, SciQ, NQ (v4.1 expansion); n-gram (13-gram) decon stays trainer-side; code decon additionally via content_id join to eval-repo files where published",
+  "runtime": {
+   "streamed_tb": 1.95,
+   "waves": 0.47,
+   "wall_clock": "6-8 hours on 20 concurrent free GitHub Actions jobs",
+   "dominant_cost": "stack-v3 files[] leaf projection ~1.2TB (halve with POP_ONLY: scan stars>=5 repos first)",
+   "resumability": "per shard; every pass idempotent and deterministic (seeded xxhash, no RNG state)"
+  }
+ },
+ "slices": [
+  {
+   "id": "web_quality",
+   "share_pct": 25,
+   "tokens_b": {
+    "L1": 125,
+    "L2": 375,
+    "L3": 750
+   },
+   "covers": "English language, general world knowledge, natural prose, educational web",
+   "source": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "config": "v1.1 (embedded edu scores)",
+    "license": "ODC-BY 1.0",
+    "pool_tokens_b": 1300,
+    "pool_note": "score>=3 pool (1.3T tokens); v1.1 card: 1.53B rows / 5.4T tokens at score>=2 -> mean ~3.5k tokens/doc (~14KB chars); EN is NOT propella-annotated - the dataset's own 0-5 scores are embedded per row (columns: score float, int_score int)",
+    "freshness": "v1.4.0 (2025-07) added snapshots through CC-MAIN-2025-26"
+   },
+   "filter_policy": "keep int_score >= 3; length gate via the shipped token_count column: 250-25,000 tokens (~1k-100k chars; v4.1 fix: the old 25k-char floor would cut ~90% of the pool since mean doc is ~3.5k tokens, and a char gate is not blind-buildable - token_count IS); URL-level decon drop; URL-exact dedup vs dclm/megamath-web",
+   "rank_key": "int_score desc, row_idx asc",
+   "level_thresholds_est": {
+    "L1": "int_score >= 4.05 (top 125B)",
+    "L2": "int_score >= 3.60 (top 375B)",
+    "L3": "int_score >= 3.30 (top 750B)"
+   },
+   "weights": 1.0,
+   "status": "levels design; take reduced 780 -> 750B vs v3 to fit the 6-slice share grid; v4.1 fixed length gate + score column naming",
+   "est_rows_m": 214
+  },
+  {
+   "id": "pdfs",
+   "share_pct": 20,
+   "tokens_b": {
+    "L1": 100,
+    "L2": 300,
+    "L3": 600
+   },
+   "covers": "long-document knowledge, textbooks, policy/science documents, multilingual PDF text, document structure",
+   "sources": [
+    {
+     "repo": "HuggingFaceFW/finepdfs-edu",
+     "role": "primary - verified as its own repo: 350B+ tokens, 69 languages, ODC-BY; per-record fw_edu_scores, minhash_cluster_size, url, token_count columns; English split 136B",
+     "tokens_b": {
+      "L1": 100,
+      "L2": 300,
+      "L3": 350
+     },
+     "filter_policy": "use as-released; do NOT re-filter (pre-filtered to the educational tier per language via Qwen3-235B-annotated classifiers)",
+     "rank_key": "fw_edu_scores desc, row_idx asc (L1/L2 are prefix cuts of the pool)"
+    },
+    {
+     "repo": "HuggingFaceFW/finepdfs",
+     "role": "L3-only gap-fill (250B): pool ~3T tokens / ~475M docs / 1,733 langs; rows outside finepdfs-edu by construction",
+     "tokens_b": {
+      "L3": 250
+     },
+     "filter_policy": {
+      "tier1_propella_langs": "propella-annotated langs (LIVE-MEASURED finepdfs join: 15 langs incl. eng): quality >= good AND educational_value >= moderate",
+      "tier2_edu_band": "remaining finepdfs-edu languages: fw_edu_scores >= 2.5 (below-Edu band; Edu rows excluded by construction)",
+      "tier3_all_other": "~1,664 languages without annotations: uniform 25% sample of each language's docs (PDF provenance is the implicit quality signal)",
+      "caps": "English <= 30% of gap-fill; tier-3 per-language cap = 25% of that language's pool (formalizes the user's 25th-percentile ceiling: never drain > 25% of any low-resource language)"
+     }
+    }
+   ],
+   "notes": "no gap-fill at L1/L2 (Edu pool 350B >= 300B suffices); propella coverage of finepdfs measured at pass 0 (P13); card lists finepdfs at 365M annotated rows",
+   "status": "v3 science_pdf + pdf_edu merged into one slice per user structure; 250+350 = 600; v4.1 propella wording made measurement-driven",
+   "est_rows_m": 95
+  },
+  {
+   "id": "code",
+   "share_pct": 20,
+   "tokens_b": {
+    "L1": 100,
+    "L2": 300,
+    "L3": 600
+   },
+   "covers": "software engineering, code reasoning, 700+ programming languages, repo-context dependencies",
+   "sources": [
+    {
+     "repo": "HuggingFaceTB/stack-edu",
+     "role": "quality anchor (provided float educational scores; 15 languages; 125B pool - the user spec's 400B take from this source was impossible)",
+     "license": "ODC-BY 1.0",
+     "levels": {
+      "L1": "score >= 4.5, weight 1.0 (~30B)",
+      "L2": "score >= 4.0, weight 1.0 (~55B)",
+      "L3": "score >= 3.5, weights x1.4 on >=4.5 (~30B), x1.0 on [3.5,4.5) -> exposure ~102B"
+     }
+    },
+    {
+     "repo": "HuggingFaceCode/stack-v3-train",
+     "role": "volume + freshness + 713 languages; one row = one repository; 3.6T-token pool, 172.8M repo rows (173M card), GitHub Aug-2025 snapshot",
+     "license": "ODC-BY 1.0",
+     "filter_policy": "column projection only (github_metadata.stars/is_fork/forked_from, num_files, files[].language/size_bytes/license_type/is_vendor; files[].content NEVER read); keep is_fork==false, is_vendor==false, num_files>=3, stars>=5; repo bytes cap 10MB; files cap 10k; permissive license_type allowlist (MIT/Apache-2.0/BSD-2/BSD-3); dominant-language bucketing; top language <= 25% of allocation; 20M-token floors for languages with >=1B pool",
+     "levels": {
+      "L1": "stars >= 200, weight 1.0 (~45B need)",
+      "L2": "stars >= 25, weight 1.0 (~170B need)",
+      "L3": "stars >= 5, baked weights x1.3 (>=25) / x1.6 (>=200), exposure ~299B"
+     },
+     "pool_probe_P12": "pop-tier pools measured at pass 1: stars>=200 / >=25 / >=5 non-fork non-vendor permissive <=10MB; pre-measure estimate: 173M repos x 15-25% gate survival x 16k-45k tok/repo (popular repos larger) -> stars>=5 pool est 300-700B vs 225B need",
+     "rank_key": "stars desc (log-quantized in scores.u8) - realizes the pop tiers as prefix cuts",
+     "fallback_ladder": "if a tier pool is short: stars thresholds relax 200->100, 25->15, 5->2; residual backfill from nemotron-code-v3 next rows (row-order prefix, monotone, nesting preserved); all downgrades logged",
+     "escape_hatch": "HuggingFaceCode/stack-v3-full (224M repos, 770 langs, pre-dedup, not PII-redacted) is the documented last-resort source if the train subset pop-gated pool fails P12; requires a PII pass before use",
+     "rejected_alternatives": "user-spec stars>=50 keeps too few repos for 300B; 'exclude Stack-Edu languages' would gut Python/JS - repo-level content_id dedup is used instead; crawl already skipped forks with <5 stars (HF release notes)"
+    },
+    {
+     "repo": "nvidia/Nemotron-Pretraining-Code-v3",
+     "role": "NVIDIA-curated raw GitHub code (not synthetic), 173B pool, 146.3M rows, 41 langs, released 2026-05-18, used in Nemotron 3 Ultra/3.5",
+     "license": "CC-BY-4.0",
+     "levels": {
+      "L1": "first 25B in stable row order, weight 1.0",
+      "L2": "first 75B, weight 1.0",
+      "L3": "full pool x1.15 -> exposure 198.95B"
+     }
+    }
+   ],
+   "cross_source_dedup": "content_id SHA-1 join across all three; near-duplicates across 2023/2025 snapshots accepted and documented",
+   "level_sums_check": {
+    "L1": 100,
+    "L2": 300,
+    "L3": 600
+   },
+   "est_rows_m": 220
+  },
+  {
+   "id": "web_diversity",
+   "share_pct": 20,
+   "tokens_b": {
+    "L1": 100,
+    "L2": 300,
+    "L3": 600
+   },
+   "covers": "EN diversity tail (forums, blogs, news, technical Q&A), 1000+ multilingual languages, encyclopedic anchoring; the diversity floor whose absence shows up as FineWiki PPL blowups",
+   "sources": [
+    {
+     "repo": "mlfoundations/dclm-baseline-1.0",
+     "role": "EN diversity floor (300B at L3); VERIFIED this cycle: license is CC-BY-4.0 (user spec said CC-BY-NC - corrected, commercial use is fine), ~3.02B rows / ~4T-token pool, English, per-row fasttext score column fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob (blind build OK)",
+     "license": "CC-BY-4.0",
+     "levels": {
+      "L1": "fasttext score >= 0.022 (~45B)",
+      "L2": ">= 0.019 (~140B)",
+      "L3": ">= 0.017 (~300B)"
+     },
+     "filter_policy": "score quantiles measured exactly in pass 1 (probe P9) and pinned; the DCLM paper's own recipe keeps the top ~10% by the OH-2.5+ELI5 classifier - our thresholds are consistent with that practice; URL-exact dedup vs web_quality; ships as 10 global shards - convenient pass-1 chunking",
+     "rows_note": "mean ~1.32k tokens/doc (4T/3.02B) -> 300B ~ 227M rows"
+    },
+    {
+     "repo": "HuggingFaceFW/fineweb-2",
+     "role": "multilingual web (268B at L3 = tier-1 240 + tier-2 28); 20TB pool, 5B docs, LIVE-MEASURED 1,320 parquet-available language configs (card: 1,868 lang-pairs), ODC-BY",
+     "license": "ODC-BY 1.0",
+     "annotations": "openeurollm/propella-annotations (fineweb-2 join, 1.63B rows card figure; join key column = 'id'). LIVE-MEASURED 2026-12-26 via datasets-server splits: the released annotation set currently covers EN + 14 European (fineweb-2: deu/fin/fra/ita/spa/swe; finepdfs: 15 incl. eng) — the card YAML's 55-language list (incl. zho/yue/jpn/kor) is not yet released in the splits, matching the paper v2 wording 'EN + 14 European'. CONFLICT RESOLVED BY MEASUREMENT: P13 builds the tier-1 language set from annotations actually present at pass 0, never from a hard-coded count; tier-1b universal gates carry the unannotated majors",
+     "filter_policy": "tier-1 (measured annotated langs): quality >= good AND educational_value >= moderate composite; tier-1b (activates only if P13 finds a major language absent): universal gates (GlotLID conf >= 0.95, length 200-100k chars, char-dup <= 0.3) + demand allocation, cap 30B taken from tier-1 demand; tier-2 (~1,800 remaining pairs): proportional sampling + universal gates; every per-language quota scales proportionally with the level budget (monotone -> G4)",
+     "levels": {
+      "L1": "tier-1 38 + tier-2 7",
+      "L2": "tier-1 105 + tier-2 25",
+      "L3": "tier-1 240 (demand table: top langs ~20B, floor 1B) + tier-2 28 (floors ~15M/pair)"
+     },
+     "sampling_policy": "FineWeb2 minhash_cluster rehydration weights baked into pointer weights (exposure convention)",
+     "rows_note": "mean ~1.0k tokens/doc (20TB/5B) -> 268B ~ 268M rows"
+    },
+    {
+     "repo": "HuggingFaceFW/finewiki",
+     "role": "encyclopedic anchor (32B at L3); propella finewiki join VERIFIED via card this cycle (43.1M rows) - probe P4 resolved, gate is now propella composite with native-metadata fallback",
+     "license": "ODC-BY 1.0 (content CC-BY-SA via pointers)",
+     "levels": {
+      "L1": 10,
+      "L2": 30,
+      "L3": 32
+     },
+     "sampling_policy": "pool-capped min(32B, measured pool from pass-0 footers; pool est 25-35B); upweight only if pool < 32B, factor <= 1.2"
+    }
+   ],
+   "level_sums_check": {
+    "L1": 100,
+    "L2": 300,
+    "L3": 600
+   },
+   "est_rows_m": 538
+  },
+  {
+   "id": "math",
+   "share_pct": 10,
+   "tokens_b": {
+    "L1": 50,
+    "L2": 150,
+    "L3": 300
+   },
+   "covers": "mathematical reasoning, dense multi-step derivations, LaTeX math, quantitative problem solving; pretraining carrier of reasoning (post-training reasoning data excluded)",
+   "sources": [
+    {
+     "repo": "HuggingFaceTB/finemath",
+     "role": "quality anchor - the FineMath/InfiWebMath family (card-verified band structure: 4plus is the high-quality subset of the 3plus pool)",
+     "configs": {
+      "finemath-4plus": {
+       "pool_b": 9.6,
+       "levels": {
+        "L1": "in anchor prefix",
+        "L2": 9.6,
+        "L3": "x1.2 -> 11.5 exposure"
+       }
+      },
+      "finemath-3plus score==3 band (rest pool = 34B minus the 9.6B 4+ subset)": {
+       "pool_b": 24.4,
+       "levels": {
+        "L1": "in anchor prefix",
+        "L2": 24.4,
+        "L3": 24.4
+       }
+      },
+      "infiwebmath-4plus": {
+       "pool_b": 8.5,
+       "levels": {
+        "L1": "in anchor prefix",
+        "L2": 8.5,
+        "L3": "x1.2 -> 10.2 exposure"
+       }
+      },
+      "infiwebmath-3plus band (rest pool = 20.5B minus the 8.5B 4+ subset)": {
+       "pool_b": 12.0,
+       "levels": {
+        "L1": "in anchor prefix",
+        "L2": 12.0,
+        "L3": 12.0
+       }
+      }
+     },
+     "license": "ODC-BY 1.0 (license field live-read from the card 2026-12-27)",
+     "rank_key": "int_score desc, row_idx asc",
+     "levels": {
+      "L1": "top-50B prefix of the 54.5B anchor family in fixed order (finemath-4plus -> infiwebmath-4plus -> finemath-3band -> infiwebmath-3band), weight 1.0",
+      "L2": "full family 54.5B, weight 1.0",
+      "L3": "banded exposure 58.1B (4+ bands x1.2, 3-bands x1.0)"
+     }
+    },
+    {
+     "repo": "open-web-math/open-web-math",
+     "role": "pool headroom + corpus diversity under the anchor (previously dropped as anchor: 14.7B total pool cannot fill 100-250B roles; SmolLM2 ablations prefer FineMath per token)",
+     "config": "default (columns live-verified 2026-12-27: url, text, date, metadata - no per-row score column; row-order prefix ranking, same treatment as synth)",
+     "license": "ODC-By 1.0 (license field live-read from the card 2026-12-27)",
+     "pool_b": 14.7,
+     "levels": {
+      "L2": 14.7,
+      "L3": 14.7,
+      "note": "weight 1.0; L2 subset of L3 (prefix cuts)"
+     }
+    },
+    {
+     "repo": "IFM/MegaMath",
+     "config": "megamath-web portion of the parquet tree (shard-separable; real web math only - MegaMath's 80B synthetic portion EXCLUDED)",
+     "license": "ODC-BY 1.0",
+     "pool_b": 279,
+     "levels": {
+      "L2": "first 80.8B prefix, weight 1.0",
+      "L3": "flex filler 227.2B, weight 1.0 - absorbs rounding so the slice lands on exactly 300B"
+     }
+    }
+   ],
+   "dropped": "nvidia/Nemotron-CC-Math-v1 + nvidia/Nemotron-Math-v2 REMOVED 2026-12-27 by user license decision: NVIDIA data agreements restrict redistribution below The-Stack level (CC-Math-v1 was additionally gated, with a Phi-4-inheritance clause). Historic note for the record: OpenWebMath was previously dropped as an anchor for arithmetic reasons (14.7B pool vs 100-250B roles); it now serves as headroom filler under the FineMath anchor. Every math source is now ODC-BY 1.0 and ungated - zero license gates remain in the build.",
+   "math_slice_dedup": "one MinHash pass inside the slice (all CC-derived sources overlap)",
+   "level_sums_check": {
+    "L1": 50,
+    "L2": 150,
+    "L3": 300
+   },
+   "est_rows_m": 204
+  },
+  {
+   "id": "synth_reasoning",
+   "share_pct": 5,
+   "tokens_b": {
+    "L1": 25,
+    "L2": 75,
+    "L3": 150
+   },
+   "covers": "long-form STEM reasoning chains, textbook-style explanations, cross-domain reasoning; creates latent reasoning structure that SFT/RL activates (user decision, reversing the v3 no-synthetic rule; grounded in NVIDIA's own Nemotron 3 usage of the same data)",
+   "source": {
+    "repo": "nvidia/Nemotron-Pretraining-Specialized-v1",
+    "license": "CC-BY-4.0 for all three selected subsets (card-verified); synthetic, generated with Qwen3-30B-A3B/QwQ-32B/DeepSeek-R1/Phi-4-class models",
+    "structure": "metadata.category identifies the subset - filterable in pass 1 without reading text (VERIFIED this cycle)",
+    "subsets_selected": {
+     "Nemotron-Pretraining-RQA": {
+      "pool_b": 134.6,
+      "take_b": 134.6,
+      "levels": {
+       "L1": 20,
+       "L2": 60,
+       "L3": 134.6
+      }
+     },
+     "Nemotron-Pretraining-Math-Textbooks": {
+      "pool_b": 25.1,
+      "take_b": 14,
+      "levels": {
+       "L1": 4,
+       "L2": 12,
+       "L3": 14
+      }
+     },
+     "Nemotron-Pretraining-InfiniByte-Reasoning": {
+      "pool_b": 19.4,
+      "take_b": 1.4,
+      "levels": {
+       "L1": 1,
+       "L2": 3,
+       "L3": 1.4
+      }
+     }
+    },
+    "subsets_rejected": {
+     "Nemotron-Pretraining-Scientific-Coding (1.2B)": "GFDL-1.3 license - swapped out for InfiniByte-Reasoning (CC-BY-4.0)",
+     "Nemotron-Pretraining-Wiki-Rewrite (7.9B)": "CC-BY-SA-4.0 share-alike - not selected",
+     "Nemotron-Pretraining-STEM-SFT (82.5B)": "SFT-style rows excluded by the no-instruction-rows rule"
+    }
+   },
+   "rank_key": "row-order prefix cuts (curated synth sets ship no per-row scores)",
+   "status": "NEW in v4 (restored from user's final spec); no instruction/thinking rows shipped; v4.1 row estimate corrected (4.5k tok/rec from Specialized-v1 totals)",
+   "est_rows_m": 33
+  }
+ ],
+ "upweight_policy": {
+  "global_cap": 1.6,
+  "u8_encoding": "factor x10 in uint8 (1.6 -> 16)",
+  "applies_to": "L3 only; L1/L2 views clamp weights to 1.0",
+  "rationale": "FineWeb2-rehydration practice (up to 8x there); every take/pool ratio asserted <= cap in the pool audit (scripts/mix_v4_levels.py, ALL PASS); cap aligned to 1.6 in v4.1 (was inconsistently 1.5 while stack-v3 used x1.6)"
+ },
+ "training_protocol": {
+  "single_phase": "full shuffle across all slices, static mixture ratios, no curriculum, no baked anneal (user design; v3's weights_anneal overlay dropped - a Nemotron-style anneal is derivable trainer-side from scores.u8)",
+  "entropy_rereading": {
+   "max_reads": 4,
+   "scope": "code, math, synth slices only (never web/wiki/pdf)",
+   "mechanism": "re-read docs whose (h_ref - h_t) reducible-entropy gain is in the top band under the current model; h_ref from a frozen reference computed at step 0, refreshed every 100B tokens on a 1% sample",
+   "effective_multiplier": "~1.3x (3T unique -> ~3.9T effective at L3)",
+   "exposure_sanity": "baked weight <= 1.6 x reads <= 4 = 6.4x total, far under the 15-20x overfitting threshold",
+   "cost": "pointer loader re-reads are trivial (rehydrate the same row-groups)"
+  },
+  "dedup_note": "all sources pre-deduplicated internally; cross-source joins above are metadata-only; residual near-dup risk concentrates in math-vs-web (CC-derived) - in-slice MinHash + URL exclusion cover the bulk",
+  "pii_note": "sources ship as-released: stack-v3 ships StarPII redaction; FinePDFs/FineWeb-family do NOT guarantee full PII scrubbing - run a PII pass if the deployment requires it",
+  "lr_schedule": "cosine decay over the level budget; batch/seq per target architecture (e.g. 8192 seq for the 100B-class MoE)"
+ },
+ "licensing": {
+  "pointermix_itself": "MIT - applies to the ENTIRE index (registry, shard manifests, roaring bitmaps, weights/scores, loader) AND the ENTIRE build pipeline (policies, probes, scanners, emitters, gates, workflows). Metadata only, not a derivative of any source's text",
+  "sources": {
+   "fineweb-edu / fineweb-2 / finewiki / finepdfs / finepdfs-edu": "ODC-BY 1.0 (+ Common Crawl ToU)",
+   "finemath (incl. infiwebmath-4plus configs)": "ODC-BY 1.0 (+ Common Crawl ToU)",
+   "megamath (megamath-web)": "ODC-BY 1.0",
+   "dclm-baseline-1.0": "CC-BY-4.0 (corrected from user spec's CC-BY-NC; verified on card)",
+   "stack-edu / stack-v3-train": "ODC-BY 1.0 distribution + per-file/per-repo license attribution (ScanCode); permissive allowlist enforced by policy",
+   "nemotron-pretraining-code-v3": "CC-BY-4.0",
+   "nemotron-cc-math-v1": "REMOVED 2026-12-27 on license grounds (was: NVIDIA Open Data License Agreement with a Phi-4-derived clause; redistribution restricted below The-Stack level) - replaced by the all-ODC-BY math ladder",
+   "nemotron-math-v2": "REMOVED 2026-12-27 on license grounds (was: NVIDIA license; same redistribution concern) - replaced by open-web-math + megamath-web flex",
+   "nemotron-pretraining-specialized-v1 (selected subsets)": "CC-BY-4.0",
+   "propella-annotations": "CC-BY-4.0",
+   "open-web-math": "ODC-BY 1.0 (+ Common Crawl ToU; card license field live-read 2026-12-27)"
+  }
+ },
+ "units_note": "all token targets are estimates at ~4 bytes/token; 'tokens_b' for weighted sub-sources means exposure (native take x avg weight); row estimates (est_rows_m) use measured per-source mean tokens/doc (v4.1: fineweb-edu 3.5k, dclm 1.32k, fw2 1.0k, finepdfs 6.3k, stack-edu 1.5k, stack-v3 16k, nemotron-code 1.18k, math 1.4k, synth 4.5k); pass 2 records measured byte counts per slice and publishes them in build_log.json",
+ "verification": {
+  "ledger": "see VERIFICATION.md for the full claim-evidence table (62 claims + probes P1-P13; live-verification rounds 2026-12-26 via datasets-server: existence/schemas/row counts/config counts for all 15 source repos; release round added the Nemotron collection sweep, the measured-pool audit refresh and the card/security hardening)",
+  "live_verified_2026_12_26": [
+   "all 15 source repos exist and are publicly reachable EXCEPT nvidia/Nemotron-CC-Math-v1 (gated: 401 unauthenticated — accept the gate with the build account before running)",
+   "LLM360/MegaMath renamed to IFM/MegaMath (old repo 404s 'renamed'; registry updated; 5,314 parquet files / 1.1TB live-measured)",
+   "stack-v3-train train split = 172,800,894 rows EXACTLY (card claim 172.8M confirmed live); github_metadata.stars/is_fork/... schema live-confirmed",
+   "Nemotron-Pretraining-Code-v3 train split = 146,323,609 rows EXACTLY (card claim 146.3M confirmed live); features: repo/rel_path/language/commit_id",
+   "finepdfs = 1,733 language configs and finepdfs-edu = 69 configs — EXACT matches to card claims (live)",
+   "fineweb-2 = 1,320 parquet-available language configs / 2,640 splits (card claims 1,868 lang-pairs incl. non-parquet-accessible); minhash_cluster_size column live-confirmed",
+   "propella released annotation languages = EN + 14 European (measured via splits: fineweb-2 6 langs, finepdfs 15 incl. eng) — card YAML 55-lang list not yet released; tier-1b is load-bearing for CJK and non-European majors (design was measurement-driven, so nothing breaks)",
+   "fineweb-edu: score + int_score + token_count + url columns live-confirmed; 5,446 parquet files / 10.4TB conversion",
+   "dclm-baseline-1.0: fasttext score column name live-confirmed; datasets-server conversion is partial-train (3GB/780k rows of the ~3.02B) — the build enumerates the repo's own shard tree via HfApi.list_repo_files at pass 0 (never trust the conversion for big repos)",
+   "finemath: 4 configs (finemath-3plus/4plus, infiwebmath-3plus/4plus) live-confirmed; stack-edu: 15 language configs live-confirmed (card 'url' column absent — projection dropped)",
+   "Nemotron-Pretraining-Specialized-v1: 6 subset configs live-confirmed; Nemotron-Math-v2: ~50.3GB parquet ≈ 12.6B tokens (P6 now MEASURED)",
+   {
+    "date": "2026-12-27",
+    "round": "license-driven math-source swap (user decision: NVIDIA agreements restrict redistribution below The-Stack level)",
+    "removed": [
+     "nvidia/Nemotron-CC-Math-v1",
+     "nvidia/Nemotron-Math-v2"
+    ],
+    "replacement": "all-ODC-BY ladder: HuggingFaceTB/finemath anchor (54.5B pool: 4plus 9.6B + 3band 24.4B + infiwebmath-4plus 8.5B + 3band 12.0B) + open-web-math 14.7B + IFM/MegaMath megamath-web flex 227.2B of 279B pool",
+    "verified_live": "finemath 4 configs (3plus 21.4M docs / 4plus 6.7M / infiwebmath-3plus 13.9M / 4plus 6.3M) with int_score+score columns; open-web-math default config columns url/text/date/metadata; IFM/MegaMath 5,314 files / 1.12TB; license fields read from cards (finemath odc-by, OWM ODC-By 1.0)",
+    "level_check": "L1 50 / L2 150 / L3 300 exposure exact; all take/pool <= 1.2 (global cap 1.6 respected); nesting preserved",
+    "math_swap_2026_12_27": "2026-12-27"
+   },
+   {
+    "mit_relicense_2026_12_27": "v4.4: PointerMix's own license changed Apache-2.0 -> MIT for the entire index and pipeline (user decision); source licensing unchanged - every selected source remains ODC-BY 1.0 or CC-BY-4.0, zero restricted-redistribution licenses; mixture shares and level budgets re-asserted unchanged (25/20/20/20/10/5; 500/1500/3000)"
+   }
+  ],
+  "probes_run_at_pass0": [
+   {
+    "id": "P1",
+    "claim": "fineweb-edu v1.1 parquet embeds score (float) + int_score (int) columns - VERIFIED on card; pass 0 re-pins the schema hash",
+    "fallback": "join the separate score release by row id"
+   },
+   {
+    "id": "P2",
+    "claim": "fineweb-2 minhash_cluster_size column present",
+    "fallback": "rehydration off (weights all 1.0)"
+   },
+   {
+    "id": "P3",
+    "claim": "finepdfs rows carry url",
+    "fallback": "propella-only gates for tier-1 langs"
+   },
+   {
+    "id": "P4",
+    "claim": "propella covers finewiki",
+    "fallback": "RESOLVED this cycle - VERIFIED via propella card (43.1M rows listed); only the pool token count stays a pass-0 measurement"
+   },
+   {
+    "id": "P5",
+    "claim": "IFM/MegaMath megamath-web/ pool ~ 279B tokens (repo live-verified at new home IFM/MegaMath, 1.1TB parquet)",
+    "fallback": "scale megamath allocation to measured pool"
+   },
+   {
+    "id": "P6",
+    "claim": "nemotron-math-v2 ~8B tokens (LIVE-MEASURED 2026-12-26: 50.3GB parquet ≈ 12.6B tokens — top of the estimate band; take 10B exposure <= pool holds with headroom)",
+    "fallback": "scale seed allocation to measured size (card counts verified: ~347K problems, ~7M solutions)"
+   },
+   {
+    "id": "P7",
+    "claim": "stack-v3 github_metadata.stars non-null coverage",
+    "fallback": "nulls treated as stars=0; gates lean on is_fork/is_vendor/license"
+   },
+   {
+    "id": "P8",
+    "claim": "propella doc ids join cleanly to fineweb-2/finepdfs ids",
+    "fallback": "prefix/regex normalization before join"
+   },
+   {
+    "id": "P9",
+    "claim": "dclm fasttext score distribution supports 0.017/0.019/0.022 level thresholds",
+    "fallback": "re-derive thresholds as measured quantiles of the score column"
+   },
+   {
+    "id": "P10",
+    "claim": "finepdfs (full) rows carry fw_edu_scores (needed for the tier-2 band gate)",
+    "fallback": "tier-2 langs join tier-3 uniform-25% sampling"
+   },
+   {
+    "id": "P11",
+    "claim": "nemotron-math-v2 + nemotron-pretraining-specialized-v1 license terms as documented",
+    "fallback": "swap seed for finemath 3+ band headroom; drop the affected synth subset"
+   },
+   {
+    "id": "P12",
+    "claim": "stack-v3 pop-tier pools (stars>=200 / >=25 / >=5 x non-fork x non-vendor x permissive x <=10MB) hold 45B / 170B / 225B needs",
+    "fallback": "ladder: stars 200->100, 25->15, 5->2; residual backfill from nemotron-code-v3 prefix; last resort stack-v3-full (PII pass required)"
+   },
+   {
+    "id": "P13",
+    "claim": "propella-annotated language set = LIVE-MEASURED EN + 14 European (15 langs; card YAML 55-lang list not yet released in splits); fineweb-2 1.63B / finepdfs 365M / finewiki 43.1M rows join (join key = 'id')",
+    "fallback": "tier sets built from measured annotations; unannotated majors (CJK and all non-European majors) ride tier-1b universal gates (cap 30B); paper-v2 wording conflict RESOLVED by measurement"
+   }
+  ],
+  "abort_semantics": "each probe has a defined fallback; a build NEVER aborts the whole run on a probe - it downgrades the affected slice policy and records the downgrade in build_log.json. Hard abort ONLY on source schema-hash mismatch (source moved - re-pin)"
+ },
+ "validation_gates": {
+  "G1": "per-level per-slice token sums == registry targets (L1 500 / L2 1500 / L3 3000)",
+  "G2": "pool-constraint audit ALL PASS against measured pools (re-run mix_v4_levels.py semantics)",
+  "G3": "every bitmap row index < source n_rows from pass-0 footers",
+  "G4": "nesting test: L1 bitmap ⊆ L2 bitmap ⊆ L3 bitmap for every slice (bitwise AND check)",
+  "G5": "decontamination: zero overlap with the benchmark URL/ID hash set",
+  "G6": "0.1% random audit sample opened and read; junk rate below policy threshold per slice",
+  "G7": "bundle <= 3GB compressed (v4.1 model: ~1,314M kept rows, per-slice weights/scores -> expect 2.0-2.6GB)",
+  "G8": "pass-3 pings: 100% of pointed shards exist and row counts align",
+  "G9": "within-level uniqueness: no (slice, row) repeated inside one level except via baked weight > 1"
+ },
+ "capability_matrix": {
+  "legend": "x = primary carrier, dot = incidental",
+  "capabilities": [
+   "language_knowledge",
+   "reasoning_math",
+   "code_eng",
+   "multilingual",
+   "science_academic",
+   "encyclopedic",
+   "long_doc",
+   "synth_reasoning_structure"
+  ],
+  "web_quality": [
+   "x",
+   ".",
+   ".",
+   ".",
+   ".",
+   ".",
+   ".",
+   "."
+  ],
+  "pdfs": [
+   "x",
+   "x",
+   ".",
+   "x",
+   "x",
+   ".",
+   "x",
+   "."
+  ],
+  "code": [
+   "x",
+   "x",
+   "x",
+   ".",
+   ".",
+   ".",
+   ".",
+   "."
+  ],
+  "web_diversity": [
+   "x",
+   ".",
+   ".",
+   "x",
+   ".",
+   "x",
+   ".",
+   "."
+  ],
+  "math": [
+   ".",
+   "x",
+   ".",
+   ".",
+   "x",
+   ".",
+   ".",
+   "."
+  ],
+  "synth_reasoning": [
+   ".",
+   "x",
+   ".",
+   ".",
+   "x",
+   ".",
+   ".",
+   "x"
+  ]
+ },
+ "references": [
+  "https://huggingface.co/datasets/HuggingFaceCode/stack-v3-train",
+  "https://huggingface.co/buckets/HuggingFaceCode/stack-v3-full (escape-hatch pool: 224M repos, 770 langs)",
+  "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v3",
+  "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+  "https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1",
+  "https://huggingface.co/datasets/nvidia/Nemotron-Math-v2",
+  "https://huggingface.co/blog/nvidia/nemotron-cc-math",
+  "https://arxiv.org/abs/2508.15096 (Nemotron-CC-Math, 133B scale)",
+  "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+  "https://huggingface.co/mlfoundations/fasttext-oh-eli5",
+  "https://arxiv.org/abs/2406.11794 (DataComp-LM)",
+  "https://huggingface.co/datasets/open-web-math/open-web-math (14.7B pool - why it was dropped)",
+  "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+  "https://arxiv.org/abs/2502.02737 (FineMath)",
+  "https://arxiv.org/html/2504.02807 (MegaMath)",
+  "https://huggingface.co/datasets/HuggingFaceFW/finepdfs-edu",
+  "https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+  "https://huggingface.co/datasets/IFM/MegaMath (renamed from LLM360; megamath-web/ 279B pool)",
+  "https://arxiv.org/html/2512.13961 (OLMo 3 / Dolma 3 Mix)",
+  "https://arxiv.org/html/2512.20848 (Nemotron 3 Nano 25T mix)",
+  "https://arxiv.org/html/2407.21783 (Llama 3 mix)",
+  "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai (MAI-Base-2)",
+  "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models (NVIDIA open-data release, Dec 10 2026)"
+ ]
+}

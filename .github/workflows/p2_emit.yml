@@ -1,0 +1,38 @@
+name: p2-emit
+on:
+  workflow_dispatch: {}
+  workflow_run:
+    workflows: ['p1-scan']
+    types: [completed]
+concurrency:
+  group: pointermix-p2
+jobs:
+  emit:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      matrix:
+        slice: [web_quality, pdfs, code, web_diversity, math, synth_reasoning]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event_name == 'workflow_run' }}
+        with:
+          pattern: 'pass1-*'
+          merge-multiple: true
+          path: pass1/
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Emit pointers (bitmaps, weights, scores, manifests)
+        run: python build/src/emit.py --slice "${{ matrix.slice }}" --pass1 pass1/ --out bundle/slices/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'bundle-${{ matrix.slice }}'
+          path: bundle/
+          retention-days: 90

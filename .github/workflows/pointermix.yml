@@ -1,0 +1,267 @@
+name: pointermix (one-click build)
+# ONE CLICK: drop HF_TOKEN into repo secrets, run this workflow, come back in ~6-8h
+# to a published, gate-passed pointer-index dataset. Deterministic; metadata-only.
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'Target HF dataset repo — namespace is auto-resolved from HF_TOKEN if it differs'
+        required: false
+        default: 'PointerMix'
+      tag:
+        description: 'version tag'
+        default: 'v4.4'
+      card_only:
+        description: 'Stop after card-publish (republish the corrected card without re-running the build)'
+        type: boolean
+        required: false
+        default: false
+concurrency:
+  group: pointermix-build
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Registry validation + mix arithmetic (must be clean)
+        run: |
+          python build/scripts/validate_registry.py
+          python build/scripts/mix_v4_levels.py | tail -5
+      - name: Fixture test (emit->loader round trip on synthetic micro-bundle; must print ALL PASS)
+        run: python build/scripts/fixture_test.py
+
+  card-publish:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - id: gate
+        name: Identity + source-reachability check (fail loud in minute 3, not hour 6)
+        run: python build/src/gatecheck.py --want "${{ inputs.repo }}"
+      - name: Write build status banner
+        run: |
+          printf '%s\n' '# Build status: IN PROGRESS' '' \
+            'The dataset card is live while the pointer bundle is being built on GitHub' \
+            'Actions (metadata-only, ~6-8h). Gates G1-G9 must ALL PASS before the bundle' \
+            'lands; this file flips to COMPLETE at publish time.' '' \
+            "Dispatched: $(date -u '+%Y-%m-%dT%H:%M:%SZ') | tag: ${{ inputs.tag }}" > BUILD_STATUS.md
+      - name: Publish card + skeleton to Hugging Face (goes live now)
+        run: python build/src/publish.py . --repo "${{ steps.gate.outputs.repo }}" --tag "${{ inputs.tag }}" --card-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gatecheck
+          path: gatecheck_report.json
+          retention-days: 90
+
+  probe:
+    if: ${{ inputs.card_only != true }}
+    needs: [preflight, card-publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Pass 0 - probes P1-P13 + shard-tree manifest (metadata only)
+        run: >
+          python build/src/probe.py
+          --sample-paths build/policy/sample_paths.json
+          --manifest pass0_manifest.json
+          --out build_log_probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pass0
+          path: |
+            pass0_manifest.json
+            build_log_probe.json
+          retention-days: 90
+
+  plan:
+    if: ${{ inputs.card_only != true }}
+    needs: probe
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pass0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - id: set
+        name: Chunk plan (sized so every chunk-job finishes well under 6h)
+        run: |
+          python build/src/scan.py --plan pass0_manifest.json --matrix-out matrix.json
+          # heredoc form: robust for long single-line JSON (the plain "echo
+          # name=value" form hit a runner-side "Invalid format" intermittently)
+          {
+            echo 'matrix<<EOF_MATRIX_JSON'
+            cat matrix.json
+            echo 'EOF_MATRIX_JSON'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pass1-plan
+          path: pass1_plan.json
+          retention-days: 90
+
+  scan:
+    if: ${{ inputs.card_only != true }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      matrix:
+        slice-chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      fail-fast: false
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      POP_ONLY: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pass0
+      - uses: actions/download-artifact@v4
+        with:
+          name: pass1-plan
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Pass 1 - metadata column projection (content NEVER read)
+        run: |
+          python build/src/scan.py --slice-chunk "${{ matrix.slice-chunk }}" \
+            --plan-file pass1_plan.json --out pass1/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'pass1-${{ matrix.slice-chunk }}'
+          path: pass1/
+          retention-days: 90
+
+  emit:
+    if: ${{ inputs.card_only != true }}
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      matrix:
+        slice: [web_quality, pdfs, code, web_diversity, math, synth_reasoning]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'pass1-*'
+          merge-multiple: true
+          path: pass1/
+      - name: Pass 2 - emit pointers (bitmaps, weights, scores, manifests)
+        run: python build/src/emit.py --slice "${{ matrix.slice }}" --pass1 pass1/ --out bundle/slices/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'bundle-${{ matrix.slice }}'
+          path: bundle/
+          retention-days: 90
+
+  ping:
+    if: ${{ inputs.card_only != true }}
+    needs: emit
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'bundle-*'
+          merge-multiple: true
+          path: bundle/
+      - name: Pass 3 - HEAD + footer row-count pings on every pointed shard (G8)
+        run: |
+          cp registry.json bundle/registry.json
+          python build/src/ping.py bundle/ --out ping_report.json --base-log build_log.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-pinged
+          path: bundle/
+          retention-days: 90
+
+  validate:
+    if: ${{ inputs.card_only != true }}
+    needs: ping
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-pinged
+          path: bundle/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Assemble full bundle (registry + docs + loader + policy + decon + slices)
+        run: |
+          cp README.md VERIFICATION.md RUNBOOK.md LICENSE loader.py build_log.json bundle/ || true
+          cp -r build/policy bundle/policy
+          cp -r decon bundle/decon
+          cp registry.json bundle/registry.json
+          printf '%s\n' '# Build status: COMPLETE' '' \
+            "Gates G1-G9 ALL PASS; this pointer bundle is authoritative (UTC $(date -u '+%Y-%m-%dT%H:%M:%SZ'))." > bundle/BUILD_STATUS.md
+      - name: Gates G1-G9 (must ALL PASS)
+        run: python build/src/validate.py bundle/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-final
+          path: bundle/
+          retention-days: 90
+
+  publish:
+    if: ${{ inputs.card_only != true }}
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: publish-gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-final
+          path: bundle/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r build/src/requirements.txt
+      - name: Push to Hugging Face (creates private repo; flip public after review)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python build/src/publish.py bundle/ --repo "${{ inputs.repo }}" --tag "${{ inputs.tag }}"

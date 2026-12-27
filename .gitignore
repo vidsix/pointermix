@@ -1,0 +1,12 @@
+# never track credentials or scratch state
+.secrets/
+*.token
+*.token.txt
+*_token*
+.env
+.env.*
+.git/
+.staging/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
