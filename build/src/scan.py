@@ -426,23 +426,37 @@ def _column_ranges(md, avail: set[str]) -> list[tuple[int, int]]:
 _CONV_CACHE: dict[str, list[str]] = {}
 
 
+def _flatten_urls(x) -> list[str]:
+    """Recursively collect every URL string from any nesting shape."""
+    out: list[str] = []
+    if isinstance(x, str):
+        if x.startswith("http"):
+            out.append(x)
+    elif isinstance(x, list):
+        for v in x:
+            out += _flatten_urls(v)
+    elif isinstance(x, dict):
+        for v in x.values():
+            out += _flatten_urls(v)
+    return out
+
+
 def _converter_urls(repo: str) -> list[str]:
-    """Parquet conversion URLs for a repo served by datasets-server (1 GET)."""
+    """Parquet conversion URLs for a repo served by datasets-server (1 GET).
+
+    Handles all observed response shapes: {"url": [...]}, flat
+    {"config/split": [...]}, and nested {"config": {"split": [...]}} (the
+    live DCLM shape, 2026-12-27)."""
     if repo not in _CONV_CACHE:
         _paced()
         r = _request_with_retry(
             lambda: _session().get(f"https://huggingface.co/api/datasets/{repo}/parquet",
                                    timeout=60, allow_redirects=True))
         j = r.json()
-        urls = j.get("url") or j.get("parquet_files") or []
-        if isinstance(urls, dict):        # nested {config: {split: [urls]}} shape
-            urls = [u for v in urls.values()
-                    for u in (v if isinstance(v, list)
-                              else [x for s in v.values() for x in s] if isinstance(v, dict)
-                              else [])]
+        urls = _flatten_urls(j.get("url") or j) if isinstance(j, dict) else _flatten_urls(j)
         if not urls:
-            raise RuntimeError(f"no parquet conversion for {repo}")
-        _CONV_CACHE[repo] = list(urls)
+            raise RuntimeError(f"no parquet conversion for {repo}: {str(j)[:200]}")
+        _CONV_CACHE[repo] = urls
     return _CONV_CACHE[repo]
 
 
