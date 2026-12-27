@@ -71,7 +71,9 @@ _COALESCE_GAP = 256 * 1024          # merge prefetched ranges separated by <= 25
 _FETCH_WORKERS = 8                  # concurrent range GETs during prefetch (8: gentle
                                     # on HF request throttling; 16 burst-caused a
                                     # ~10-min 429 storm per job at fleet cold-start)
-_PACE_MIN = 0.05                   # min seconds between GET launches per job (20/s)
+_PACE_MIN = 0.03                   # min seconds between GET launches per job (33/s;
+                                    # 0.05 verified zero-429-failures live 2026-12-27,
+                                    # 0.03 shaves a third off shard wall time)
 _RETRIES = 15                      # wide curve: ride out runner-side 429 storms
 _RETRY_CAP = 120.0                 # max per-try wait (seconds)
 _JITTER_MAX = 40.0                 # job-start stagger: de-synchronize the fleet
@@ -344,51 +346,77 @@ def _pack_repo(repo: str, shards: list[tuple[str, int]], target_bytes: int,
     return chunks
 
 
+def _real_sizes(repo: str, paths: list[str], entry_sizes: dict) -> dict[str, int]:
+    """Path -> true byte size. Manifest sizes are often absent (hf_api tree
+    path) or keyed by basename (datasets-server fallback); unknown sizes would
+    make the planner assume 250 MB/shard while real shards are ~2 GB, and a
+    mis-sized last chunk could swallow thousands of shards (live 2026-12-27:
+    a 6 TB single-chunk near-miss). Real sizes come from the repo tree (1
+    paginated listing per repo, ~1-10 API calls)."""
+    known: dict[str, int] = {}
+    unknown = []
+    for p in paths:
+        b = entry_sizes.get(p.split("/")[-1], entry_sizes.get(p, 0))
+        try:
+            b = int(b)
+        except (TypeError, ValueError):
+            b = 0
+        known[p] = b
+        if b <= 0 and not p.startswith(("refs%2Fconvert", "refs/convert")):
+            unknown.append(p)
+    if unknown:
+        from huggingface_hub import HfApi
+        api = HfApi(token=os.environ.get("HF_TOKEN"))
+        tree = {}
+        for info in api.list_repo_tree(repo, repo_type="dataset", recursive=True):
+            sz = getattr(info, "size", None)
+            if sz is not None:
+                tree[info.path] = int(sz)
+        for p in unknown:
+            known[p] = tree.get(p, 250 * 1024**2)
+    return known
+
+
 def plan_chunks(manifest_path: str) -> list[str]:
     """Split each repo's shard tree into scan chunks; returns chunk ids.
 
-    Fine-grained ~CHUNK_BYTES packing first (best resume granularity). If the
-    resulting count exceeds MAX_MATRIX_JOBS the plan is re-packed into at most
-    MAX_MATRIX_JOBS chunks balanced by bytes (per-repo contiguous, projection is
-    repo-keyed) — the live 2026-12-27 case: 1,976 fine chunks -> GitHub rejected
-    the matrix (hard cap 256) and the run failed after plan; the cap keeps the
-    wall-clock in the same 6-8h envelope at 20 concurrent free runners.
+    Chunks are packed per-repo (projection is repo-keyed) at a byte target
+    computed from REAL file sizes so the natural chunk count fits the GitHub
+    matrix cap (240). The 2026-12-27 live incident: the manifest shipped no
+    sizes, the planner assumed 250 MB/shard, real shards were ~2 GB, and the
+    last chunk per repo swallowed everything remaining (a ~6 TB single chunk).
+    With real sizes the target lands at total/240 (~tens of GB), chunks are
+    uniform, and the cap assert guarantees <= 240 jobs.
     """
     with open(manifest_path) as f:
         manifest = json.load(f)
     repos = []
+    total_known = 0
     for repo, entry in manifest.get("repos", {}).items():
-        sizes = entry.get("bytes_by_path", {})
-        shards = []
-        for p in entry.get("paths", []):
-            # sizes are keyed by basename in the datasets-server fallback; the
-            # hf_api path ships no sizes -> ~250MB default per shard
-            b = int(sizes.get(p.split("/")[-1], sizes.get(p, 250 * 1024**2)))
-            shards.append((p, b))
+        paths = entry.get("paths", [])
+        sizes = _real_sizes(repo, paths, entry.get("bytes_by_path", {}))
+        shards = [(p, sizes.get(p, 250 * 1024**2)) for p in paths]
+        total_known += sum(b for _, b in shards)
         repos.append((repo, shards))
 
-    fine = []
-    for repo, shards in repos:
-        fine.extend(_pack_repo(repo, shards, CHUNK_BYTES, 10**9))
-    if len(fine) <= MAX_MATRIX_JOBS:
-        return _write_plan(fine)
-
-    total = sum(b for _, sh in repos for _, b in sh)
-    alloc = [max(1, round(MAX_MATRIX_JOBS * sum(b for _, b in sh) / total))
-             for _, sh in repos]
-    while sum(alloc) > MAX_MATRIX_JOBS:  # per-repo rounding overshoot guard
-        i = max(range(len(alloc)), key=lambda k: alloc[k])
-        alloc[i] = max(1, alloc[i] - 1)
-    chunks = []
-    for (repo, shards), n in zip(repos, alloc):
-        target = max(1, sum(b for _, b in shards) // n)
-        chunks.extend(_pack_repo(repo, shards, target, n))
+    # target chosen so the natural per-repo packing fits the matrix cap
+    target = max(CHUNK_BYTES, total_known / MAX_MATRIX_JOBS)
+    for _ in range(8):
+        chunks = []
+        for repo, shards in repos:
+            chunks.extend(_pack_repo(repo, shards, target, 10**9))
+        if len(chunks) <= MAX_MATRIX_JOBS:
+            break
+        target *= 1.15          # too many chunks: grow the target, repack
     assert len(chunks) <= MAX_MATRIX_JOBS, f"matrix cap exceeded: {len(chunks)}"
     # stdout of --plan mode MUST stay pure JSON: the workflow captures it into
     # GITHUB_OUTPUT ("matrix=$(...)"), and any extra line breaks the parser
     # (live 2026-12-27: an info print made plan fail with "Invalid format")
-    print(f"plan: fine-grained count {len(fine)} > matrix cap {MAX_MATRIX_JOBS} "
-          f"-> re-packed into {len(chunks)} balanced chunks", file=sys.stderr)
+    total_chunk_bytes = sum(c["bytes"] for c in chunks)
+    print(f"plan: {len(chunks)} chunks over {total_known / 1e12:.2f} TB real bytes "
+          f"(target {target / 1e9:.1f} GB/chunk, largest chunk "
+          f"{max(c['bytes'] for c in chunks) / 1e9:.1f} GB, "
+          f"{sum(len(c['shards']) for c in chunks)} shards)", file=sys.stderr)
     return _write_plan(chunks)
 
 
