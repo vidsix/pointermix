@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-SCOPE NOTE: This MIT license covers the PointerMix package itself — the entire
-pointer index (registry.json, shard manifests, roaring keep-bitmaps, u8 weights
-and scores, the reference loader) and the entire build pipeline (filter
-policies, probes, scanners, emitters, gate validators, GitHub Actions
-workflows). The index is metadata only: it ships no document text and is not a
-derivative of any source's text. Rehydrated documents are read directly from
-the upstream repositories under their own licenses — ODC-BY 1.0 or CC-BY-4.0
-for every selected source (see LICENSE.md for the per-slice table and
-attribution requirements). Redistributing, remixing, or re-hosting the
-PointerMix index itself is unrestricted under MIT.
