@@ -113,11 +113,20 @@ jobs:
         name: Chunk plan (sized so every chunk-job finishes well under 6h)
         run: |
           python build/src/scan.py --plan pass0_manifest.json --matrix-out matrix.json
-          # heredoc form: robust for long single-line JSON (the plain "echo
-          # name=value" form hit a runner-side "Invalid format" intermittently)
+          # One compact JSON line with a GUARANTEED trailing newline: json.dump
+          # writes no trailing "\n", so a merged delimiter line breaks the
+          # runner's $GITHUB_OUTPUT heredoc parser ("Invalid format" killed
+          # run #7 intermittently). json.load() also fails loud if the plan
+          # file is truncated or corrupt.
+          python3 - <<'PY'
+          import json
+          m = json.load(open('matrix.json'))
+          with open('matrix_oneline.json', 'w') as f:
+              f.write(json.dumps(m) + '\n')
+          PY
           {
             echo 'matrix<<EOF_MATRIX_JSON'
-            cat matrix.json
+            cat matrix_oneline.json
             echo 'EOF_MATRIX_JSON'
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
