@@ -18,9 +18,16 @@ as The Stack or FineWeb.
 | annotations | [openeurollm/propella-annotations](https://huggingface.co/datasets/openeurollm/propella-annotations) | CC-BY-4.0 |
 
 PointerMix itself (registry, bitmaps, scripts, loader) **and the entire build pipeline** are
-**MIT-licensed** (see the `LICENSE` file) — metadata only, not a derivative of any source's text.
-Re-mixing, re-hosting, or building a commercial model on the index itself is unrestricted; the
-rehydrated text stays under the upstream licenses listed above.
+**MIT-licensed**. This MIT license covers the PointerMix package itself — the entire
+pointer index (registry.json, shard manifests, roaring keep-bitmaps, u8 weights
+and scores, the reference loader) and the entire build pipeline (filter
+policies, probes, scanners, emitters, gate validators, GitHub Actions
+workflows). The index is metadata only: it ships no document text and is not a
+derivative of any source's text. Rehydrated documents are read directly from
+the upstream repositories under their own licenses — ODC-BY 1.0 or CC-BY-4.0
+for every selected source (see the table above for the per-slice details and
+attribution requirements). Redistributing, remixing, or re-hosting the
+PointerMix index itself is unrestricted under MIT.
 
 ## Excluded on license grounds
 
