@@ -49,18 +49,24 @@ import pyarrow.parquet as pq
 import requests
 
 PROJECTION = {
-    "web_quality": ["id", "url", "int_score", "score", "language_score", "token_count"],
-    "dclm": ["url", "fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob",
-             "language_id_whole_page_fasttext"],
-    "fineweb-2": ["id", "language", "language_score", "minhash_cluster_size"],
-    "finewiki": ["id", "language"],
-    "stack-v3": ["github_metadata", "num_files", "files"],
-    "stack-edu": ["score"],                     # 'url' absent live-verified 2026-12-26
-    "nemotron-code": ["repo", "rel_path", "language"],  # live-verified feature names
-    "pdfs": ["id", "url", "language", "fw_edu_scores", "token_count"],
-    "math": ["id", "url", "int_score", "score", "config", "label"],   # intersected with each shard's footer schema
-    "math_owm": ["url", "date"],               # open-web-math: no score column (row-order prefix)
-    "synth": ["metadata", "uuid"],
+    # v4.4 slim (2026-12-28): ONLY the columns the policies' apply() actually
+    # consume. Cut vs v4.3: id/url (decon keys deferred to v4.5; ~80% of the
+    # fetched bytes), unused score mirrors, stack-v3 'files' (file trees —
+    # the single biggest column in the fleet), synth 'uuid', dclm language_id.
+    # Kept: fw2 minhash_cluster_size (real re-hydration popularity curve),
+    # finemath 'config' (3+/4+ band routing), token_count where measured
+    # tokens/row feed the level sums.
+    "web_quality": ["int_score", "token_count", "language_score"],
+    "dclm": ["fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob"],
+    "fineweb-2": ["language", "language_score", "minhash_cluster_size"],
+    "finewiki": ["language"],
+    "stack-v3": ["github_metadata", "num_files"],
+    "stack-edu": ["score"],
+    "nemotron-code": ["repo", "language"],
+    "pdfs": ["language", "fw_edu_scores", "token_count"],
+    "math": ["int_score", "score", "config"],
+    "math_owm": ["date"],
+    "synth": ["metadata"],
 }
 
 # chunk budget: chunks sized so a 10MB/s runner finishes well under the 6h job cap
@@ -77,7 +83,7 @@ _PACE_MIN = 0.03                   # min seconds between GET launches per job (3
 _RETRIES = 15                      # wide curve: ride out runner-side 429 storms
 _RETRY_CAP = 120.0                 # max per-try wait (seconds)
 _JITTER_MAX = 40.0                 # job-start stagger: de-synchronize the fleet
-_UA = "pointermix-scan/2.0 (+github-actions)"
+_UA = "pointermix-scan/2.1-slim (+github-actions)"
 
 _PACE_LOCK = threading.Lock()
 _PACE_NEXT = 0.0
