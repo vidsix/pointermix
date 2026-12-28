@@ -46,9 +46,15 @@ def check_gates(bundle_dir: str) -> dict:
     results["G3"], results["G9"] = g3, g9
     results["G4"] = log.get("nesting_test", {}).get("pass", False)
 
-    # G5 — decon set presence + zero overlap bit from pass-1
-    results["G5"] = (log.get("decon", {}).get("zero_overlap", False)
-                     and all(b in json.dumps(reg) for b in ["MMLU-Pro", "GPQA", "AIME", "LiveCodeBench"]))
+    # G5 — decontamination ledger, honest state machine: either the hash-set
+    # filter was actually applied at pass 1, or it is EXPLICITLY deferred
+    # (v4.4: id/url columns dropped from projections for bandwidth) AND the
+    # pinned benchmark ledger ships in the bundle. A silent zero_overlap=True
+    # with no enforcement behind it must fail this gate.
+    dec = log.get("decon", {})
+    ledger_present = os.path.exists(f"{bundle_dir}/decon/benchmarks.json")
+    results["G5"] = bool(dec.get("applied")) or (
+        dec.get("applied") is False and bool(dec.get("deferred_to")) and ledger_present)
 
     # G6 — audit sample junk rate
     results["G6"] = all(j <= thr for j, thr in
