@@ -222,8 +222,16 @@ def emit_slice_from_pass1(slice_id: str, pass1_dir: str, out_dir: str,
         table_path = os.path.join(pass1_dir, sc_file.replace("_shards.json", ".parquet"))
         if not os.path.exists(table_path):
             continue
-        tbl = pq.read_table(table_path, columns=[c for c in pol.PROJECT_COLUMNS
-                                                 if c in pq.ParquetFile(table_path).schema_arrow.names])
+        schema_names = set(pq.ParquetFile(table_path).schema_arrow.names)
+        avail = [c for c in pol.PROJECT_COLUMNS if c in schema_names]
+        if not avail:
+            # zero-overlap case (e.g. open-web-math: 'date'-only chunks vs the math
+            # policy's score columns): read ANY one column as a row carrier so
+            # the rows exist — the policy's default-keep branch then applies.
+            # Without this, pq.read_table(columns=[]) returns 0 rows and the
+            # whole source silently vanishes from the bundle.
+            avail = [sorted(schema_names)[0]] if schema_names else []
+        tbl = pq.read_table(table_path, columns=avail)
         rows = tbl.to_pylist()
         pos = 0
         for s in side["shards"]:
