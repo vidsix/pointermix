@@ -116,6 +116,85 @@ def _slug(repo: str) -> str:
     return repo.split("/")[-1].replace("-", "_").replace(".", "_").lower()
 
 
+# ------------------------------------------------------------------ enrichment
+# Pass-1 chunk parquets carry ONLY the slim metadata columns the policies
+# consume; per-source routing (__source_kind) and per-language gates are
+# injected HERE from the sidecar source + build/lang_table.json (real
+# per-language thresholds extracted from the FineWeb-2 repo configs,
+# 1,929 GlotLID language codes, 2026-12-28).
+SOURCE_KIND = {
+    "mlfoundations/dclm-baseline-1.0": "dclm",
+    "HuggingFaceFW/fineweb-2": "fineweb-2",
+    "HuggingFaceFW/finewiki": "finewiki",
+    "HuggingFaceTB/finemath": "finemath3",        # refined per-row by 'config'
+    "open-web-math/open-web-math": "owm",
+    "IFM/MegaMath": "megamath",
+    "HuggingFaceTB/stack-edu": "stack-edu",
+    "HuggingFaceCode/stack-v3-train": "stack-v3",
+    "nvidia/Nemotron-Pretraining-Code-v3": "nemotron-code",
+    "HuggingFaceFW/finepdfs-edu": "finepdfs-edu",
+    "HuggingFaceFW/finepdfs": "finepdfs",
+    "HuggingFaceFW/fineweb-edu": "fineweb-edu",
+    "nvidia/Nemotron-Pretraining-Specialized-v1": "nemotron-spec",
+}
+
+_LANG_TABLE = None
+
+
+def _lang_table() -> dict:
+    global _LANG_TABLE
+    if _LANG_TABLE is None:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "lang_table.json")
+        try:
+            _LANG_TABLE = json.load(open(path))
+        except Exception:
+            _LANG_TABLE = {}
+    return _LANG_TABLE
+
+
+def _rehydrate_w(cluster_size) -> int:
+    """FineWeb-2 documented re-hydration curve (u8 = x10)."""
+    try:
+        n = int(cluster_size or 1)
+    except (TypeError, ValueError):
+        n = 1
+    if n <= 1:
+        return 10
+    if n in (2, 3):
+        return 10 * n
+    if n == 4:
+        return 30
+    if n < 100:
+        return 50
+    if n < 1000:
+        return 80
+    return 10                    # >=1000: very large clusters are low quality
+
+
+def _enrich(row: dict, source: str, slice_id: str, shard_path: str, global_idx: int) -> dict:
+    """Inject routing/enrichment fields the policies read (never source data)."""
+    kind = SOURCE_KIND.get(source)
+    if source == "HuggingFaceTB/finemath":
+        cfg = str(row.get("config") or "")
+        base = "infiwebmath" if "infiwebmath" in cfg else "finemath"
+        kind = base + ("4" if "4plus" in cfg or cfg.endswith("4") else "3")
+    row["__source_kind"] = kind
+    if source == "HuggingFaceFW/fineweb-2":
+        lang = row.get("language") or ""
+        info = _lang_table().get(lang) or {}
+        row["__fw2_tier"] = "1" if info.get("tier") == 1 else "2"
+        row["__lid_min"] = info.get("lid_min", 0.3)
+        row["__rehydrate_w"] = _rehydrate_w(row.get("minhash_cluster_size"))
+    if slice_id == "pdfs":
+        h = xxhash.xxh64(f"{shard_path}#{global_idx}".encode()).intdigest()
+        keep3 = (h % 4 == 0)
+        if (row.get("language") or "").lower().startswith("en"):
+            keep3 = keep3 and (h % 10 < 3)          # EN <= ~30% of gap-fill
+        row["__tier3_sample"] = keep3
+    return row
+
+
 def slice_repositories(registry: dict, slice_id: str) -> list[str]:
     """Repo names for a slice (single 'source' dict or multi 'sources' list)."""
     s = next(x for x in registry["slices"] if x["id"] == slice_id)
@@ -151,6 +230,7 @@ def emit_slice_from_pass1(slice_id: str, pass1_dir: str, out_dir: str,
             chunk_rows = rows[pos:pos + s["n_rows"]]
             pos += s["n_rows"]
             for local, row in enumerate(chunk_rows):
+                _enrich(row, side["source"], slice_id, s["shard_path"], start + local)
                 keep, sc, w = pol.apply(row, pol.CFG)
                 if keep:
                     keep_idx.append(start + local)
