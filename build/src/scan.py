@@ -112,7 +112,14 @@ def _session() -> requests.Session:
     if s is None:
         s = requests.Session()
         h = {"User-Agent": _UA}
-        tok = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
+        # v2.2 (2026-12-28): anonymous by default. All 13 sources are public and
+        # ungated, and every range request used to carry the SAME HF_TOKEN —
+        # 20 concurrent chunks shared one account rate bucket and throttled
+        # each other into 3h chunk runtimes (run #10 autopsy). Anonymous means
+        # per-runner-IP limits instead of a shared token bucket. PMX_AUTH_FETCH=1
+        # restores the old behavior for gated sources (none today).
+        tok = (os.environ.get("PMX_AUTH_FETCH") and
+               (os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")))
         if tok:
             h["Authorization"] = f"Bearer {tok}"
         s.headers.update(h)
