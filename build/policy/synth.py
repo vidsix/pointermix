@@ -1,7 +1,7 @@
 """synth_reasoning — Nemotron-Pretraining-Specialized-v1 subset selection via metadata.category;
 CC-BY-4.0 subsets only (RQA / Math-Textbooks / InfiniByte-Reasoning); no instruction/thinking rows."""
 
-PROJECT_COLUMNS = ["metadata.category", "uuid", "__n_chars"]
+PROJECT_COLUMNS = ["metadata"]                              # top-level name in chunks
 CFG = {
     "policy_id": "synth_reasoning",
     "categories_selected": {
