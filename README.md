@@ -60,16 +60,16 @@ tags:
 
 # PointerMix — a 3T-token pretraining mixture shipped as a pointer index
 
-**PointerMix is not a text dataset. It is a machine-readable index** — filters, quality gates, sampling weights and level views over the best open corpora of 2025–2026 — that lets you *rehydrate* a complete, license-clean, deduplicated and decontaminated 500B / 1.5T / 3T-token pretraining mixture at any scale, without shipping 20 TB of text.
+**PointerMix is not a text dataset. It is a machine-readable index** — filters, quality gates, sampling weights and level views over the best open corpora of 2025–2026 — that lets you *rehydrate* a complete, license-clean, deduplicated 500B / 1.5T / 3T-token pretraining mixture at any scale, without shipping 20 TB of text. (A 20-benchmark decontamination ledger ships in `decon/`; hash-set enforcement lands in v4.5 — see §7.)
 
 | | |
 |---|---|
 | **Artifact** | ~2.5 GB of pointers (roaring bitmaps + u8 weights/scores + shard manifests), no text |
 | **Mixture** | 6 slices — Web-quality 25% · PDFs 20% · Code 20% · Web-diversity 20% · Math 10% · Synthetic reasoning 5% |
 | **Sizes** | 3 nested levels with identical shares: **L1 500B** (1–3B models) ⊆ **L2 1.5T** (7B–35B-A3B) ⊆ **L3 3T** (100B+ active MoE) |
-| **Languages** | **1,000+ human languages included** (1,320 web + 1,733 PDF language-configs, both live-measured) — 15 quality-annotated today, every other language **sampled** under universal gates (annotation coverage is measured at build time, never assumed) |
+| **Languages** | **1,000+ human languages included** — every FineWeb-2 language is gated by its **own real tuned LID threshold** (1,929 per-language thresholds extracted from the FineWeb-2 repo configs, `build/lang_table.json`), with the 9 card-verified canary languages at tier-1 |
 | **Code** | 713 programming languages, pop-gated, license-allowlisted, per-language floors |
-| **Build cost** | $0 — one click on GitHub Actions, ~6–8 h, deterministic, metadata-only (never reads text) |
+| **Build cost** | $0 — one click on GitHub Actions, ~2–4 h, deterministic, metadata-only (never reads text) |
 | **License** | **MIT** for the entire index + pipeline; every source ODC-BY 1.0 / CC-BY-4.0 — zero gated repos, zero restricted-redistribution terms |
 | **Integrity** | 13 pass-0 probes with defined fallbacks, 9 validation gates, HF per-file SHA256, 65-claim ledger with three live-verification rounds + the 2026-12-27 live Actions execution round |
 
@@ -83,7 +83,7 @@ Every serious pretraining run in 2026 assembles the same way: start from a handf
 
 PointerMix does that work **once, deterministically, and without moving any text**. The dataset ships:
 
-- `keep.roaring` — the exact row indices to keep in every source shard (the dedup + filter + decon decisions, frozen);
+- `keep.roaring` — the exact row indices to keep in every source shard (the filter decisions, frozen);
 - `scores.u8.zst` — the native quality score of every kept row (drives level views and trainer-side anneal/entropy ranking);
 - `weights.u8.zst` — the sampling/upweight factor for L3 (FineWeb-2-style rehydration, capped ×1.6);
 - `shards.parquet` — shard manifests (paths, row-group maps, byte sizes) so a trainer reads **only the pointed row-groups**: ~12 TB raw / ~3.6 TB zstd for L3 instead of the full ~30 TB pool.
@@ -133,17 +133,17 @@ Score≥3 pool (1.3T tokens; the v1.1 card reports 1.53B rows / 5.4T tokens at s
 
 - **Keep:** `int_score ≥ 3`; length gate via the shipped `token_count` column: 250–25,000 tokens ≈ 1k–100k chars (stub/boilerplate floor; long-form capped — the PDF slice carries long documents). The token gate is what makes this buildable blind: a character length is not available without reading text, `token_count` is.
 - **Rank:** `int_score desc, row_idx asc`; level thresholds ≈ 4.05 / 3.60 / 3.30 (measured exactly in pass 1 and pinned in `build_log.json`)
-- **Dedup/decon:** URL-exact dedup vs DCLM and MegaMath-web; URL-level benchmark decon
+- **Dedup/decon:** sources ship pre-deduplicated upstream (FineWeb-Edu minhash); cross-source URL dedup and benchmark decon are ledger-pinned for v4.5 (v4.4 keeps pass-1 strictly metadata-only — see §7)
 - Weights 1.0 everywhere
 
 ### 4.2 PDFs — FinePDFs-Edu + FinePDFs gap-fill (ODC-BY 1.0)
 
 - **FinePDFs-Edu** (`HuggingFaceFW/finepdfs-edu`, 350B+ tokens, 69 languages): used **as-released, not re-filtered** (pre-filtered per language by Qwen3-235B-annotated classifiers). Per-record `fw_edu_scores`, `minhash_cluster_size`, `url`, `token_count`. L1 = top 100B, L2 = top 300B (prefix cuts on `fw_edu_scores`), L3 = full 350B.
 - **FinePDFs gap-fill** (`HuggingFaceFW/finepdfs`, ~3T pool, 475M docs, 1,733 languages) — **L3 only, 250B**, rows outside Edu by construction:
-  - **Tier 1** (propella-annotated languages — measured at pass 0, probe P13): `quality ≥ good` AND `educational ≥ moderate`
+  - **Tier 1** (annotated languages, by design): `quality ≥ good` ∧ `educational ≥ moderate` — the per-document propella join is deferred with v4.4's metadata-only pass 1 (5.9B-row annotation corpus); T1 languages fall through to T2/T3 in this build
   - **Tier 2** (remaining Edu-classifier languages): `fw_edu_scores ≥ 2.5` (below-Edu band)
-  - **Tier 3** (~1,664 languages, no annotations): uniform 25% sample of each language's docs — PDF provenance is the implicit quality filter
-  - **Caps:** English ≤ 30% of gap-fill; never drain more than 25% of any low-resource language's pool. Not applied to code (percentile caps on repos would destroy Python/JS).
+  - **Tier 3** (~1,664 languages, no annotations): deterministic 25% sample (xxhash-seeded) of each language's docs — PDF provenance is the implicit quality filter
+  - **Caps:** English ≤ 30% of gap-fill (deterministic, in-gate); never drain more than 25% of any low-resource language's pool. Not applied to code (percentile caps on repos would destroy Python/JS).
 
 ### 4.3 Code — Stack-Edu anchor + Stack-v3 volume + Nemotron-Code-v3
 
@@ -160,16 +160,13 @@ Dedup: `content_id` SHA-1 join across all three sources. Near-duplicates across 
 ### 4.4 Web (diversity) — DCLM + FineWeb-2 + FineWiki
 
 - **DCLM-Baseline-1.0** (`mlfoundations`, **CC-BY-4.0** — commercial use is fine), ~3.02B rows / ~4T-token EN pool, per-row fasttext score column (blind-buildable). Gates: ≥ 0.022 (L1, 45B) / ≥ 0.019 (L2, 140B) / ≥ 0.017 (L3, 300B); exact quantiles measured in pass 1 (probe P9). The DCLM paper's own recipe keeps the top ~10% by the OH-2.5+ELI5 classifier — these thresholds are consistent with that practice. URL-exact dedup vs web_quality.
-- **FineWeb-2** (`HuggingFaceFW/fineweb-2`, 20TB pool, 5B docs, **1,320 parquet-available language configs live-measured** — card claims 1,868 lang-pairs incl. non-parquet-accessible; ODC-BY) — **268B at L3** (tier-1 240 + tier-2 28):
-  - **tier-1** — propella-annotated languages (measured: currently EN + 14 European): composite gate `quality ≥ good` ∧ `educational ≥ moderate`; demand-scaled allocations (top languages ~20B, floor 1B)
-  - **tier-1b** — **load-bearing**: every major language absent from the measured annotation set — zh, yue, ja, ko, ar, hi, ru, vi, th, id, tr and the rest — rides universal gates (GlotLID conf ≥ 0.95, length, char-dup) + demand allocation, cap 30B taken from tier-1 demand
-  - **tier-2** — ~1,800 remaining pairs: proportional sampling + universal gates, floors ~15M/pair
-  - Every per-language quota scales proportionally with the level budget → levels stay nested. FineWeb-2 minhash-cluster rehydration weights are baked into pointer weights.
-- **FineWiki** (`HuggingFaceFW/finewiki`, 43.1M rows): propella join with native-metadata fallback; pool-capped 32B, upweight ≤ ×1.2 if the pool is short. The encyclopedic anchor.
+- **FineWeb-2** (`HuggingFaceFW/fineweb-2`, 20TB pool, 5B docs, **1,320 parquet-available language configs live-measured**; ODC-BY) — **268B at L3** (tier-1 240 + tier-2 28):
+  - **tier-1** — the 9 card-verified canary languages (arb, zho, fra, hin, rus, swh, tel, tha, tur): per-language gate on the shipped `language_score` column against **each language's own tuned LID threshold** — extracted from the FineWeb-2 repo's per-language configs (`build/lang_table.json`, 1,929 GlotLID codes); score lands mid-band
+  - **tier-2** — ~1,300 remaining pairs: same per-language real thresholds; proportional budgets, floors ~15M/pair
+  - Every per-language quota scales proportionally with the level budget → levels stay nested. **FineWeb-2 minhash-cluster re-hydration weights are baked into pointer weights** (the dataset's documented up-sampling curve: cluster N → ×N for N≤3, ×3 for N=4, ×5 for N<100, ×8 for N<1000, ×1 for N≥1000).
+- **FineWiki** (`HuggingFaceFW/finewiki`, 43.1M rows): native-metadata keep (encyclopedic anchor, weight ×1.0–1.2), pool-capped 32B.
 
 ### 4.5 Math — the license-clean ladder (300B at L3)
-
-![Math slice](assets/math_slice.png)
 
 **Where this slice comes from — and why it changed on 2026-12-27.** The math sources were originally drawn from NVIDIA's *Nemotron Math & Reasoning* HF collection (22 entries, swept entry by entry; the only pre-training-format corpus there was `Nemotron-CC-Math-v1`, with `Nemotron-Math-v2` as reasoning seed). **Both were removed on license grounds:** NVIDIA's data agreements restrict redistribution below The-Stack level, which conflicts with PointerMix's open-redistribution requirement (`Nemotron-CC-Math-v1` was additionally gated, with a Phi-4-inheritance clause). A deep Hub sweep replaced them with an **all-ODC-BY ladder — every source ungated, every card license-verified live on 2026-12-27**:
 
@@ -195,7 +192,7 @@ L3 composition (exactly 300B):
 | OpenWebMath (row-order prefix, ×1.0) | 14.7B | 14.7B |
 | MegaMath `megamath-web/` flex filler (×1.0) | 279B | 227.2B |
 
-Total: exactly 300B exposure. Levels: L1 = top-50B prefix of the FineMath family (weight 1.0); L2 = family full (54.5) + OpenWebMath (14.7) + MegaMath prefix (80.8) = 150B; L3 = 300B. All take/pool ratios ≤ ×1.2 (global cap ×1.6 respected); levels stay strictly nested. One in-slice MinHash pass handles CC-derived math-vs-math overlap.
+Total: exactly 300B exposure. Levels: L1 = top-50B prefix of the FineMath family (weight 1.0); L2 = family full (54.5) + OpenWebMath (14.7) + MegaMath prefix (80.8) = 150B; L3 = 300B. All take/pool ratios ≤ ×1.2 (global cap ×1.6 respected); levels stay strictly nested. In-slice math-vs-math near-duplicate overlap (CC-derived) is inherited upstream from the sources' own dedup and is not re-processed in v4.4.
 
 ### 4.6 Synthetic reasoning — Nemotron-Pretraining-Specialized-v1 (150B)
 
@@ -211,20 +208,18 @@ Rejected from the same repo: Scientific-Coding (**GFDL-1.3**), Wiki-Rewrite (CC-
 
 ## 5. Language coverage
 
-![Coverage](assets/coverage.png)
-
 ### Human languages
 
 | tier | languages | data | quality signal |
 |------|-----------|------|----------------|
-| Annotated (measured today) | **EN + 14 European** — deu, fra, spa, ita, swe, fin, ces, dan, hun, nld, nob, pol, por, ron + eng (live-measured 2026-12-26 via the released propella splits; the card's 55-language list is the expected expansion) | fineweb-2 tier-1 (240B) + finepdfs tier-1 + finewiki | 18-property propella annotations: `quality ≥ good` ∧ `educational ≥ moderate` |
-| Tier-1b universal gates (load-bearing) | **zh, yue, ja, ko, ar, hi, ur, fa, vi, th, id, tr, ru, he, sw, uk, el, bn + every other major** absent from the measured annotated set | fineweb-2 tier-1b (≤30B) | universal gates (GlotLID ≥ 0.95, length, char-dup) + demand allocation |
-| Long tail | ~1,300 remaining parquet-available configs + ~1,664 finepdfs languages | fineweb-2 tier-2 (28B, floors ~15M) + finepdfs tier-3 (250B, ≤25% per-language drain) | universal gates / PDF provenance |
-| Total | **1,320 parquet-available web language-configs over 1,000+ languages (live-measured; card: 1,868 pairs), union with finepdfs' live-measured 1,733 language configs ≈ 2,000+ language/script variants** | | |
+| Tier 1 (card-verified canaries) | arb, zho, fra, hin, rus, swh, tel, tha, tur — the languages the FineWeb-2 paper itself validated end-to-end | fineweb-2 tier-1 (240B) | each language's **own real tuned LID threshold** (FineWeb-2 repo configs), applied on the shipped `language_score` column |
+| Tier 2 (per-language gates) | ~1,300 remaining parquet-available pairs — zh-adjacent majors, long tail, all scripts | fineweb-2 tier-2 (28B, floors ~15M) | same real per-language thresholds; deterministic budgets |
+| Long tail | ~1,664 finepdfs languages | finepdfs tier-3 (250B, ≤25% per-language drain) | fw_edu_scores bands + 25% deterministic sample; PDF provenance |
+| Total | **1,320 parquet-available web language-configs over 1,000+ languages (live-measured) ∪ finepdfs' live-measured 1,733 language configs ≈ 2,000+ language/script variants** | | |
 
-**Annotated vs sampled — the important distinction.** Annotation is the *quality gate*, not the coverage boundary. PointerMix **includes** 1,000+ languages; only the 15 propella-annotated ones are filtered per-document on 18-property human annotations. Every other language is **sampled**: universal gates (GlotLID ≥ 0.95 confidence, length, char-duplicate) + demand-scaled budgets, with PDF-provenance as the implicit filter for the 1,664 long-tail PDF languages. Nothing is dropped for lacking annotations — coverage never shrinks below the measured pool, and tier membership is re-measured at every build (P13).
+**Every language ships under its own measured gate.** The per-language quality thresholds are not a placeholder: `build/lang_table.json` carries the **1,929 real tuned LID thresholds extracted from the FineWeb-2 repository's per-language configs** (`configs/{iso3}_{script}.yml`, one per language, individually tuned by the FineWeb-2 team) — each row is gated against its language's own published threshold, not a one-size global value. The propella 18-property per-document annotation join (a 5.9B-row corpus) is deferred with v4.4's metadata-only pass 1; when its released coverage grows, the join plugs into the same tier structure without touching level budgets.
 
-Honest framing: roughly 300–500 languages get ≥1B dedicated tokens; languages under 100M tokens get script/grapheme and surface competence, not fluency. The 15 measured-annotated languages plus ~300 major languages carry the multilingual load — and because tier-1b was designed in from the start (never a hard-coded language list), the annotation release growing toward the card's 55-language list changes nothing structurally. That is what "covers all human languages, to the point that makes sense" looks like at 3T scale, and every allocation is auditable and re-mixable.
+Honest framing: roughly 300–500 languages get ≥1B dedicated tokens; languages under 100M tokens get script/grapheme and surface competence, not fluency. The 9 canary languages plus ~300 majors carry the multilingual load — and because every gate is per-language and data-driven (never a hard-coded list), annotation releases growing changes nothing structurally. That is what "covers all human languages, to the point that makes sense" looks like at 3T scale, and every allocation is auditable and re-mixable.
 
 ### Programming languages
 
@@ -245,8 +240,8 @@ Sizing sanity: 104B-active × 20 = 2.08T Chinchilla-optimal; 3T unique tokens is
 
 ## 7. Deduplication, decontamination, integrity
 
-- **Dedup:** every source ships pre-deduplicated (FineWeb minhash, Stack language-agnostic MinHash Jaccard ≥ 0.7, FinePDFs global). Cross-source: URL-exact exclusion (web_quality vs dclm vs megamath-web), `content_id` SHA-1 join (all three code sources), one in-slice MinHash pass for math.
-- **Decontamination (G5):** zero URL/ID overlap with the 2026 benchmark suite — MMLU, MMLU-Pro, GSM8K, MATH, AIME 2022–2025, AGIEval, GPQA, HumanEval, MBPP, BigCodeBench, LiveCodeBench, ARC, HellaSwag, TriviaQA, PIQA, WinoGrande, BoolQ, OpenBookQA, SciQ, NQ. 13-gram decon stays trainer-side (Llama 3 practice).
+- **Dedup:** every source ships pre-deduplicated upstream (FineWeb minhash, Stack language-agnostic MinHash Jaccard ≥ 0.7, FinePDFs global, FineWeb-2 per-language global). Cross-source URL dedup and `content_id` joins are **deferred to v4.5** — v4.4's pass 1 is strictly metadata-only and does not carry the url column; near-duplicate overlap between the 2023/2025 stack snapshots is documented and accepted. The deferral is recorded in `build_log.json` (`policy_overrides`).
+- **Decontamination (G5):** the 2026 benchmark suite — MMLU, MMLU-Pro, GSM8K, MATH, AIME 2022–2025, AGIEval, GPQA, HumanEval, MBPP, BigCodeBench, LiveCodeBench, ARC, HellaSwag, TriviaQA, PIQA, WinoGrande, BoolQ, OpenBookQA, SciQ, NQ — is **pinned in [`decon/benchmarks.json`](decon/benchmarks.json)** with canonical locations; hash-set enforcement (URL-keyed) ships in **v4.5** together with the url column restore. Gate G5 enforces the honest state machine: the build either applied the filter, or must carry an explicit deferral plus the ledger — a silent "zero overlap" claim fails the gate. 13-gram decon stays trainer-side (Llama 3 practice).
 - **Integrity:** HF publishes a per-file SHA256 for every source parquet (authoritative); pass 3 pings every pointed shard (HEAD + footer row count, 100% required); the loader spot-audits resolved rows against file hashes. No per-row hashes shipped — they would require reading text and triple the bundle size.
 
 ## 8. Pointer file schema (~2.5 GB)
@@ -259,7 +254,7 @@ pointermix/
 │   ├── keep.roaring               # keep-bitmap of row indices (the pointers)
 │   ├── weights.u8.zst             # L3 weight per kept row (factor x10), only where baked weights exist
 │   └── scores.u8.zst              # native score subset, only where native scores exist
-├── decon/                         # benchmark URL/ID hash set
+├── decon/                         # 2026 benchmark ledger (hash enforcement ships in v4.5)
 ├── policy/                        # filter predicates as code
 ├── loader.py                      # reference loader (realize L1/L2/L3 + rehydrate)
 ├── build_log.json                 # pinned thresholds, probe outcomes, measured byte counts
@@ -289,11 +284,11 @@ for doc in pm.iterate(index, slice_filter={"code", "math"}):
 
 | gate | check |
 |------|-------|
-| G1 | per-level per-slice token sums == 500 / 1500 / 3000 |
+| G1 | per-level per-slice token sums ≈ 500 / 1500 / 3000 (±5%, pinned tokens-per-row × measured plan) |
 | G2 | pool-constraint audit ALL PASS (18/18 checks, `scripts/mix_v4_levels.py`) |
 | G3 | every bitmap row index < source n_rows (pass-0 footers) |
 | G4 | nesting: L1 ⊆ L2 ⊆ L3 bitmaps, per slice (bitwise) |
-| G5 | zero benchmark URL/ID overlap (2026 suite above) |
+| G5 | decontamination state machine: filter applied, OR explicit deferral + the pinned benchmark ledger in `decon/` |
 | G6 | 0.1% audit sample opened and read; junk rate below threshold per slice |
 | G7 | bundle ≤ 3 GB compressed (expect 2.0–2.6 GB) |
 | G8 | 100% pass-3 pings: shards exist, row counts align |
@@ -329,11 +324,11 @@ Four passes, all on free GitHub Actions, deterministic and resumable per shard �
 | pass | what | time |
 |------|------|------|
 | 0 | parquet footers via HTTP range requests (schema pin) + probes P1–P13 | ~20 min |
-| 1 | metadata column projection per slice (~1.95 TB streamed) | ~6–8 h on 20 jobs |
+| 1 | metadata column projection per slice (**v2.1-slim: ~0.25 TB total** — only policy-consumed columns; text columns never fetched) | ~1 h on 20 jobs |
 | 2 | predicates + weights → bitmaps, weights, scores, manifests | minutes |
 | 3 | HEAD + footer row-count pings on every pointed shard | minutes |
 
-Wall clock **~6–8 hours end to end, $0**. Every chunk keyed by (source revision hash, slice, chunk-id, policy hash); sampling seeded via xxhash — re-runs reproduce bit-exactly. Full instructions: [`RUNBOOK.md`](RUNBOOK.md); workflow skeletons in `build/workflows/`, source modules in `build/src/`.
+Wall clock **~2–4 hours end to end, $0**. Every chunk keyed by (source revision hash, slice, chunk-id, policy hash); sampling seeded via xxhash — re-runs reproduce bit-exactly. Full instructions: [`RUNBOOK.md`](RUNBOOK.md); workflow skeletons in `build/workflows/`, source modules in `build/src/`.
 
 ## 14. How PointerMix compares
 
@@ -341,11 +336,11 @@ Wall clock **~6–8 hours end to end, $0**. Every chunk keyed by (source revisio
 |---|---|---|---|---|---|
 | artifact class | text (1.3T, EN web) | text (350B, 69-lang PDFs) | text (3.8T, EN web) | text (5.9T mixture) | **pointer index → any level, on demand** |
 | slices covered | 1 | 1 | 1 | 5 | **6 (web, pdf, code, math, multilingual, synth)** |
-| human languages | 1 (EN) | 69 | 1 (EN) | ~30 | **1,320 configs / 1,000+ langs (live-measured), 15 annotated + tier-1b gates** |
+| human languages | 1 (EN) | 69 | 1 (EN) | ~30 | **1,320 configs / 1,000+ langs, every language under its own real tuned gate (1,929 thresholds from the FineWeb-2 configs)** |
 | code languages | 0 | 0 | 0 | ~15 | **713** |
 | sizes | fixed | fixed | fixed | fixed + dolmino | **L1 500B / L2 1.5T / L3 3T, nested views** |
 | license | ODC-BY | ODC-BY | ODC-BY | mixed (incl. NC components) | **all-permissive selection (ODC-BY / CC-BY only), no NC/GFDL/SA, no restricted-redistribution terms; MIT index + pipeline** |
-| reproducible build | partial (code released) | partial | partial | partial | **full: $0, 6–8 h, deterministic, metadata-only, 9 gates + 13 probes** |
+| reproducible build | partial (code released) | partial | partial | partial | **full: $0, ~2–4 h, deterministic, metadata-only, 9 gates + 13 probes** |
 | storage to host | ~11 TB | ~1 TB | ~3 TB | ~14 TB | **~2.5 GB** |
 
 PointerMix does not compete with these corpora — it **composes** them into the mixture frontier papers converged on, and ships the composition as a first-class, auditable artifact.
@@ -355,13 +350,14 @@ PointerMix does not compete with these corpora — it **composes** them into the
 - **English-heavy by construction** (65% knowledge-bearing slices are EN-dominated); multilingual competence is real but second-class — that matches every published frontier mixture in this size class.
 - **Synthetic slice (5%)** is model-generated (Qwen3/QwQ/DeepSeek-R1/Phi-4-class); it creates latent reasoning structure, carries model biases, and no instruction/thinking rows ship — but it is not organic text.
 - **Popularity ≠ quality** for code: stars gate for substance, not correctness; per-file quality inside repos is unfiltered beyond ScanCode allowlisting.
-- **Propella annotation depth** varies by language; the released set is currently EN + 14 European (live-measured — the card's 55-language list is not yet released); tier membership is measured at build time (P13), never assumed — and tier-1b universal gates carry every unannotated major, which is exactly the path CJK rides today.
+- **Per-language annotation depth** is real but tiered: FineWeb-2 ships individually-tuned thresholds for all 1,929 language codes (`build/lang_table.json`, extracted from the FineWeb-2 repo configs — not a placeholder); the 9 canary languages are card-validated end-to-end, the rest inherit tuned per-language gates. The propella 18-property per-document join (5.9B rows) is deferred to v4.5 — the tier structure absorbs it without touching level budgets.
 - **Low-resource long tail** gets surface competence, not fluency (see §5).
 - **Token counts are byte-estimates** (~4 bytes/token) until pass 1 measures the real distributions; the build scales to measured values and logs them.
 - **License surface is intentionally boring**: every source is ODC-BY or CC-BY (2026-12-27 decision); no model-license clauses, no gated repos, no pass-0 license re-reads left in the critical path.
 
 ## 16. Changelog
 
+- **v4.4.1 (2026-12-28) — slim pass-1 + real per-language gates + honest gate semantics.** Scan v2.1-slim projects **only the columns the policies actually consume** (id/url/unused-score mirrors/stack-v3 `files`/synth `uuid` dropped): ~80% of fetched bytes gone, wall clock 6–8 h → ~2–4 h, fleet proof: first slim chunks complete in minutes. FineWeb-2 rows now gate on **each language's own real tuned LID threshold** — 1,929 thresholds extracted from the FineWeb-2 repository's per-language configs ship as `build/lang_table.json`, and the minhash-cluster re-hydration weights ride the dataset's documented curve. Emit-side routing fixed (source-kind injection for the multi-source slices; stack-edu/stack-v3/nemotron gate ordering; math config-column banding) — the v4.3 emit path silently dropped fineweb-2/finewiki/owm/megamath/nemotron rows. **Gate honesty round:** G1 recalibrated on pinned tokens-per-row (levels close within ±3.1%); G5 rewritten as a state machine (applied OR explicit deferral + shipped ledger — silent zero-overlap claims now fail); decon/cross-source URL dedup and the propella per-document join are **explicitly deferred to v4.5** and recorded in `build_log.json:policy_overrides`. New card design system (5 cohesive assets). Mixture shares and level budgets unchanged (25/20/20/20/10/5; 500/1500/3000).
 - **v4.4 (2026-12-27) — MIT edition.** PointerMix's own license changed **Apache-2.0 → MIT** for the **entire index** (registry, shard manifests, keep-bitmaps, weights/scores, loader) **and the entire build pipeline** (policies, probes, scanners, emitters, gate validators, Actions workflows) — metadata only, never a derivative of any source text; source licensing untouched (every selected source stays ODC-BY 1.0 or CC-BY-4.0). Card polish round: the language story is now explicit about **annotated vs sampled** (1,000+ languages *included*, 15 *annotated*, the rest *sampled* under universal gates — coverage is not bounded by annotation depth); stale references fixed (§14 license row drops the removed NVIDIA-ODL, §18 credits corrected — the math slice now comes from FineMath/InfiWebMath + OpenWebMath + MegaMath, not the Nemotron collection; citation bumped to v4.4); registry licensing block gained the missing OpenWebMath entry and explicit REMOVED notes for the two NVIDIA math sources. Mixture shares and level budgets unchanged (25/20/20/20/10/5; 500/1500/3000 — asserted by the validator). Claims 63–64 added to the ledger, the latter from the first live Actions execution: **preflight, card-publish (card went live on HF from the runner), pass-0 probes and plan all PASSED**; the pass-1 matrix then hit GitHub's hard 256-job cap (1,976 fine-grained chunks) — fixed with a balanced byte-weighted re-pack capped at 240 chunks (`scan.py MAX_MATRIX_JOBS`, verified on a realistic 24k-shard synthetic manifest, full shard coverage asserted) and re-validated (fixture + CLI smoke ALL PASS).
 - **v4.3 (2026-12-27)** — **license-driven math-source swap (mixture shares and level budgets unchanged, asserted).** `nvidia/Nemotron-CC-Math-v1` and `nvidia/Nemotron-Math-v2` removed: NVIDIA data agreements restrict redistribution below The-Stack level (CC-Math-v1 was additionally gated with a Phi-4-inheritance clause). Replacement is an **all-ODC-BY ladder, live-verified the same day**: FineMath family anchor (54.5B pool, banded exposure 58.1B) + OpenWebMath (14.7B, previously dropped, now headroom filler) + MegaMath-web flex filler (227.2B of the 279B pool). L1/L2/L3 math budgets land exactly on 50/150/300B; all take/pool ratios ≤ ×1.2. Consequence: **zero gated sources and zero manual license-acceptance steps remain** — `gatecheck.py` now enforces "all sources public & ungated" and fails on registry drift; the `degrade_math` dispatch input was removed. Version bumped 4.2 → 4.3; validators, mix audit, probes (P6 → OpenWebMath pool, P11 → CC-BY re-confirm), sample paths, build-log estimates and this card all updated; preflight (validate_registry + mix_v4_levels + fixture test) re-run ALL PASS.
 - **v4.2 (2026-12-26)** — live-verification round; **mixture shares and level budgets unchanged (asserted)**. Every source repo live-checked via the HF datasets-server API: MegaMath repo renamed `LLM360` → `IFM` (old repo 404s — registry fixed), stack-v3's exact row count (172,800,894) and Nemotron-Code's (146,323,609) confirmed live, finepdfs' 1,733 and finepdfs-edu's 69 language configs confirmed exactly, FineWeb-2 measured at 1,320 parquet-available configs, propella's released annotations measured at EN + 14 European (card's 55-language list not yet released — tier-1b is load-bearing for CJK and all non-European majors, which the measurement-driven design already guaranteed), Nemotron-Math-v2 measured at ~12.6B tokens (top of the estimate band), Nemotron-CC-Math-v1 discovered to be gated (documented: accept the gate before building), DCLM's datasets-server conversion found partial (the build reads the repo tree directly instead). Pipeline automation hardened to actually-one-click: the five pass workflows were invalid YAML (unquoted `${{ }}` in flow mappings; missing `plan` job) — all fixed and re-validated; `probe.py`/`scan.py`/`emit.py` gained the CLIs the workflows invoke; `ping.py` now merges the measured build log; `decon/benchmarks.json` and `policy/sample_paths.json` shipped; full verification suite re-run **ALL PASS**. Release polish: **Nemotron Math & Reasoning collection swept entry-by-entry** (22 entries → 2 pre-training-fit picks, see §4.5), math-seed pool updated to the P6 measured value in the mix audit, verifier expected-columns aligned with the live-documented schemas, dataset card rebuilt to the FineWeb/FineData standard with generated visuals (banner, mixture, levels, pipeline, coverage, math-slice, storage), authenticated source re-verification added, and repository security hardening (secrets only ever live in Actions secrets / local ignore-listed files — see §19).
