@@ -7,7 +7,7 @@ on:
         required: true
       tag:
         description: 'version tag'
-        default: 'v4.3'
+        default: 'v4.4'
   workflow_run:
     workflows: ['p3-ping']
     types: [completed]
@@ -42,4 +42,4 @@ jobs:
       - name: Push to Hugging Face
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python build/src/publish.py bundle/ --repo "${{ inputs.repo || 'your-org/pointermix' }}" --tag "${{ inputs.tag || 'v4.3' }}"
+        run: python build/src/publish.py bundle/ --repo "${{ inputs.repo || 'PointerMix' }}" --tag "${{ inputs.tag || 'v4.4' }}"
