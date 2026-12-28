@@ -1,0 +1,7718 @@
+{
+"aai_Latn": {
+"lid_min": 0.755,
+"tier": 2
+},
+"aak_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"aau_Latn": {
+"lid_min": 0.683,
+"tier": 2
+},
+"aaz_Latn": {
+"lid_min": 0.704,
+"tier": 2
+},
+"aba_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"abi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"abk_Cyrl": {
+"lid_min": 0.812,
+"tier": 2
+},
+"abn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"abq_Cyrl": {
+"lid_min": 0.876,
+"tier": 2
+},
+"abs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"abt_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"abx_Latn": {
+"lid_min": 0.782,
+"tier": 2
+},
+"aby_Latn": {
+"lid_min": 0.832,
+"tier": 2
+},
+"abz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aca_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"acd_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"ace_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ace_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"acf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ach_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"acm_Arab": {
+"lid_min": 0.304,
+"tier": 2
+},
+"acn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"acr_Latn": {
+"lid_min": 0.777,
+"tier": 2
+},
+"acu_Latn": {
+"lid_min": 0.681,
+"tier": 2
+},
+"ada_Latn": {
+"lid_min": 0.644,
+"tier": 2
+},
+"ade_Latn": {
+"lid_min": 0.825,
+"tier": 2
+},
+"adh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"adi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"adj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"adl_Latn": {
+"lid_min": 0.353,
+"tier": 2
+},
+"ady_Cyrl": {
+"lid_min": 0.324,
+"tier": 2
+},
+"adz_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"aeb_Arab": {
+"lid_min": 0.316,
+"tier": 2
+},
+"aer_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aeu_Latn": {
+"lid_min": 0.695,
+"tier": 2
+},
+"aey_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"afr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"agd_Latn": {
+"lid_min": 0.728,
+"tier": 2
+},
+"agg_Latn": {
+"lid_min": 0.878,
+"tier": 2
+},
+"agm_Latn": {
+"lid_min": 0.841,
+"tier": 2
+},
+"agn_Latn": {
+"lid_min": 0.652,
+"tier": 2
+},
+"agr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"agt_Latn": {
+"lid_min": 0.751,
+"tier": 2
+},
+"agu_Latn": {
+"lid_min": 0.842,
+"tier": 2
+},
+"agw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"agx_Cyrl": {
+"lid_min": 0.324,
+"tier": 2
+},
+"aha_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ahk_Latn": {
+"lid_min": 0.776,
+"tier": 2
+},
+"aia_Latn": {
+"lid_min": 0.805,
+"tier": 2
+},
+"aii_Syrc": {
+"lid_min": 0.678,
+"tier": 2
+},
+"aim_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ain_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ajg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aji_Latn": {
+"lid_min": 0.876,
+"tier": 2
+},
+"ajz_Latn": {
+"lid_min": 0.668,
+"tier": 2
+},
+"akb_Latn": {
+"lid_min": 0.624,
+"tier": 2
+},
+"ake_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"akh_Latn": {
+"lid_min": 0.647,
+"tier": 2
+},
+"akp_Latn": {
+"lid_min": 0.834,
+"tier": 2
+},
+"ald_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"alj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aln_Latn": {
+"lid_min": 0.337,
+"tier": 2
+},
+"alp_Latn": {
+"lid_min": 0.656,
+"tier": 2
+},
+"alq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"als_Latn": {
+"lid_min": 0.757,
+"tier": 2
+},
+"alt_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aly_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"alz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ame_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"amf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"amh_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ami_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"amk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"amm_Latn": {
+"lid_min": 0.597,
+"tier": 2
+},
+"amn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"amp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"amr_Latn": {
+"lid_min": 0.63,
+"tier": 2
+},
+"amu_Latn": {
+"lid_min": 0.82,
+"tier": 2
+},
+"amx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ang_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"anm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ann_Latn": {
+"lid_min": 0.743,
+"tier": 2
+},
+"anp_Deva": {
+"lid_min": 0.325,
+"tier": 2
+},
+"anv_Latn": {
+"lid_min": 0.767,
+"tier": 2
+},
+"any_Latn": {
+"lid_min": 0.748,
+"tier": 2
+},
+"aoi_Latn": {
+"lid_min": 0.888,
+"tier": 2
+},
+"aoj_Latn": {
+"lid_min": 0.622,
+"tier": 2
+},
+"aom_Latn": {
+"lid_min": 0.691,
+"tier": 2
+},
+"aoz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"apb_Latn": {
+"lid_min": 0.67,
+"tier": 2
+},
+"apc_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ape_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"apn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"apr_Latn": {
+"lid_min": 0.73,
+"tier": 2
+},
+"apt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"apu_Latn": {
+"lid_min": 0.603,
+"tier": 2
+},
+"apw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"apy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"apz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aqz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"arb_Arab": {
+"lid_min": 0.711,
+"tier": 1
+},
+"arb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"are_Latn": {
+"lid_min": 0.44,
+"tier": 2
+},
+"arg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"arl_Latn": {
+"lid_min": 0.674,
+"tier": 2
+},
+"arn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"arp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"arq_Arab": {
+"lid_min": 0.305,
+"tier": 2
+},
+"arr_Latn": {
+"lid_min": 0.616,
+"tier": 2
+},
+"ars_Arab": {
+"lid_min": 0.407,
+"tier": 2
+},
+"ary_Arab": {
+"lid_min": 0.418,
+"tier": 2
+},
+"arz_Arab": {
+"lid_min": 0.339,
+"tier": 2
+},
+"asg_Latn": {
+"lid_min": 0.728,
+"tier": 2
+},
+"asm_Beng": {
+"lid_min": 0.699,
+"tier": 2
+},
+"asm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"aso_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"ast_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ata_Latn": {
+"lid_min": 0.782,
+"tier": 2
+},
+"atb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"atd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"atg_Latn": {
+"lid_min": 0.81,
+"tier": 2
+},
+"ati_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"atj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"atq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"att_Latn": {
+"lid_min": 0.726,
+"tier": 2
+},
+"auc_Latn": {
+"lid_min": 0.838,
+"tier": 2
+},
+"aui_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"auy_Latn": {
+"lid_min": 0.709,
+"tier": 2
+},
+"ava_Cyrl": {
+"lid_min": 0.714,
+"tier": 2
+},
+"avk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"avn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"avt_Latn": {
+"lid_min": 0.688,
+"tier": 2
+},
+"avu_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"awa_Deva": {
+"lid_min": 0.344,
+"tier": 2
+},
+"awb_Latn": {
+"lid_min": 0.74,
+"tier": 2
+},
+"awi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"awx_Latn": {
+"lid_min": 0.33,
+"tier": 2
+},
+"ayo_Latn": {
+"lid_min": 0.315,
+"tier": 2
+},
+"ayp_Arab": {
+"lid_min": 0.311,
+"tier": 2
+},
+"ayr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"azb_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"azg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"azj_Cyrl": {
+"lid_min": 0.891,
+"tier": 2
+},
+"azj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"azz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bak_Cyrl": {
+"lid_min": 0.9,
+"tier": 2
+},
+"bam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ban_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bao_Latn": {
+"lid_min": 0.739,
+"tier": 2
+},
+"bar_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bas_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bav_Latn": {
+"lid_min": 0.658,
+"tier": 2
+},
+"bba_Latn": {
+"lid_min": 0.709,
+"tier": 2
+},
+"bbb_Latn": {
+"lid_min": 0.662,
+"tier": 2
+},
+"bbc_Latn": {
+"lid_min": 0.778,
+"tier": 2
+},
+"bbj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bbk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bbo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bbr_Latn": {
+"lid_min": 0.666,
+"tier": 2
+},
+"bch_Latn": {
+"lid_min": 0.663,
+"tier": 2
+},
+"bci_Latn": {
+"lid_min": 0.671,
+"tier": 2
+},
+"bcl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bco_Latn": {
+"lid_min": 0.871,
+"tier": 2
+},
+"bcw_Latn": {
+"lid_min": 0.806,
+"tier": 2
+},
+"bdd_Latn": {
+"lid_min": 0.783,
+"tier": 2
+},
+"bdh_Latn": {
+"lid_min": 0.832,
+"tier": 2
+},
+"bdq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bea_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bef_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bel_Cyrl": {
+"lid_min": 0.892,
+"tier": 2
+},
+"bem_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ben_Beng": {
+"lid_min": 0.872,
+"tier": 2
+},
+"ben_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"beq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bew_Latn": {
+"lid_min": 0.411,
+"tier": 2
+},
+"bex_Latn": {
+"lid_min": 0.83,
+"tier": 2
+},
+"bfd_Latn": {
+"lid_min": 0.882,
+"tier": 2
+},
+"bfo_Latn": {
+"lid_min": 0.635,
+"tier": 2
+},
+"bgr_Latn": {
+"lid_min": 0.712,
+"tier": 2
+},
+"bgs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bgt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bgz_Latn": {
+"lid_min": 0.616,
+"tier": 2
+},
+"bhg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bhl_Latn": {
+"lid_min": 0.631,
+"tier": 2
+},
+"bho_Deva": {
+"lid_min": 0.315,
+"tier": 2
+},
+"bhp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bhw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bhz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bib_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"big_Latn": {
+"lid_min": 0.637,
+"tier": 2
+},
+"bim_Latn": {
+"lid_min": 0.741,
+"tier": 2
+},
+"bin_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bis_Latn": {
+"lid_min": 0.516,
+"tier": 2
+},
+"biu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"biv_Latn": {
+"lid_min": 0.822,
+"tier": 2
+},
+"bjn_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bjn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bjp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bjr_Latn": {
+"lid_min": 0.841,
+"tier": 2
+},
+"bjv_Latn": {
+"lid_min": 0.787,
+"tier": 2
+},
+"bkd_Latn": {
+"lid_min": 0.334,
+"tier": 2
+},
+"bkl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bkq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bku_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bkv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bla_Latn": {
+"lid_min": 0.505,
+"tier": 2
+},
+"blh_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"blk_Mymr": {
+"lid_min": 0.529,
+"tier": 2
+},
+"blt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"blw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"blz_Latn": {
+"lid_min": 0.875,
+"tier": 2
+},
+"bmh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bmk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bmq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bmr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bmu_Latn": {
+"lid_min": 0.859,
+"tier": 2
+},
+"bmv_Latn": {
+"lid_min": 0.34,
+"tier": 2
+},
+"bnj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bno_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bnp_Latn": {
+"lid_min": 0.896,
+"tier": 2
+},
+"boa_Latn": {
+"lid_min": 0.656,
+"tier": 2
+},
+"bod_Tibt": {
+"lid_min": 0.682,
+"tier": 2
+},
+"boj_Latn": {
+"lid_min": 0.407,
+"tier": 2
+},
+"bom_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bon_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bor_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bos_Latn": {
+"lid_min": 0.516,
+"tier": 2
+},
+"bov_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"box_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"bpr_Latn": {
+"lid_min": 0.692,
+"tier": 2
+},
+"bps_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bpy_Beng": {
+"lid_min": 0.816,
+"tier": 2
+},
+"bqc_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"bqj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bqp_Latn": {
+"lid_min": 0.636,
+"tier": 2
+},
+"bre_Latn": {
+"lid_min": 0.809,
+"tier": 2
+},
+"brh_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bru_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"brx_Deva": {
+"lid_min": 0.736,
+"tier": 2
+},
+"brx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bsc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bsn_Latn": {
+"lid_min": 0.644,
+"tier": 2
+},
+"bsp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bsq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bss_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"btd_Latn": {
+"lid_min": 0.488,
+"tier": 2
+},
+"bth_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bts_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"btt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"btx_Latn": {
+"lid_min": 0.742,
+"tier": 2
+},
+"bud_Latn": {
+"lid_min": 0.898,
+"tier": 2
+},
+"bug_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"buk_Latn": {
+"lid_min": 0.759,
+"tier": 2
+},
+"bul_Cyrl": {
+"lid_min": 0.9,
+"tier": 2
+},
+"bum_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bus_Latn": {
+"lid_min": 0.893,
+"tier": 2
+},
+"bvc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bvd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bvr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bvz_Latn": {
+"lid_min": 0.658,
+"tier": 2
+},
+"bwd_Latn": {
+"lid_min": 0.44,
+"tier": 2
+},
+"bwi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bwq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bwu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bxh_Latn": {
+"lid_min": 0.79,
+"tier": 2
+},
+"bxr_Cyrl": {
+"lid_min": 0.622,
+"tier": 2
+},
+"byr_Latn": {
+"lid_min": 0.886,
+"tier": 2
+},
+"byv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"byx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bzd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bzh_Latn": {
+"lid_min": 0.654,
+"tier": 2
+},
+"bzi_Thai": {
+"lid_min": 0.3,
+"tier": 2
+},
+"bzj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"caa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cab_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cac_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"caf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cag_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cak_Latn": {
+"lid_min": 0.705,
+"tier": 2
+},
+"cao_Latn": {
+"lid_min": 0.608,
+"tier": 2
+},
+"cap_Latn": {
+"lid_min": 0.626,
+"tier": 2
+},
+"caq_Latn": {
+"lid_min": 0.304,
+"tier": 2
+},
+"car_Latn": {
+"lid_min": 0.321,
+"tier": 2
+},
+"cas_Latn": {
+"lid_min": 0.728,
+"tier": 2
+},
+"cat_Latn": {
+"lid_min": 0.815,
+"tier": 2
+},
+"cav_Latn": {
+"lid_min": 0.654,
+"tier": 2
+},
+"cax_Latn": {
+"lid_min": 0.696,
+"tier": 2
+},
+"cbc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cbi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cbk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cbr_Latn": {
+"lid_min": 0.633,
+"tier": 2
+},
+"cbs_Latn": {
+"lid_min": 0.698,
+"tier": 2
+},
+"cbt_Latn": {
+"lid_min": 0.748,
+"tier": 2
+},
+"cbu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cbv_Latn": {
+"lid_min": 0.657,
+"tier": 2
+},
+"cce_Latn": {
+"lid_min": 0.544,
+"tier": 2
+},
+"cco_Latn": {
+"lid_min": 0.871,
+"tier": 2
+},
+"ccp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cdf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ceb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ceg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cek_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ces_Latn": {
+"lid_min": 0.88,
+"tier": 2
+},
+"cfm_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"cgc_Latn": {
+"lid_min": 0.368,
+"tier": 2
+},
+"cgg_Latn": {
+"lid_min": 0.388,
+"tier": 2
+},
+"cha_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"chd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"che_Cyrl": {
+"lid_min": 0.66,
+"tier": 2
+},
+"chf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"chj_Latn": {
+"lid_min": 0.877,
+"tier": 2
+},
+"chk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cho_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"chq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"chr_Cher": {
+"lid_min": 0.797,
+"tier": 2
+},
+"chr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"chu_Cyrl": {
+"lid_min": 0.425,
+"tier": 2
+},
+"chv_Cyrl": {
+"lid_min": 0.732,
+"tier": 2
+},
+"chw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"chz_Latn": {
+"lid_min": 0.845,
+"tier": 2
+},
+"cjk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cjo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cjp_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"cjs_Cyrl": {
+"lid_min": 0.332,
+"tier": 2
+},
+"cjv_Latn": {
+"lid_min": 0.784,
+"tier": 2
+},
+"ckb_Arab": {
+"lid_min": 0.713,
+"tier": 2
+},
+"cko_Latn": {
+"lid_min": 0.822,
+"tier": 2
+},
+"ckt_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cle_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"clu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cly_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cme_Latn": {
+"lid_min": 0.89,
+"tier": 2
+},
+"cmn_Hani": {
+"lid_min": 0.692,
+"tier": 2
+},
+"cmo_Khmr": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cmr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cnh_Latn": {
+"lid_min": 0.748,
+"tier": 2
+},
+"cni_Latn": {
+"lid_min": 0.635,
+"tier": 2
+},
+"cnk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cnl_Latn": {
+"lid_min": 0.394,
+"tier": 2
+},
+"cnt_Latn": {
+"lid_min": 0.824,
+"tier": 2
+},
+"cnw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"coe_Latn": {
+"lid_min": 0.814,
+"tier": 2
+},
+"cof_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cok_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"con_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cop_Copt": {
+"lid_min": 0.498,
+"tier": 2
+},
+"cor_Latn": {
+"lid_min": 0.656,
+"tier": 2
+},
+"cos_Latn": {
+"lid_min": 0.518,
+"tier": 2
+},
+"cot_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cou_Latn": {
+"lid_min": 0.32,
+"tier": 2
+},
+"cpa_Latn": {
+"lid_min": 0.642,
+"tier": 2
+},
+"cpb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cpc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cpu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cpy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"crh_Cyrl": {
+"lid_min": 0.723,
+"tier": 2
+},
+"crh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cri_Latn": {
+"lid_min": 0.463,
+"tier": 2
+},
+"crj_Cans": {
+"lid_min": 0.3,
+"tier": 2
+},
+"crk_Cans": {
+"lid_min": 0.446,
+"tier": 2
+},
+"crk_Latn": {
+"lid_min": 0.429,
+"tier": 2
+},
+"crl_Cans": {
+"lid_min": 0.848,
+"tier": 2
+},
+"crm_Cans": {
+"lid_min": 0.3,
+"tier": 2
+},
+"crn_Latn": {
+"lid_min": 0.32,
+"tier": 2
+},
+"crs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"crt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"crx_Latn": {
+"lid_min": 0.759,
+"tier": 2
+},
+"csb_Latn": {
+"lid_min": 0.339,
+"tier": 2
+},
+"csk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cso_Latn": {
+"lid_min": 0.86,
+"tier": 2
+},
+"csw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"csy_Latn": {
+"lid_min": 0.527,
+"tier": 2
+},
+"cta_Latn": {
+"lid_min": 0.892,
+"tier": 2
+},
+"ctd_Latn": {
+"lid_min": 0.65,
+"tier": 2
+},
+"cto_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ctp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ctu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cub_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cuc_Latn": {
+"lid_min": 0.316,
+"tier": 2
+},
+"cui_Latn": {
+"lid_min": 0.375,
+"tier": 2
+},
+"cuk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cul_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"cut_Latn": {
+"lid_min": 0.687,
+"tier": 2
+},
+"cux_Latn": {
+"lid_min": 0.866,
+"tier": 2
+},
+"cwe_Latn": {
+"lid_min": 0.375,
+"tier": 2
+},
+"cwt_Latn": {
+"lid_min": 0.802,
+"tier": 2
+},
+"cya_Latn": {
+"lid_min": 0.701,
+"tier": 2
+},
+"cym_Latn": {
+"lid_min": 0.745,
+"tier": 2
+},
+"czt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"daa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dad_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"daf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dag_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dah_Latn": {
+"lid_min": 0.686,
+"tier": 2
+},
+"dak_Latn": {
+"lid_min": 0.892,
+"tier": 2
+},
+"dan_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dar_Cyrl": {
+"lid_min": 0.73,
+"tier": 2
+},
+"dbq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ddg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ddn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ded_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"des_Latn": {
+"lid_min": 0.848,
+"tier": 2
+},
+"deu_Latn": {
+"lid_min": 0.821,
+"tier": 2
+},
+"dga_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dgc_Latn": {
+"lid_min": 0.819,
+"tier": 2
+},
+"dgi_Latn": {
+"lid_min": 0.755,
+"tier": 2
+},
+"dgr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dgz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dhg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dhm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dhv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"did_Latn": {
+"lid_min": 0.345,
+"tier": 2
+},
+"dig_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dik_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dip_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"diq_Latn": {
+"lid_min": 0.519,
+"tier": 2
+},
+"dis_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"diu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"div_Thaa": {
+"lid_min": 0.9,
+"tier": 2
+},
+"dje_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"djk_Latn": {
+"lid_min": 0.444,
+"tier": 2
+},
+"djr_Latn": {
+"lid_min": 0.669,
+"tier": 2
+},
+"dks_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dln_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dng_Cyrl": {
+"lid_min": 0.596,
+"tier": 2
+},
+"dnj_Latn": {
+"lid_min": 0.872,
+"tier": 2
+},
+"dnw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dob_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"doi_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dop_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"dos_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dow_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"drg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dru_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dsb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dsh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dtb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dtp_Latn": {
+"lid_min": 0.642,
+"tier": 2
+},
+"dts_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"dty_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dua_Latn": {
+"lid_min": 0.693,
+"tier": 2
+},
+"due_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dug_Latn": {
+"lid_min": 0.327,
+"tier": 2
+},
+"duo_Latn": {
+"lid_min": 0.783,
+"tier": 2
+},
+"dur_Latn": {
+"lid_min": 0.72,
+"tier": 2
+},
+"dwr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"dww_Latn": {
+"lid_min": 0.51,
+"tier": 2
+},
+"dyi_Latn": {
+"lid_min": 0.896,
+"tier": 2
+},
+"dyo_Latn": {
+"lid_min": 0.658,
+"tier": 2
+},
+"dyu_Latn": {
+"lid_min": 0.718,
+"tier": 2
+},
+"dzo_Tibt": {
+"lid_min": 0.32,
+"tier": 2
+},
+"ebk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"efi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"eka_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ekk_Latn": {
+"lid_min": 0.638,
+"tier": 2
+},
+"eko_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ell_Grek": {
+"lid_min": 0.826,
+"tier": 2
+},
+"eme_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"emi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"eml_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"emp_Latn": {
+"lid_min": 0.765,
+"tier": 2
+},
+"enb_Latn": {
+"lid_min": 0.55,
+"tier": 2
+},
+"enl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"enm_Latn": {
+"lid_min": 0.389,
+"tier": 2
+},
+"enq_Latn": {
+"lid_min": 0.321,
+"tier": 2
+},
+"enx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"epo_Latn": {
+"lid_min": 0.837,
+"tier": 2
+},
+"eri_Latn": {
+"lid_min": 0.526,
+"tier": 2
+},
+"ese_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"esi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"esk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ess_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"esu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"eto_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"etr_Latn": {
+"lid_min": 0.61,
+"tier": 2
+},
+"etu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"eus_Latn": {
+"lid_min": 0.701,
+"tier": 2
+},
+"eve_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ewe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ewo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ext_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"eza_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"faa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fad_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fai_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fal_Latn": {
+"lid_min": 0.687,
+"tier": 2
+},
+"fan_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fao_Latn": {
+"lid_min": 0.431,
+"tier": 2
+},
+"far_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fas_Arab": {
+"lid_min": 0.85,
+"tier": 2
+},
+"fat_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ffm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fij_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fil_Latn": {
+"lid_min": 0.68,
+"tier": 2
+},
+"fin_Latn": {
+"lid_min": 0.764,
+"tier": 2
+},
+"fit_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fkv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fmu_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fon_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"for_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fra_Latn": {
+"lid_min": 0.824,
+"tier": 1
+},
+"frd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fro_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"frp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"frr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fry_Latn": {
+"lid_min": 0.723,
+"tier": 2
+},
+"fub_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fud_Latn": {
+"lid_min": 0.366,
+"tier": 2
+},
+"fue_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fuf_Latn": {
+"lid_min": 0.459,
+"tier": 2
+},
+"fuh_Latn": {
+"lid_min": 0.336,
+"tier": 2
+},
+"fuq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fur_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fuv_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"fuv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gaa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gag_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gag_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gah_Latn": {
+"lid_min": 0.644,
+"tier": 2
+},
+"gai_Latn": {
+"lid_min": 0.635,
+"tier": 2
+},
+"gam_Latn": {
+"lid_min": 0.629,
+"tier": 2
+},
+"gaw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gaz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gbi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gbo_Latn": {
+"lid_min": 0.875,
+"tier": 2
+},
+"gbr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gcf_Latn": {
+"lid_min": 0.677,
+"tier": 2
+},
+"gcr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gde_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"gdg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gdn_Latn": {
+"lid_min": 0.572,
+"tier": 2
+},
+"gdr_Latn": {
+"lid_min": 0.646,
+"tier": 2
+},
+"geb_Latn": {
+"lid_min": 0.702,
+"tier": 2
+},
+"gej_Latn": {
+"lid_min": 0.878,
+"tier": 2
+},
+"gfk_Latn": {
+"lid_min": 0.671,
+"tier": 2
+},
+"ghe_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ghs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gid_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gil_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"giz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gjn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gkn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gla_Latn": {
+"lid_min": 0.637,
+"tier": 2
+},
+"gle_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"glg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"glk_Arab": {
+"lid_min": 0.448,
+"tier": 2
+},
+"glv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gmh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gmv_Ethi": {
+"lid_min": 0.845,
+"tier": 2
+},
+"gmv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gna_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gnb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gnd_Latn": {
+"lid_min": 0.579,
+"tier": 2
+},
+"gng_Latn": {
+"lid_min": 0.762,
+"tier": 2
+},
+"gnn_Latn": {
+"lid_min": 0.76,
+"tier": 2
+},
+"gnw_Latn": {
+"lid_min": 0.37,
+"tier": 2
+},
+"goa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gof_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gof_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gog_Latn": {
+"lid_min": 0.737,
+"tier": 2
+},
+"goh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gom_Deva": {
+"lid_min": 0.72,
+"tier": 2
+},
+"gom_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gor_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gos_Latn": {
+"lid_min": 0.675,
+"tier": 2
+},
+"got_Goth": {
+"lid_min": 0.6,
+"tier": 2
+},
+"got_Latn": {
+"lid_min": 0.728,
+"tier": 2
+},
+"gqr_Latn": {
+"lid_min": 0.736,
+"tier": 2
+},
+"grc_Grek": {
+"lid_min": 0.814,
+"tier": 2
+},
+"grt_Beng": {
+"lid_min": 0.663,
+"tier": 2
+},
+"gso_Latn": {
+"lid_min": 0.893,
+"tier": 2
+},
+"gsw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gub_Latn": {
+"lid_min": 0.652,
+"tier": 2
+},
+"guc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gud_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gug_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"guh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gui_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"guj_Gujr": {
+"lid_min": 0.728,
+"tier": 2
+},
+"guj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"guk_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gul_Latn": {
+"lid_min": 0.451,
+"tier": 2
+},
+"gum_Latn": {
+"lid_min": 0.638,
+"tier": 2
+},
+"gun_Latn": {
+"lid_min": 0.661,
+"tier": 2
+},
+"guo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"guq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gur_Latn": {
+"lid_min": 0.441,
+"tier": 2
+},
+"guu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"guw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gux_Latn": {
+"lid_min": 0.716,
+"tier": 2
+},
+"guz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gvc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gvf_Latn": {
+"lid_min": 0.721,
+"tier": 2
+},
+"gvl_Latn": {
+"lid_min": 0.855,
+"tier": 2
+},
+"gvn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gwi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"gwr_Latn": {
+"lid_min": 0.439,
+"tier": 2
+},
+"gya_Latn": {
+"lid_min": 0.762,
+"tier": 2
+},
+"gym_Latn": {
+"lid_min": 0.65,
+"tier": 2
+},
+"gyr_Latn": {
+"lid_min": 0.637,
+"tier": 2
+},
+"hac_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hae_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hag_Latn": {
+"lid_min": 0.815,
+"tier": 2
+},
+"hak_Hani": {
+"lid_min": 0.636,
+"tier": 2
+},
+"hak_Latn": {
+"lid_min": 0.575,
+"tier": 2
+},
+"hat_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hau_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"haw_Latn": {
+"lid_min": 0.803,
+"tier": 2
+},
+"hay_Latn": {
+"lid_min": 0.702,
+"tier": 2
+},
+"hbo_Hebr": {
+"lid_min": 0.657,
+"tier": 2
+},
+"hch_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"heb_Hebr": {
+"lid_min": 0.9,
+"tier": 2
+},
+"heg_Latn": {
+"lid_min": 0.655,
+"tier": 2
+},
+"heh_Latn": {
+"lid_min": 0.578,
+"tier": 2
+},
+"her_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hif_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hig_Latn": {
+"lid_min": 0.8,
+"tier": 2
+},
+"hil_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hin_Deva": {
+"lid_min": 0.692,
+"tier": 1
+},
+"hin_Latn": {
+"lid_min": 0.4,
+"tier": 2
+},
+"hix_Latn": {
+"lid_min": 0.594,
+"tier": 2
+},
+"hla_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hlt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hmr_Latn": {
+"lid_min": 0.494,
+"tier": 2
+},
+"hne_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hnj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hnn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hns_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hoc_Latn": {
+"lid_min": 0.42,
+"tier": 2
+},
+"hoc_Wara": {
+"lid_min": 0.475,
+"tier": 2
+},
+"hop_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hot_Latn": {
+"lid_min": 0.825,
+"tier": 2
+},
+"hra_Latn": {
+"lid_min": 0.387,
+"tier": 2
+},
+"hrv_Latn": {
+"lid_min": 0.467,
+"tier": 2
+},
+"hrx_Latn": {
+"lid_min": 0.541,
+"tier": 2
+},
+"hsb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hto_Latn": {
+"lid_min": 0.767,
+"tier": 2
+},
+"hub_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hui_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hun_Latn": {
+"lid_min": 0.744,
+"tier": 2
+},
+"hus_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"huu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"huv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hvn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hwc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"hye_Armn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"hyw_Armn": {
+"lid_min": 0.796,
+"tier": 2
+},
+"ian_Latn": {
+"lid_min": 0.802,
+"tier": 2
+},
+"iba_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ibg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ibo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"icr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ido_Latn": {
+"lid_min": 0.697,
+"tier": 2
+},
+"idu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ifa_Latn": {
+"lid_min": 0.716,
+"tier": 2
+},
+"ifb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ife_Latn": {
+"lid_min": 0.779,
+"tier": 2
+},
+"ifk_Latn": {
+"lid_min": 0.668,
+"tier": 2
+},
+"ifu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ify_Latn": {
+"lid_min": 0.712,
+"tier": 2
+},
+"ige_Latn": {
+"lid_min": 0.549,
+"tier": 2
+},
+"ign_Latn": {
+"lid_min": 0.628,
+"tier": 2
+},
+"ike_Cans": {
+"lid_min": 0.515,
+"tier": 2
+},
+"ikk_Latn": {
+"lid_min": 0.757,
+"tier": 2
+},
+"ikt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ikw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ilb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ile_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ilo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"imo_Latn": {
+"lid_min": 0.672,
+"tier": 2
+},
+"ina_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"inb_Latn": {
+"lid_min": 0.734,
+"tier": 2
+},
+"ind_Latn": {
+"lid_min": 0.685,
+"tier": 2
+},
+"inh_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ino_Latn": {
+"lid_min": 0.702,
+"tier": 2
+},
+"iou_Latn": {
+"lid_min": 0.822,
+"tier": 2
+},
+"ipi_Latn": {
+"lid_min": 0.719,
+"tier": 2
+},
+"iqw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"iri_Latn": {
+"lid_min": 0.389,
+"tier": 2
+},
+"irk_Latn": {
+"lid_min": 0.699,
+"tier": 2
+},
+"iry_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"isd_Latn": {
+"lid_min": 0.713,
+"tier": 2
+},
+"ish_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"isl_Latn": {
+"lid_min": 0.863,
+"tier": 2
+},
+"iso_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ita_Latn": {
+"lid_min": 0.817,
+"tier": 2
+},
+"itl_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"itv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ium_Latn": {
+"lid_min": 0.303,
+"tier": 2
+},
+"ivb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ivv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"iws_Latn": {
+"lid_min": 0.777,
+"tier": 2
+},
+"ixl_Latn": {
+"lid_min": 0.32,
+"tier": 2
+},
+"izr_Latn": {
+"lid_min": 0.771,
+"tier": 2
+},
+"izz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jaa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jac_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jae_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jbo_Latn": {
+"lid_min": 0.768,
+"tier": 2
+},
+"jbu_Latn": {
+"lid_min": 0.717,
+"tier": 2
+},
+"jic_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jiv_Latn": {
+"lid_min": 0.736,
+"tier": 2
+},
+"jmc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jpn_Jpan": {
+"lid_min": 0.886,
+"tier": 2
+},
+"jra_Latn": {
+"lid_min": 0.799,
+"tier": 2
+},
+"jun_Orya": {
+"lid_min": 0.3,
+"tier": 2
+},
+"jvn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kaa_Cyrl": {
+"lid_min": 0.5,
+"tier": 2
+},
+"kaa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kab_Latn": {
+"lid_min": 0.645,
+"tier": 2
+},
+"kac_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kak_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kal_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kan_Knda": {
+"lid_min": 0.9,
+"tier": 2
+},
+"kan_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kao_Latn": {
+"lid_min": 0.746,
+"tier": 2
+},
+"kap_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kaq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kas_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kas_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kas_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kat_Geor": {
+"lid_min": 0.9,
+"tier": 2
+},
+"kaz_Cyrl": {
+"lid_min": 0.844,
+"tier": 2
+},
+"kbc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kbd_Cyrl": {
+"lid_min": 0.73,
+"tier": 2
+},
+"kbh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kbm_Latn": {
+"lid_min": 0.654,
+"tier": 2
+},
+"kbo_Latn": {
+"lid_min": 0.478,
+"tier": 2
+},
+"kbp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kbq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kbr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kby_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kca_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kcg_Latn": {
+"lid_min": 0.663,
+"tier": 2
+},
+"kck_Latn": {
+"lid_min": 0.465,
+"tier": 2
+},
+"kdc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kde_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kdh_Latn": {
+"lid_min": 0.606,
+"tier": 2
+},
+"kdi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kdj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kdl_Latn": {
+"lid_min": 0.794,
+"tier": 2
+},
+"kdr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kea_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kei_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kek_Latn": {
+"lid_min": 0.555,
+"tier": 2
+},
+"ken_Latn": {
+"lid_min": 0.686,
+"tier": 2
+},
+"keo_Latn": {
+"lid_min": 0.846,
+"tier": 2
+},
+"ker_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kew_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kex_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kez_Latn": {
+"lid_min": 0.759,
+"tier": 2
+},
+"kff_Telu": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kgf_Latn": {
+"lid_min": 0.643,
+"tier": 2
+},
+"kgk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kgp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kgr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kha_Latn": {
+"lid_min": 0.718,
+"tier": 2
+},
+"khk_Cyrl": {
+"lid_min": 0.889,
+"tier": 2
+},
+"khm_Khmr": {
+"lid_min": 0.3,
+"tier": 2
+},
+"khq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"khs_Latn": {
+"lid_min": 0.595,
+"tier": 2
+},
+"khy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"khz_Latn": {
+"lid_min": 0.643,
+"tier": 2
+},
+"kia_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kij_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kik_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kin_Latn": {
+"lid_min": 0.575,
+"tier": 2
+},
+"kir_Cyrl": {
+"lid_min": 0.756,
+"tier": 2
+},
+"kiu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kix_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kjb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kje_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kjh_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kjs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kkc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kki_Latn": {
+"lid_min": 0.35,
+"tier": 2
+},
+"kkj_Latn": {
+"lid_min": 0.853,
+"tier": 2
+},
+"kkl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kle_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"klt_Latn": {
+"lid_min": 0.404,
+"tier": 2
+},
+"klv_Latn": {
+"lid_min": 0.382,
+"tier": 2
+},
+"kma_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmr_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmr_Latn": {
+"lid_min": 0.858,
+"tier": 2
+},
+"kms_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kmy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"knc_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"knc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kne_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"knf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kng_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"knj_Latn": {
+"lid_min": 0.638,
+"tier": 2
+},
+"knk_Latn": {
+"lid_min": 0.752,
+"tier": 2
+},
+"kno_Latn": {
+"lid_min": 0.893,
+"tier": 2
+},
+"knv_Latn": {
+"lid_min": 0.762,
+"tier": 2
+},
+"knx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kny_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kog_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"koi_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"koo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kor_Hang": {
+"lid_min": 0.842,
+"tier": 2
+},
+"kos_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kpe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kpf_Latn": {
+"lid_min": 0.641,
+"tier": 2
+},
+"kpg_Latn": {
+"lid_min": 0.624,
+"tier": 2
+},
+"kpj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kpq_Latn": {
+"lid_min": 0.474,
+"tier": 2
+},
+"kpr_Latn": {
+"lid_min": 0.701,
+"tier": 2
+},
+"kpv_Cyrl": {
+"lid_min": 0.596,
+"tier": 2
+},
+"kpw_Latn": {
+"lid_min": 0.348,
+"tier": 2
+},
+"kpx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kpz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kqa_Latn": {
+"lid_min": 0.484,
+"tier": 2
+},
+"kqc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kqe_Latn": {
+"lid_min": 0.339,
+"tier": 2
+},
+"kqf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kql_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kqn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kqo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kqp_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"kqs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kqw_Latn": {
+"lid_min": 0.874,
+"tier": 2
+},
+"kqy_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"krc_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kri_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"krj_Latn": {
+"lid_min": 0.709,
+"tier": 2
+},
+"krl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kru_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"krx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksd_Latn": {
+"lid_min": 0.794,
+"tier": 2
+},
+"ksf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kss_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ksw_Mymr": {
+"lid_min": 0.9,
+"tier": 2
+},
+"ktb_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ktj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ktm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kto_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ktu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ktz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kua_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kub_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kud_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kue_Latn": {
+"lid_min": 0.777,
+"tier": 2
+},
+"kuj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kum_Cyrl": {
+"lid_min": 0.65,
+"tier": 2
+},
+"kup_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kus_Latn": {
+"lid_min": 0.883,
+"tier": 2
+},
+"kvg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kvj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kvn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kwd_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"kwf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kwi_Latn": {
+"lid_min": 0.686,
+"tier": 2
+},
+"kwj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kwn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kwy_Latn": {
+"lid_min": 0.557,
+"tier": 2
+},
+"kxc_Ethi": {
+"lid_min": 0.775,
+"tier": 2
+},
+"kxm_Thai": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kxw_Latn": {
+"lid_min": 0.639,
+"tier": 2
+},
+"kyc_Latn": {
+"lid_min": 0.708,
+"tier": 2
+},
+"kyf_Latn": {
+"lid_min": 0.607,
+"tier": 2
+},
+"kyg_Latn": {
+"lid_min": 0.716,
+"tier": 2
+},
+"kyq_Latn": {
+"lid_min": 0.846,
+"tier": 2
+},
+"kyu_Kali": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kyu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kyu_Mymr": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kyz_Latn": {
+"lid_min": 0.794,
+"tier": 2
+},
+"kze_Latn": {
+"lid_min": 0.724,
+"tier": 2
+},
+"kzf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kzj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"kzn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lac_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lad_Hebr": {
+"lid_min": 0.691,
+"tier": 2
+},
+"lad_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lai_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"laj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lao_Laoo": {
+"lid_min": 0.691,
+"tier": 2
+},
+"lap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"las_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lat_Latn": {
+"lid_min": 0.727,
+"tier": 2
+},
+"law_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lbb_Latn": {
+"lid_min": 0.765,
+"tier": 2
+},
+"lbe_Cyrl": {
+"lid_min": 0.789,
+"tier": 2
+},
+"lbj_Tibt": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lbk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lcm_Latn": {
+"lid_min": 0.72,
+"tier": 2
+},
+"lcp_Thai": {
+"lid_min": 0.367,
+"tier": 2
+},
+"ldi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ldn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lea_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"led_Latn": {
+"lid_min": 0.392,
+"tier": 2
+},
+"lee_Latn": {
+"lid_min": 0.762,
+"tier": 2
+},
+"lef_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"leh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lem_Latn": {
+"lid_min": 0.861,
+"tier": 2
+},
+"leu_Latn": {
+"lid_min": 0.458,
+"tier": 2
+},
+"lew_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lex_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lez_Cyrl": {
+"lid_min": 0.69,
+"tier": 2
+},
+"lfn_Cyrl": {
+"lid_min": 0.307,
+"tier": 2
+},
+"lfn_Latn": {
+"lid_min": 0.772,
+"tier": 2
+},
+"lgg_Latn": {
+"lid_min": 0.632,
+"tier": 2
+},
+"lgl_Latn": {
+"lid_min": 0.435,
+"tier": 2
+},
+"lgm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lhi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lhu_Latn": {
+"lid_min": 0.802,
+"tier": 2
+},
+"lia_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"lid_Latn": {
+"lid_min": 0.638,
+"tier": 2
+},
+"lif_Deva": {
+"lid_min": 0.892,
+"tier": 2
+},
+"lif_Limb": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lij_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lim_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lin_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lip_Latn": {
+"lid_min": 0.782,
+"tier": 2
+},
+"lis_Lisu": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lit_Latn": {
+"lid_min": 0.699,
+"tier": 2
+},
+"liv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ljp_Latn": {
+"lid_min": 0.603,
+"tier": 2
+},
+"lki_Arab": {
+"lid_min": 0.312,
+"tier": 2
+},
+"llb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lld_Latn": {
+"lid_min": 0.518,
+"tier": 2
+},
+"llg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lln_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lmk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lmp_Latn": {
+"lid_min": 0.781,
+"tier": 2
+},
+"lnd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lob_Latn": {
+"lid_min": 0.395,
+"tier": 2
+},
+"loe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"log_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lok_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lol_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lom_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"loq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"loz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lrc_Arab": {
+"lid_min": 0.327,
+"tier": 2
+},
+"lsi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lsm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ltg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ltz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lua_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lub_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"luc_Latn": {
+"lid_min": 0.806,
+"tier": 2
+},
+"lud_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lue_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lug_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lun_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"luo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lus_Latn": {
+"lid_min": 0.623,
+"tier": 2
+},
+"lvs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lwg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lwo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lww_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"lzh_Hani": {
+"lid_min": 0.386,
+"tier": 2
+},
+"maa_Latn": {
+"lid_min": 0.889,
+"tier": 2
+},
+"mad_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"maf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mag_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mah_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mai_Deva": {
+"lid_min": 0.41,
+"tier": 2
+},
+"maj_Latn": {
+"lid_min": 0.765,
+"tier": 2
+},
+"mak_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mal_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mal_Mlym": {
+"lid_min": 0.9,
+"tier": 2
+},
+"mam_Latn": {
+"lid_min": 0.67,
+"tier": 2
+},
+"maq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mar_Deva": {
+"lid_min": 0.9,
+"tier": 2
+},
+"mar_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mas_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mau_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"maw_Latn": {
+"lid_min": 0.695,
+"tier": 2
+},
+"max_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"maz_Latn": {
+"lid_min": 0.788,
+"tier": 2
+},
+"mbb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbh_Latn": {
+"lid_min": 0.721,
+"tier": 2
+},
+"mbi_Latn": {
+"lid_min": 0.737,
+"tier": 2
+},
+"mbj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mbt_Latn": {
+"lid_min": 0.852,
+"tier": 2
+},
+"mca_Latn": {
+"lid_min": 0.669,
+"tier": 2
+},
+"mcb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mcd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mcf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mck_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mcn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mco_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mcp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mcq_Latn": {
+"lid_min": 0.72,
+"tier": 2
+},
+"mcu_Latn": {
+"lid_min": 0.83,
+"tier": 2
+},
+"mda_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mdf_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mdy_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"med_Latn": {
+"lid_min": 0.723,
+"tier": 2
+},
+"mee_Latn": {
+"lid_min": 0.683,
+"tier": 2
+},
+"mej_Latn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"mek_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"men_Latn": {
+"lid_min": 0.803,
+"tier": 2
+},
+"meq_Latn": {
+"lid_min": 0.849,
+"tier": 2
+},
+"mer_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"met_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"meu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mev_Latn": {
+"lid_min": 0.33,
+"tier": 2
+},
+"mfe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mfg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mfh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mfi_Latn": {
+"lid_min": 0.762,
+"tier": 2
+},
+"mfk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mfq_Latn": {
+"lid_min": 0.379,
+"tier": 2
+},
+"mfy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mfz_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"mgc_Latn": {
+"lid_min": 0.811,
+"tier": 2
+},
+"mgh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mgm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mgo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mgr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mhi_Latn": {
+"lid_min": 0.644,
+"tier": 2
+},
+"mhl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mhr_Cyrl": {
+"lid_min": 0.681,
+"tier": 2
+},
+"mhw_Latn": {
+"lid_min": 0.697,
+"tier": 2
+},
+"mhx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mhy_Latn": {
+"lid_min": 0.621,
+"tier": 2
+},
+"mib_Latn": {
+"lid_min": 0.581,
+"tier": 2
+},
+"mic_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mie_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mif_Latn": {
+"lid_min": 0.746,
+"tier": 2
+},
+"mig_Latn": {
+"lid_min": 0.775,
+"tier": 2
+},
+"mih_Latn": {
+"lid_min": 0.748,
+"tier": 2
+},
+"mil_Latn": {
+"lid_min": 0.823,
+"tier": 2
+},
+"mim_Latn": {
+"lid_min": 0.783,
+"tier": 2
+},
+"min_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"min_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mio_Latn": {
+"lid_min": 0.625,
+"tier": 2
+},
+"mip_Latn": {
+"lid_min": 0.44,
+"tier": 2
+},
+"miq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mir_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mit_Latn": {
+"lid_min": 0.746,
+"tier": 2
+},
+"miy_Latn": {
+"lid_min": 0.877,
+"tier": 2
+},
+"miz_Latn": {
+"lid_min": 0.884,
+"tier": 2
+},
+"mjc_Latn": {
+"lid_min": 0.545,
+"tier": 2
+},
+"mjw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mkd_Cyrl": {
+"lid_min": 0.88,
+"tier": 2
+},
+"mkl_Latn": {
+"lid_min": 0.663,
+"tier": 2
+},
+"mkn_Latn": {
+"lid_min": 0.728,
+"tier": 2
+},
+"mks_Latn": {
+"lid_min": 0.864,
+"tier": 2
+},
+"mkz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mlh_Latn": {
+"lid_min": 0.804,
+"tier": 2
+},
+"mlp_Latn": {
+"lid_min": 0.574,
+"tier": 2
+},
+"mlt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mlu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mmn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mmx_Latn": {
+"lid_min": 0.342,
+"tier": 2
+},
+"mna_Latn": {
+"lid_min": 0.754,
+"tier": 2
+},
+"mnb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mnf_Latn": {
+"lid_min": 0.744,
+"tier": 2
+},
+"mni_Beng": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mni_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mni_Mtei": {
+"lid_min": 0.799,
+"tier": 2
+},
+"mnk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mns_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mnw_Mymr": {
+"lid_min": 0.48,
+"tier": 2
+},
+"mnx_Latn": {
+"lid_min": 0.676,
+"tier": 2
+},
+"mny_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"moa_Latn": {
+"lid_min": 0.675,
+"tier": 2
+},
+"moc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mog_Latn": {
+"lid_min": 0.318,
+"tier": 2
+},
+"moh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mop_Latn": {
+"lid_min": 0.807,
+"tier": 2
+},
+"mor_Latn": {
+"lid_min": 0.729,
+"tier": 2
+},
+"mos_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mox_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mpg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mph_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mpm_Latn": {
+"lid_min": 0.884,
+"tier": 2
+},
+"mpp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mps_Latn": {
+"lid_min": 0.621,
+"tier": 2
+},
+"mpt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mpx_Latn": {
+"lid_min": 0.652,
+"tier": 2
+},
+"mqb_Latn": {
+"lid_min": 0.865,
+"tier": 2
+},
+"mqj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mqy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mrg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mri_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mrj_Cyrl": {
+"lid_min": 0.355,
+"tier": 2
+},
+"mrq_Latn": {
+"lid_min": 0.313,
+"tier": 2
+},
+"mrv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mrw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"msb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"msc_Latn": {
+"lid_min": 0.434,
+"tier": 2
+},
+"mse_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"msk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"msy_Latn": {
+"lid_min": 0.815,
+"tier": 2
+},
+"mta_Latn": {
+"lid_min": 0.68,
+"tier": 2
+},
+"mtg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mti_Latn": {
+"lid_min": 0.653,
+"tier": 2
+},
+"mtj_Latn": {
+"lid_min": 0.316,
+"tier": 2
+},
+"mto_Latn": {
+"lid_min": 0.883,
+"tier": 2
+},
+"mtp_Latn": {
+"lid_min": 0.463,
+"tier": 2
+},
+"mua_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mug_Latn": {
+"lid_min": 0.302,
+"tier": 2
+},
+"muh_Latn": {
+"lid_min": 0.674,
+"tier": 2
+},
+"mui_Latn": {
+"lid_min": 0.356,
+"tier": 2
+},
+"mup_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mur_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mus_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mux_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"muy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mva_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mvn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mvp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mwc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mwf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mwl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mwm_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"mwn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mwp_Latn": {
+"lid_min": 0.63,
+"tier": 2
+},
+"mwq_Latn": {
+"lid_min": 0.652,
+"tier": 2
+},
+"mwv_Latn": {
+"lid_min": 0.346,
+"tier": 2
+},
+"mww_Latn": {
+"lid_min": 0.81,
+"tier": 2
+},
+"mxb_Latn": {
+"lid_min": 0.879,
+"tier": 2
+},
+"mxp_Latn": {
+"lid_min": 0.734,
+"tier": 2
+},
+"mxq_Latn": {
+"lid_min": 0.846,
+"tier": 2
+},
+"mxt_Latn": {
+"lid_min": 0.859,
+"tier": 2
+},
+"mxv_Latn": {
+"lid_min": 0.437,
+"tier": 2
+},
+"mya_Mymr": {
+"lid_min": 0.839,
+"tier": 2
+},
+"myb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"myk_Latn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"myu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"myv_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"myw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"myx_Latn": {
+"lid_min": 0.537,
+"tier": 2
+},
+"myy_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"mza_Latn": {
+"lid_min": 0.767,
+"tier": 2
+},
+"mzh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mzk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mzl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mzm_Latn": {
+"lid_min": 0.879,
+"tier": 2
+},
+"mzn_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"mzw_Latn": {
+"lid_min": 0.821,
+"tier": 2
+},
+"mzz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nab_Latn": {
+"lid_min": 0.781,
+"tier": 2
+},
+"naf_Latn": {
+"lid_min": 0.691,
+"tier": 2
+},
+"nah_Latn": {
+"lid_min": 0.596,
+"tier": 2
+},
+"nak_Latn": {
+"lid_min": 0.826,
+"tier": 2
+},
+"nan_Latn": {
+"lid_min": 0.6503,
+"tier": 2
+},
+"nap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"naq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nas_Latn": {
+"lid_min": 0.755,
+"tier": 2
+},
+"nav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"naw_Latn": {
+"lid_min": 0.683,
+"tier": 2
+},
+"nba_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nbc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nbe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nbl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nbq_Latn": {
+"lid_min": 0.718,
+"tier": 2
+},
+"nbu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nca_Latn": {
+"lid_min": 0.615,
+"tier": 2
+},
+"nch_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ncj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ncl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ncq_Laoo": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nct_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ncu_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"ncx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nde_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndj_Latn": {
+"lid_min": 0.396,
+"tier": 2
+},
+"ndo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nds_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ndz_Latn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"neb_Latn": {
+"lid_min": 0.721,
+"tier": 2
+},
+"new_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nfa_Latn": {
+"lid_min": 0.691,
+"tier": 2
+},
+"nfr_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"ngb_Latn": {
+"lid_min": 0.854,
+"tier": 2
+},
+"ngc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ngl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ngp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ngu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhe_Latn": {
+"lid_min": 0.583,
+"tier": 2
+},
+"nhg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhk_Latn": {
+"lid_min": 0.406,
+"tier": 2
+},
+"nho_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhr_Latn": {
+"lid_min": 0.843,
+"tier": 2
+},
+"nhu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhw_Latn": {
+"lid_min": 0.709,
+"tier": 2
+},
+"nhx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nhy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nia_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nif_Latn": {
+"lid_min": 0.892,
+"tier": 2
+},
+"nii_Latn": {
+"lid_min": 0.808,
+"tier": 2
+},
+"nij_Latn": {
+"lid_min": 0.496,
+"tier": 2
+},
+"nim_Latn": {
+"lid_min": 0.819,
+"tier": 2
+},
+"nin_Latn": {
+"lid_min": 0.304,
+"tier": 2
+},
+"nio_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"niq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"niu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"niy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"njb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"njm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"njn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"njo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"njz_Latn": {
+"lid_min": 0.346,
+"tier": 2
+},
+"nkf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nki_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nko_Latn": {
+"lid_min": 0.684,
+"tier": 2
+},
+"nla_Latn": {
+"lid_min": 0.554,
+"tier": 2
+},
+"nlc_Latn": {
+"lid_min": 0.621,
+"tier": 2
+},
+"nld_Latn": {
+"lid_min": 0.689,
+"tier": 2
+},
+"nlg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nma_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nmf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nmh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nmw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nmz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nnb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nng_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nnh_Latn": {
+"lid_min": 0.673,
+"tier": 2
+},
+"nnl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nno_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nnp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nnq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nnw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"noa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nob_Latn": {
+"lid_min": 0.813,
+"tier": 2
+},
+"nod_Thai": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nog_Cyrl": {
+"lid_min": 0.357,
+"tier": 2
+},
+"non_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nop_Latn": {
+"lid_min": 0.716,
+"tier": 2
+},
+"not_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nou_Latn": {
+"lid_min": 0.711,
+"tier": 2
+},
+"nov_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nph_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"npi_Deva": {
+"lid_min": 0.896,
+"tier": 2
+},
+"npi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"npl_Latn": {
+"lid_min": 0.76,
+"tier": 2
+},
+"npo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"npy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nqo_Nkoo": {
+"lid_min": 0.861,
+"tier": 2
+},
+"nre_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nrf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nri_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nrm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nsa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nse_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nsm_Latn": {
+"lid_min": 0.377,
+"tier": 2
+},
+"nsn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nso_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nss_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nst_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nsu_Latn": {
+"lid_min": 0.342,
+"tier": 2
+},
+"ntp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ntr_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"ntu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nuj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nus_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nuy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nuz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nvm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nwb_Latn": {
+"lid_min": 0.575,
+"tier": 2
+},
+"nwi_Latn": {
+"lid_min": 0.67,
+"tier": 2
+},
+"nwx_Deva": {
+"lid_min": 0.331,
+"tier": 2
+},
+"nxd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nya_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nyf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nyk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nyn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nyo_Latn": {
+"lid_min": 0.408,
+"tier": 2
+},
+"nyu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nyy_Latn": {
+"lid_min": 0.642,
+"tier": 2
+},
+"nza_Latn": {
+"lid_min": 0.59,
+"tier": 2
+},
+"nzi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"nzm_Latn": {
+"lid_min": 0.342,
+"tier": 2
+},
+"obo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"oci_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ogo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ojb_Cans": {
+"lid_min": 0.451,
+"tier": 2
+},
+"ojb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"oke_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"oku_Latn": {
+"lid_min": 0.379,
+"tier": 2
+},
+"okv_Latn": {
+"lid_min": 0.755,
+"tier": 2
+},
+"old_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"olo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"omb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"omw_Latn": {
+"lid_min": 0.717,
+"tier": 2
+},
+"ong_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ons_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ood_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"opm_Latn": {
+"lid_min": 0.686,
+"tier": 2
+},
+"orv_Cyrl": {
+"lid_min": 0.485,
+"tier": 2
+},
+"ory_Latn": {
+"lid_min": 0.485,
+"tier": 2
+},
+"ory_Orya": {
+"lid_min": 0.3,
+"tier": 2
+},
+"oss_Cyrl": {
+"lid_min": 0.716,
+"tier": 2
+},
+"ota_Arab": {
+"lid_min": 0.514,
+"tier": 2
+},
+"otd_Latn": {
+"lid_min": 0.654,
+"tier": 2
+},
+"ote_Latn": {
+"lid_min": 0.692,
+"tier": 2
+},
+"otm_Latn": {
+"lid_min": 0.724,
+"tier": 2
+},
+"otn_Latn": {
+"lid_min": 0.704,
+"tier": 2
+},
+"oto_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"otq_Latn": {
+"lid_min": 0.703,
+"tier": 2
+},
+"ots_Latn": {
+"lid_min": 0.438,
+"tier": 2
+},
+"otw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"oym_Latn": {
+"lid_min": 0.505,
+"tier": 2
+},
+"ozm_Latn": {
+"lid_min": 0.736,
+"tier": 2
+},
+"pab_Latn": {
+"lid_min": 0.703,
+"tier": 2
+},
+"pad_Latn": {
+"lid_min": 0.783,
+"tier": 2
+},
+"pag_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pah_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pan_Guru": {
+"lid_min": 0.84,
+"tier": 2
+},
+"pan_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pao_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pau_Latn": {
+"lid_min": 0.54,
+"tier": 2
+},
+"pbb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pbc_Latn": {
+"lid_min": 0.728,
+"tier": 2
+},
+"pbi_Latn": {
+"lid_min": 0.738,
+"tier": 2
+},
+"pbt_Arab": {
+"lid_min": 0.795,
+"tier": 2
+},
+"pcd_Latn": {
+"lid_min": 0.399,
+"tier": 2
+},
+"pck_Latn": {
+"lid_min": 0.687,
+"tier": 2
+},
+"pcm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pdc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pdt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pem_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pfe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pfl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"phm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pib_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pio_Latn": {
+"lid_min": 0.661,
+"tier": 2
+},
+"pir_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"pis_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pjt_Latn": {
+"lid_min": 0.799,
+"tier": 2
+},
+"pkb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"plg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pls_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"plt_Latn": {
+"lid_min": 0.619,
+"tier": 2
+},
+"plu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"plw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pma_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pmf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pmq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pms_Latn": {
+"lid_min": 0.607,
+"tier": 2
+},
+"pmx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pnb_Arab": {
+"lid_min": 0.732,
+"tier": 2
+},
+"pne_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pnt_Grek": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pny_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"poe_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"poh_Latn": {
+"lid_min": 0.693,
+"tier": 2
+},
+"poi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pol_Latn": {
+"lid_min": 0.689,
+"tier": 2
+},
+"pon_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"por_Latn": {
+"lid_min": 0.799,
+"tier": 2
+},
+"pos_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pot_Latn": {
+"lid_min": 0.636,
+"tier": 2
+},
+"pov_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"poy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ppk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ppo_Latn": {
+"lid_min": 0.724,
+"tier": 2
+},
+"pps_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"prf_Latn": {
+"lid_min": 0.694,
+"tier": 2
+},
+"prg_Latn": {
+"lid_min": 0.521,
+"tier": 2
+},
+"pri_Latn": {
+"lid_min": 0.696,
+"tier": 2
+},
+"prq_Latn": {
+"lid_min": 0.312,
+"tier": 2
+},
+"pse_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pss_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ptp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ptu_Latn": {
+"lid_min": 0.414,
+"tier": 2
+},
+"pua_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pui_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pwg_Latn": {
+"lid_min": 0.795,
+"tier": 2
+},
+"pwn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"pww_Thai": {
+"lid_min": 0.528,
+"tier": 2
+},
+"pxm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qub_Latn": {
+"lid_min": 0.516,
+"tier": 2
+},
+"quc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"quf_Latn": {
+"lid_min": 0.664,
+"tier": 2
+},
+"qug_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"quh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qul_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qup_Latn": {
+"lid_min": 0.588,
+"tier": 2
+},
+"qus_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"quw_Latn": {
+"lid_min": 0.639,
+"tier": 2
+},
+"quy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"quz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qva_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qve_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qvw_Latn": {
+"lid_min": 0.311,
+"tier": 2
+},
+"qvz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qwh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qxh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qxl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qxn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qxo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"qxr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rad_Latn": {
+"lid_min": 0.663,
+"tier": 2
+},
+"rai_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rar_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rav_Deva": {
+"lid_min": 0.9,
+"tier": 2
+},
+"raw_Latn": {
+"lid_min": 0.372,
+"tier": 2
+},
+"rcf_Latn": {
+"lid_min": 0.519,
+"tier": 2
+},
+"rej_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rel_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rgu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rhg_Latn": {
+"lid_min": 0.308,
+"tier": 2
+},
+"ria_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rim_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rjs_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rkb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rmc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rme_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rml_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rmn_Cyrl": {
+"lid_min": 0.506,
+"tier": 2
+},
+"rmn_Grek": {
+"lid_min": 0.369,
+"tier": 2
+},
+"rmn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rmo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rmq_Latn": {
+"lid_min": 0.424,
+"tier": 2
+},
+"rmy_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rmy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rnd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rng_Latn": {
+"lid_min": 0.627,
+"tier": 2
+},
+"rnl_Latn": {
+"lid_min": 0.747,
+"tier": 2
+},
+"roh_Latn": {
+"lid_min": 0.719,
+"tier": 2
+},
+"ron_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ron_Latn": {
+"lid_min": 0.822,
+"tier": 2
+},
+"roo_Latn": {
+"lid_min": 0.621,
+"tier": 2
+},
+"rop_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"row_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rro_Latn": {
+"lid_min": 0.681,
+"tier": 2
+},
+"rtm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rub_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rue_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ruf_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rug_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"run_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"rup_Latn": {
+"lid_min": 0.655,
+"tier": 2
+},
+"rus_Cyrl": {
+"lid_min": 0.9,
+"tier": 1
+},
+"rwo_Latn": {
+"lid_min": 0.622,
+"tier": 2
+},
+"sab_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sag_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sah_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"saj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"san_Deva": {
+"lid_min": 0.797,
+"tier": 2
+},
+"san_Latn": {
+"lid_min": 0.717,
+"tier": 2
+},
+"sas_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sat_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sat_Olck": {
+"lid_min": 0.822,
+"tier": 2
+},
+"say_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sba_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sbd_Latn": {
+"lid_min": 0.851,
+"tier": 2
+},
+"sbe_Latn": {
+"lid_min": 0.876,
+"tier": 2
+},
+"sbl_Latn": {
+"lid_min": 0.648,
+"tier": 2
+},
+"sbs_Latn": {
+"lid_min": 0.317,
+"tier": 2
+},
+"sby_Latn": {
+"lid_min": 0.371,
+"tier": 2
+},
+"sck_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"scn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sco_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sda_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sdc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sdh_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sdo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sdq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"seh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sel_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ses_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sey_Latn": {
+"lid_min": 0.745,
+"tier": 2
+},
+"sfw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sgb_Latn": {
+"lid_min": 0.746,
+"tier": 2
+},
+"sgc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sgh_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sgs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sgw_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sgz_Latn": {
+"lid_min": 0.333,
+"tier": 2
+},
+"shi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"shk_Latn": {
+"lid_min": 0.63,
+"tier": 2
+},
+"shn_Mymr": {
+"lid_min": 0.704,
+"tier": 2
+},
+"shp_Latn": {
+"lid_min": 0.562,
+"tier": 2
+},
+"shu_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sid_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sig_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"sil_Latn": {
+"lid_min": 0.556,
+"tier": 2
+},
+"sim_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sin_Sinh": {
+"lid_min": 0.798,
+"tier": 2
+},
+"sja_Latn": {
+"lid_min": 0.836,
+"tier": 2
+},
+"sjo_Mong": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sju_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"skg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"skr_Arab": {
+"lid_min": 0.648,
+"tier": 2
+},
+"sld_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"slk_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"sll_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"slv_Latn": {
+"lid_min": 0.6,
+"tier": 2
+},
+"sma_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sme_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"smj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"smk_Latn": {
+"lid_min": 0.722,
+"tier": 2
+},
+"sml_Latn": {
+"lid_min": 0.739,
+"tier": 2
+},
+"smn_Latn": {
+"lid_min": 0.327,
+"tier": 2
+},
+"smo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sms_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"smt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sna_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"snc_Latn": {
+"lid_min": 0.593,
+"tier": 2
+},
+"snd_Arab": {
+"lid_min": 0.815,
+"tier": 2
+},
+"snd_Deva": {
+"lid_min": 0.632,
+"tier": 2
+},
+"snd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"snf_Latn": {
+"lid_min": 0.338,
+"tier": 2
+},
+"snn_Latn": {
+"lid_min": 0.808,
+"tier": 2
+},
+"snp_Latn": {
+"lid_min": 0.741,
+"tier": 2
+},
+"snw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sny_Latn": {
+"lid_min": 0.795,
+"tier": 2
+},
+"soe_Latn": {
+"lid_min": 0.55,
+"tier": 2
+},
+"som_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sop_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"soq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sot_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"soy_Latn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"spa_Latn": {
+"lid_min": 0.84,
+"tier": 2
+},
+"spl_Latn": {
+"lid_min": 0.644,
+"tier": 2
+},
+"spm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"spp_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"sps_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"spy_Latn": {
+"lid_min": 0.312,
+"tier": 2
+},
+"srd_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sri_Latn": {
+"lid_min": 0.691,
+"tier": 2
+},
+"srm_Latn": {
+"lid_min": 0.829,
+"tier": 2
+},
+"srn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"srp_Cyrl": {
+"lid_min": 0.872,
+"tier": 2
+},
+"srp_Latn": {
+"lid_min": 0.405,
+"tier": 2
+},
+"srq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"srr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ssd_Latn": {
+"lid_min": 0.394,
+"tier": 2
+},
+"ssg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ssw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ssx_Latn": {
+"lid_min": 0.717,
+"tier": 2
+},
+"stn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"stp_Latn": {
+"lid_min": 0.591,
+"tier": 2
+},
+"stq_Latn": {
+"lid_min": 0.571,
+"tier": 2
+},
+"sua_Latn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"suc_Latn": {
+"lid_min": 0.347,
+"tier": 2
+},
+"sue_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"suk_Latn": {
+"lid_min": 0.63,
+"tier": 2
+},
+"sun_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sur_Latn": {
+"lid_min": 0.832,
+"tier": 2
+},
+"sus_Arab": {
+"lid_min": 0.691,
+"tier": 2
+},
+"sus_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"suz_Deva": {
+"lid_min": 0.685,
+"tier": 2
+},
+"swb_Latn": {
+"lid_min": 0.39,
+"tier": 2
+},
+"swc_Latn": {
+"lid_min": 0.42,
+"tier": 2
+},
+"swe_Latn": {
+"lid_min": 0.629,
+"tier": 2
+},
+"swg_Latn": {
+"lid_min": 0.558,
+"tier": 2
+},
+"swh_Latn": {
+"lid_min": 0.3,
+"tier": 1
+},
+"swk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"swp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"sxb_Latn": {
+"lid_min": 0.331,
+"tier": 2
+},
+"sxn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"syb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"syc_Syrc": {
+"lid_min": 0.697,
+"tier": 2
+},
+"syl_Beng": {
+"lid_min": 0.3,
+"tier": 2
+},
+"syl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"szb_Latn": {
+"lid_min": 0.649,
+"tier": 2
+},
+"szl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"szy_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tab_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tac_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"tah_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"taj_Deva": {
+"lid_min": 0.591,
+"tier": 2
+},
+"tam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tam_Taml": {
+"lid_min": 0.888,
+"tier": 2
+},
+"tap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"taq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"taq_Tfng": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tar_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tat_Cyrl": {
+"lid_min": 0.86,
+"tier": 2
+},
+"tat_Latn": {
+"lid_min": 0.811,
+"tier": 2
+},
+"tav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"taw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tay_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tbc_Latn": {
+"lid_min": 0.886,
+"tier": 2
+},
+"tbg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tbk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tbl_Latn": {
+"lid_min": 0.395,
+"tier": 2
+},
+"tbo_Latn": {
+"lid_min": 0.602,
+"tier": 2
+},
+"tbw_Latn": {
+"lid_min": 0.36,
+"tier": 2
+},
+"tby_Latn": {
+"lid_min": 0.873,
+"tier": 2
+},
+"tbz_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"tca_Latn": {
+"lid_min": 0.899,
+"tier": 2
+},
+"tcc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tcf_Latn": {
+"lid_min": 0.678,
+"tier": 2
+},
+"tcs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tcy_Knda": {
+"lid_min": 0.431,
+"tier": 2
+},
+"tcz_Latn": {
+"lid_min": 0.563,
+"tier": 2
+},
+"tdx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ted_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tee_Latn": {
+"lid_min": 0.669,
+"tier": 2
+},
+"tel_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tel_Telu": {
+"lid_min": 0.722,
+"tier": 1
+},
+"tem_Latn": {
+"lid_min": 0.701,
+"tier": 2
+},
+"teo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ter_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"tet_Latn": {
+"lid_min": 0.545,
+"tier": 2
+},
+"tew_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tfr_Latn": {
+"lid_min": 0.636,
+"tier": 2
+},
+"tgk_Cyrl": {
+"lid_min": 0.766,
+"tier": 2
+},
+"tgo_Latn": {
+"lid_min": 0.345,
+"tier": 2
+},
+"tgp_Latn": {
+"lid_min": 0.653,
+"tier": 2
+},
+"tha_Thai": {
+"lid_min": 0.9,
+"tier": 1
+},
+"thk_Latn": {
+"lid_min": 0.777,
+"tier": 2
+},
+"thl_Deva": {
+"lid_min": 0.449,
+"tier": 2
+},
+"thv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tif_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tig_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tih_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tik_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tim_Latn": {
+"lid_min": 0.88,
+"tier": 2
+},
+"tir_Ethi": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tiv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tiy_Latn": {
+"lid_min": 0.319,
+"tier": 2
+},
+"tke_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tkl_Latn": {
+"lid_min": 0.515,
+"tier": 2
+},
+"tkr_Cyrl": {
+"lid_min": 0.445,
+"tier": 2
+},
+"tku_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tlb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tlf_Latn": {
+"lid_min": 0.418,
+"tier": 2
+},
+"tlh_Latn": {
+"lid_min": 0.628,
+"tier": 2
+},
+"tlj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tll_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tly_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tmc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tmd_Latn": {
+"lid_min": 0.73,
+"tier": 2
+},
+"tna_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tnc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tnk_Latn": {
+"lid_min": 0.889,
+"tier": 2
+},
+"tnn_Latn": {
+"lid_min": 0.664,
+"tier": 2
+},
+"tnp_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"tnr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tob_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"toc_Latn": {
+"lid_min": 0.473,
+"tier": 2
+},
+"tod_Latn": {
+"lid_min": 0.762,
+"tier": 2
+},
+"tog_Latn": {
+"lid_min": 0.688,
+"tier": 2
+},
+"toh_Latn": {
+"lid_min": 0.654,
+"tier": 2
+},
+"toi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"toj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tok_Latn": {
+"lid_min": 0.759,
+"tier": 2
+},
+"ton_Latn": {
+"lid_min": 0.611,
+"tier": 2
+},
+"too_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"top_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tos_Latn": {
+"lid_min": 0.894,
+"tier": 2
+},
+"tpa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tpi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tpm_Latn": {
+"lid_min": 0.694,
+"tier": 2
+},
+"tpn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tpp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tpt_Latn": {
+"lid_min": 0.673,
+"tier": 2
+},
+"tpw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tpz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tqo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"trc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"trn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tro_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"trp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"trq_Latn": {
+"lid_min": 0.769,
+"tier": 2
+},
+"trs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"trv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tsc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tsg_Latn": {
+"lid_min": 0.7,
+"tier": 2
+},
+"tsn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tso_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tsw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tsz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ttc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tte_Latn": {
+"lid_min": 0.675,
+"tier": 2
+},
+"ttj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ttq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ttq_Tfng": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tuc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tue_Latn": {
+"lid_min": 0.806,
+"tier": 2
+},
+"tuf_Latn": {
+"lid_min": 0.32,
+"tier": 2
+},
+"tui_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tuk_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tuk_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tuk_Latn": {
+"lid_min": 0.666,
+"tier": 2
+},
+"tul_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tum_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tuo_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"tur_Latn": {
+"lid_min": 0.875,
+"tier": 1
+},
+"tuv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tvk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tvl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"twb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"twi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"twu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"twx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"txq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"txu_Latn": {
+"lid_min": 0.679,
+"tier": 2
+},
+"tyv_Cyrl": {
+"lid_min": 0.642,
+"tier": 2
+},
+"tzh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tzj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tzl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tzm_Tfng": {
+"lid_min": 0.3,
+"tier": 2
+},
+"tzo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ubr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ubu_Latn": {
+"lid_min": 0.659,
+"tier": 2
+},
+"udm_Cyrl": {
+"lid_min": 0.3,
+"tier": 2
+},
+"udu_Latn": {
+"lid_min": 0.826,
+"tier": 2
+},
+"uig_Arab": {
+"lid_min": 0.874,
+"tier": 2
+},
+"uig_Cyrl": {
+"lid_min": 0.873,
+"tier": 2
+},
+"uig_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ukr_Cyrl": {
+"lid_min": 0.9,
+"tier": 2
+},
+"umb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"upv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ura_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"urb_Latn": {
+"lid_min": 0.882,
+"tier": 2
+},
+"urd_Arab": {
+"lid_min": 0.847,
+"tier": 2
+},
+"urd_Latn": {
+"lid_min": 0.413,
+"tier": 2
+},
+"urh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"uri_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"urk_Thai": {
+"lid_min": 0.606,
+"tier": 2
+},
+"urt_Latn": {
+"lid_min": 0.714,
+"tier": 2
+},
+"urw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ury_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"usa_Latn": {
+"lid_min": 0.757,
+"tier": 2
+},
+"usp_Latn": {
+"lid_min": 0.651,
+"tier": 2
+},
+"uth_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"uvh_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"uvl_Latn": {
+"lid_min": 0.625,
+"tier": 2
+},
+"uzn_Cyrl": {
+"lid_min": 0.817,
+"tier": 2
+},
+"uzn_Latn": {
+"lid_min": 0.631,
+"tier": 2
+},
+"uzs_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vag_Latn": {
+"lid_min": 0.783,
+"tier": 2
+},
+"vap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"var_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vec_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ven_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vep_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vid_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vie_Latn": {
+"lid_min": 0.802,
+"tier": 2
+},
+"viv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vls_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vmk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vmw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vmy_Latn": {
+"lid_min": 0.852,
+"tier": 2
+},
+"vol_Latn": {
+"lid_min": 0.68,
+"tier": 2
+},
+"vot_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vro_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"vun_Latn": {
+"lid_min": 0.8,
+"tier": 2
+},
+"vut_Latn": {
+"lid_min": 0.587,
+"tier": 2
+},
+"waj_Latn": {
+"lid_min": 0.534,
+"tier": 2
+},
+"wal_Ethi": {
+"lid_min": 0.518,
+"tier": 2
+},
+"wal_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"war_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wat_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"way_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wba_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wbm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wbp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wed_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wer_Latn": {
+"lid_min": 0.669,
+"tier": 2
+},
+"wes_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wew_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"whg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"whk_Latn": {
+"lid_min": 0.67,
+"tier": 2
+},
+"wib_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wim_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wiu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wln_Latn": {
+"lid_min": 0.535,
+"tier": 2
+},
+"wls_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wlv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wlx_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wmt_Latn": {
+"lid_min": 0.306,
+"tier": 2
+},
+"wmw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wnc_Latn": {
+"lid_min": 0.661,
+"tier": 2
+},
+"wnu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wob_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wol_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wos_Latn": {
+"lid_min": 0.629,
+"tier": 2
+},
+"wrk_Latn": {
+"lid_min": 0.881,
+"tier": 2
+},
+"wrs_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wsg_Telu": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wsk_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wuu_Hani": {
+"lid_min": 0.3,
+"tier": 2
+},
+"wuv_Latn": {
+"lid_min": 0.397,
+"tier": 2
+},
+"wwa_Latn": {
+"lid_min": 0.663,
+"tier": 2
+},
+"xal_Cyrl": {
+"lid_min": 0.611,
+"tier": 2
+},
+"xav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xbi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xbr_Latn": {
+"lid_min": 0.75,
+"tier": 2
+},
+"xed_Latn": {
+"lid_min": 0.654,
+"tier": 2
+},
+"xho_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xla_Latn": {
+"lid_min": 0.681,
+"tier": 2
+},
+"xmf_Geor": {
+"lid_min": 0.687,
+"tier": 2
+},
+"xmm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xmv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xnn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xog_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xon_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xrb_Latn": {
+"lid_min": 0.889,
+"tier": 2
+},
+"xsb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xsi_Latn": {
+"lid_min": 0.891,
+"tier": 2
+},
+"xsm_Latn": {
+"lid_min": 0.836,
+"tier": 2
+},
+"xsr_Deva": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xsu_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"xtd_Latn": {
+"lid_min": 0.426,
+"tier": 2
+},
+"xtm_Latn": {
+"lid_min": 0.64,
+"tier": 2
+},
+"xtn_Latn": {
+"lid_min": 0.776,
+"tier": 2
+},
+"xum_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"xuo_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"yaa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yad_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yal_Latn": {
+"lid_min": 0.659,
+"tier": 2
+},
+"yam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yan_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yao_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yap_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yaq_Latn": {
+"lid_min": 0.711,
+"tier": 2
+},
+"yas_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yat_Latn": {
+"lid_min": 0.58,
+"tier": 2
+},
+"yaz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ybb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yby_Latn": {
+"lid_min": 0.338,
+"tier": 2
+},
+"ycn_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ydd_Hebr": {
+"lid_min": 0.821,
+"tier": 2
+},
+"yim_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yka_Latn": {
+"lid_min": 0.729,
+"tier": 2
+},
+"yle_Latn": {
+"lid_min": 0.744,
+"tier": 2
+},
+"yli_Latn": {
+"lid_min": 0.651,
+"tier": 2
+},
+"yml_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yom_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yon_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yor_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yrb_Latn": {
+"lid_min": 0.57,
+"tier": 2
+},
+"yre_Latn": {
+"lid_min": 0.724,
+"tier": 2
+},
+"yrk_Cyrl": {
+"lid_min": 0.59,
+"tier": 2
+},
+"yrl_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yss_Latn": {
+"lid_min": 0.414,
+"tier": 2
+},
+"yua_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yue_Hani": {
+"lid_min": 0.412,
+"tier": 2
+},
+"yuj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yup_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yut_Latn": {
+"lid_min": 0.77,
+"tier": 2
+},
+"yuw_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yuz_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"yva_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zaa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zab_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zac_Latn": {
+"lid_min": 0.741,
+"tier": 2
+},
+"zad_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zae_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zai_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zam_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zao_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zar_Latn": {
+"lid_min": 0.6,
+"tier": 2
+},
+"zas_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zat_Latn": {
+"lid_min": 0.727,
+"tier": 2
+},
+"zav_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zaw_Latn": {
+"lid_min": 0.618,
+"tier": 2
+},
+"zca_Latn": {
+"lid_min": 0.521,
+"tier": 2
+},
+"zdj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zea_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zgh_Tfng": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zia_Latn": {
+"lid_min": 0.789,
+"tier": 2
+},
+"ziw_Latn": {
+"lid_min": 0.704,
+"tier": 2
+},
+"zne_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zoc_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zom_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zos_Latn": {
+"lid_min": 0.653,
+"tier": 2
+},
+"zpa_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpc_Latn": {
+"lid_min": 0.643,
+"tier": 2
+},
+"zpg_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpi_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpj_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpl_Latn": {
+"lid_min": 0.792,
+"tier": 2
+},
+"zpm_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpo_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpt_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpu_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpv_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zpz_Latn": {
+"lid_min": 0.667,
+"tier": 2
+},
+"zsm_Arab": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zsm_Latn": {
+"lid_min": 0.618,
+"tier": 2
+},
+"zsr_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"ztq_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zty_Latn": {
+"lid_min": 0.9,
+"tier": 2
+},
+"zul_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zyb_Latn": {
+"lid_min": 0.3,
+"tier": 2
+},
+"zyp_Latn": {
+"lid_min": 0.3,
+"tier": 2
+}
+}
