@@ -1,63 +1,152 @@
 {
-  "status": "ESTIMATED — values derived from registry v4.3 est_rows_m and per-source mean tokens/doc; pass 1 replaces every number with measured values and pins score-threshold/encoding constants here; live-verified repo set 2026-12-26, license-clean math ladder 2026-12-27 (registry.verification.live_verified_2026_12_26)",
-  "score_encoding": {
-    "0-5 integer scores (fineweb-edu int_score, stack-edu, finemath)": "u8 = score x 51",
-    "float scores in [0,1) (dclm fasttext, fw_edu_scores, propella composites)": "u8 = round(255 x (log(score/lo) / log(hi/lo))) over the source's observed [lo, hi] pinned below",
-    "stack-v3 stars": "u8 = min(255, round(42.5 x log10(stars + 1)))",
-    "unscored prefix sources (nemotron-code-v3, synth)": "scores.u8 omitted or all-zero; loader falls back to row-order prefix ranking"
+ "status": "ESTIMATED \u2014 values derived from registry v4.3 est_rows_m and per-source mean tokens/doc; pass 1 replaces every number with measured values and pins score-threshold/encoding constants here; live-verified repo set 2026-12-26, license-clean math ladder 2026-12-27 (registry.verification.live_verified_2026_12_26)",
+ "score_encoding": {
+  "0-5 integer scores (fineweb-edu int_score, stack-edu, finemath)": "u8 = score x 51",
+  "float scores in [0,1) (dclm fasttext, fw_edu_scores, propella composites)": "u8 = round(255 x (log(score/lo) / log(hi/lo))) over the source's observed [lo, hi] pinned below",
+  "stack-v3 stars": "u8 = min(255, round(42.5 x log10(stars + 1)))",
+  "unscored prefix sources (nemotron-code-v3, synth)": "scores.u8 omitted or all-zero; loader falls back to row-order prefix ranking"
+ },
+ "observed_ranges_est": {
+  "HuggingFaceFW/fineweb-edu": {
+   "score_col": "int_score",
+   "text_column": "text"
   },
-  "observed_ranges_est": {
-    "HuggingFaceFW/fineweb-edu": {"score_col": "int_score", "text_column": "text"},
-    "mlfoundations/dclm-baseline-1.0": {"score_col": "fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob", "lo": 0.010, "hi": 0.95, "text_column": "text"},
-    "HuggingFaceFW/finepdfs-edu": {"score_col": "fw_edu_scores", "text_column": "text"},
-    "HuggingFaceTB/stack-edu": {"score_col": "score", "text_column": "text"},
-    "HuggingFaceCode/stack-v3-train": {"score_col": "github_metadata.stars", "text_column": "files"},
-    "HuggingFaceTB/finemath": {"score_col": "int_score", "text_column": "text"}
+  "mlfoundations/dclm-baseline-1.0": {
+   "score_col": "fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob",
+   "lo": 0.01,
+   "hi": 0.95,
+   "text_column": "text"
   },
-  "text_columns": {
-    "HuggingFaceFW/fineweb-edu": "text",
-    "mlfoundations/dclm-baseline-1.0": "text",
-    "HuggingFaceFW/fineweb-2": "text",
-    "HuggingFaceFW/finewiki": "text",
-    "HuggingFaceFW/finepdfs-edu": "text",
-    "HuggingFaceFW/finepdfs": "text",
-    "HuggingFaceTB/stack-edu": "text",
-    "HuggingFaceCode/stack-v3-train": "files",
-    "nvidia/Nemotron-Pretraining-Code-v3": "content",
-    "IFM/MegaMath": "text",
-    "HuggingFaceTB/finemath": "text",
-    "open-web-math/open-web-math": "text",
-    "nvidia/Nemotron-Pretraining-Specialized-v1": "text"
+  "HuggingFaceFW/finepdfs-edu": {
+   "score_col": "fw_edu_scores",
+   "text_column": "text"
   },
-  "level_rows_m": {
-    "web_quality": {
-      "HuggingFaceFW/fineweb-edu": {"L1": 35.7, "L2": 107.1, "L3": 214.3}
-    },
-    "pdfs": {
-      "HuggingFaceFW/finepdfs-edu": {"L1": 15.9, "L2": 47.6, "L3": 55.6},
-      "HuggingFaceFW/finepdfs": {"L3": 39.7}
-    },
-    "code": {
-      "HuggingFaceTB/stack-edu": {"L1": 20.0, "L2": 36.7, "L3": 60.0},
-      "HuggingFaceCode/stack-v3-train": {"L1": 2.8, "L2": 10.6, "L3": 14.1},
-      "nvidia/Nemotron-Pretraining-Code-v3": {"L1": 21.2, "L2": 63.6, "L3": 146.6}
-    },
-    "web_diversity": {
-      "mlfoundations/dclm-baseline-1.0": {"L1": 34.1, "L2": 106.1, "L3": 227.3},
-      "HuggingFaceFW/fineweb-2": {"L1": 45.0, "L2": 130.0, "L3": 268.0},
-      "HuggingFaceFW/finewiki": {"L1": 14.3, "L2": 30.0, "L3": 43.0}
-    },
-    "math": {
-      "HuggingFaceTB/finemath": {"L1": 32.4, "L2": 35.3, "L3": 35.3},
-      "open-web-math/open-web-math": {"L2": 6.3, "L3": 6.3},
-      "IFM/MegaMath": {"L2": 57.7, "L3": 162.3}
-    },
-    "synth_reasoning": {
-      "nvidia/Nemotron-Pretraining-Specialized-v1": {"L1": 5.6, "L2": 16.7, "L3": 33.3}
-    }
+  "HuggingFaceTB/stack-edu": {
+   "score_col": "score",
+   "text_column": "text"
   },
-  "level_rows_note": "rows are the prefix-cut sizes the loader uses per source; fineweb-2 targets are demand-table scaled (per-language quotas proportional), math sources L3 targets are native-token takes (weights land in exposure), finewiki L3 pool-capped",
-  "pop_tier_pools": "P12 placeholder — pass 1 pins measured repo counts and token bytes per stars tier",
-  "propella_languages": "P13 placeholder — pass 0 pins the measured annotated-language set and per-source join counts",
-  "pinned_thresholds": "P9/P12/P13 placeholders — replaced with measured values at pass 1"
+  "HuggingFaceCode/stack-v3-train": {
+   "score_col": "github_metadata.stars",
+   "text_column": "files"
+  },
+  "HuggingFaceTB/finemath": {
+   "score_col": "int_score",
+   "text_column": "text"
+  }
+ },
+ "text_columns": {
+  "HuggingFaceFW/fineweb-edu": "text",
+  "mlfoundations/dclm-baseline-1.0": "text",
+  "HuggingFaceFW/fineweb-2": "text",
+  "HuggingFaceFW/finewiki": "text",
+  "HuggingFaceFW/finepdfs-edu": "text",
+  "HuggingFaceFW/finepdfs": "text",
+  "HuggingFaceTB/stack-edu": "text",
+  "HuggingFaceCode/stack-v3-train": "files",
+  "nvidia/Nemotron-Pretraining-Code-v3": "content",
+  "IFM/MegaMath": "text",
+  "HuggingFaceTB/finemath": "text",
+  "open-web-math/open-web-math": "text",
+  "nvidia/Nemotron-Pretraining-Specialized-v1": "text"
+ },
+ "level_rows_m": {
+  "web_quality": {
+   "HuggingFaceFW/fineweb-edu": {
+    "L1": 35.7,
+    "L2": 107.1,
+    "L3": 214.3
+   }
+  },
+  "pdfs": {
+   "HuggingFaceFW/finepdfs-edu": {
+    "L1": 15.9,
+    "L2": 47.6,
+    "L3": 55.6
+   },
+   "HuggingFaceFW/finepdfs": {
+    "L3": 39.7
+   }
+  },
+  "code": {
+   "HuggingFaceTB/stack-edu": {
+    "L1": 20.0,
+    "L2": 36.7,
+    "L3": 60.0
+   },
+   "HuggingFaceCode/stack-v3-train": {
+    "L1": 2.8,
+    "L2": 10.6,
+    "L3": 14.1
+   },
+   "nvidia/Nemotron-Pretraining-Code-v3": {
+    "L1": 21.2,
+    "L2": 63.6,
+    "L3": 146.6
+   }
+  },
+  "web_diversity": {
+   "mlfoundations/dclm-baseline-1.0": {
+    "L1": 34.1,
+    "L2": 106.1,
+    "L3": 227.3
+   },
+   "HuggingFaceFW/fineweb-2": {
+    "L1": 45.0,
+    "L2": 130.0,
+    "L3": 268.0
+   },
+   "HuggingFaceFW/finewiki": {
+    "L1": 14.3,
+    "L2": 30.0,
+    "L3": 43.0
+   }
+  },
+  "math": {
+   "HuggingFaceTB/finemath": {
+    "L1": 32.4,
+    "L2": 35.3,
+    "L3": 35.3
+   },
+   "open-web-math/open-web-math": {
+    "L2": 6.3,
+    "L3": 6.3
+   },
+   "IFM/MegaMath": {
+    "L2": 57.7,
+    "L3": 162.3
+   }
+  },
+  "synth_reasoning": {
+   "nvidia/Nemotron-Pretraining-Specialized-v1": {
+    "L1": 5.6,
+    "L2": 16.7,
+    "L3": 33.3
+   }
+  }
+ },
+ "level_rows_note": "rows are the prefix-cut sizes the loader uses per source; fineweb-2 targets are demand-table scaled (per-language quotas proportional), math sources L3 targets are native-token takes (weights land in exposure), finewiki L3 pool-capped",
+ "pop_tier_pools": "P12 placeholder \u2014 pass 1 pins measured repo counts and token bytes per stars tier",
+ "propella_languages": "P13 placeholder \u2014 pass 0 pins the measured annotated-language set and per-source join counts",
+ "pinned_thresholds": "P9/P12/P13 placeholders \u2014 replaced with measured values at pass 1",
+ "tokens_per_row_m": {
+  "web_quality": 3.5,
+  "pdfs": 6.3,
+  "code": 2.72,
+  "web_diversity": 1.05,
+  "math": 1.456,
+  "synth_reasoning": 4.5
+ },
+ "tokens_per_row_note": "pinned mean K-tokens/row per slice (v4.4 calibration 2026-12-28; level arithmetic closes within 5% at L1/L2/L3",
+ "decon": {
+  "applied": false,
+  "deferred_to": "v4.5",
+  "note": "URL-key hash enforcement requires the url column; v4.4 keeps pass-1 metadata-only. The benchmark ledger ships in decon/benchmarks.json and the suite is pinned; enforcement lands in v4.5 with the url column restored for the web slices"
+ },
+ "policy_overrides": {
+  "fw2_tier_gates": "propella per-document join deferred (5.9B-row dataset); per-language native LID thresholds extracted from the FineWeb-2 repo configs (1,929 GlotLID language codes)",
+  "fw2_rehydration": "minhash_cluster_size -> documented fw2 re-hydration weight curve (emit)",
+  "nemotron_code": "row-order prefix keep (stars gate not applicable to Nemotron-Code)",
+  "code_repo_bytes": "repo-size gate inert: stack-v3 'files' column dropped for bandwidth",
+  "decon": "ledger shipped; hash enforcement deferred to v4.5"
+ }
 }
