@@ -12,7 +12,7 @@ scores.u8 keeps the native int_score/score (levels rank on it); weights.u8
 carries the band weight. Missing score columns fall back to the 3-band default.
 """
 
-PROJECT_COLUMNS = ["int_score", "score", "url"]
+PROJECT_COLUMNS = ["int_score", "score", "config"]   # top-level names in pass-1 chunks
 CFG = {
     "policy_id": "math",
     "anchor_w_4plus": 12,   # 1.2 x10 - finemath-4plus / infiwebmath-4plus bands
