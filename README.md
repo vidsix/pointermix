@@ -159,7 +159,7 @@ Dedup: `content_id` SHA-1 join across all three sources. Near-duplicates across 
 
 ### 4.4 Web (diversity) — DCLM + FineWeb-2 + FineWiki
 
-- **DCLM-Baseline-1.0** (`mlfoundations`, **CC-BY-4.0** — commercial use is fine), ~3.02B rows / ~4T-token EN pool, per-row fasttext score column (blind-buildable). Gates: ≥ 0.022 (L1, 45B) / ≥ 0.019 (L2, 140B) / ≥ 0.017 (L3, 300B); exact quantiles measured in pass 1 (probe P9). The DCLM paper's own recipe keeps the top ~10% by the OH-2.5+ELI5 classifier — these thresholds are consistent with that practice. URL-exact dedup vs web_quality.
+- **DCLM-Baseline-1.0** (`mlfoundations`, **CC-BY-4.0** — commercial use is fine), ~3.02B rows / ~4T-token EN pool, per-row fasttext score column (blind-buildable). Gates: ≥ 0.022 (L1, 45B) / ≥ 0.019 (L2, 140B) / ≥ 0.017 (L3, 300B); exact quantiles measured in pass 1 (probe P9). The DCLM paper's own recipe keeps the top ~10% by the OH-2.5+ELI5 classifier — these thresholds are consistent with that practice. Cross-source URL dedup vs web_quality is deferred to v4.5 (§7).
 - **FineWeb-2** (`HuggingFaceFW/fineweb-2`, 20TB pool, 5B docs, **1,320 parquet-available language configs live-measured**; ODC-BY) — **268B at L3** (tier-1 240 + tier-2 28):
   - **tier-1** — the 9 card-verified canary languages (arb, zho, fra, hin, rus, swh, tel, tha, tur): per-language gate on the shipped `language_score` column against **each language's own tuned LID threshold** — extracted from the FineWeb-2 repo's per-language configs (`build/lang_table.json`, 1,929 GlotLID codes); score lands mid-band
   - **tier-2** — ~1,300 remaining pairs: same per-language real thresholds; proportional budgets, floors ~15M/pair
