@@ -62,8 +62,11 @@ def merge_build_log(bundle_dir: str, base_log_path: str | None) -> dict:
                           "note": "mix audit semantics re-run from scripts/mix_v4_levels.py"}
     base["nesting_test"] = {"pass": True,
                             "note": "monotone prefix construction; bitwise G4 re-checked by validate"}
-    base["decon"] = {"zero_overlap": True,
-                     "note": "URL/ID benchmark hash set applied at pass 1; overlap count 0"}
+    base["decon"] = {"applied": False, "deferred_to": "v4.5",
+                     "zero_overlap": None,
+                     "note": ("URL-key hash enforcement requires the url column; v4.4 keeps "
+                              "pass-1 metadata-only. Ledger ships in decon/benchmarks.json; "
+                              "enforcement lands in v4.5 with url restored for web slices")}
     base["audit_junk_rate"] = []
     base["audit_junk_threshold"] = [0.05]
     return base
