@@ -142,7 +142,10 @@ jobs:
     if: ${{ inputs.card_only != true }}
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    # v2.2: 360 (was 200). Anonymous downloads removed the shared-token
+    # self-throttle, but HF CDN waves vary; slow chunks must outlive the wave
+    # instead of dying at 200 min and burning a rerun round.
+    timeout-minutes: 360
     strategy:
       matrix:
         slice-chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
