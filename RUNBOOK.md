@@ -18,9 +18,9 @@ Manual option (what the launcher automates):
 
 1. Create a public GitHub repo with the package contents (registry.json, loader.py, build/, scripts, decon/, docs, assets/) and copy `build/workflows/*.yml` to `.github/workflows/`.
 2. Add repo secret `HF_TOKEN` (write scope on the target dataset repo).
-3. **Nothing.** Since the 2026-12-27 license decision there are no gated sources and no manual acceptance steps — every source is public and ODC-BY/CC-BY. The build's first job (`card-publish` → `gatecheck.py`) verifies token identity and that ALL sources are reachable and ungated in minute 3 and fails loud if the registry drifted — it never burns 6-8h of compute on a doomed run.
+3. **Nothing.** Since the 2026-12-27 license decision there are no gated sources and no manual acceptance steps — every source is public and ODC-BY/CC-BY. The build's first job (`card-publish` → `gatecheck.py`) verifies token identity and that ALL sources are reachable and ungated in minute 3 and fails loud if the registry drifted — it never burns hours of compute on a doomed run.
 4. Actions → `pointermix (one-click build)` → Run workflow → fill in the target dataset repo basename (the namespace is auto-resolved from `HF_TOKEN`, so `IO-AIR/PointerMix` lands under whoever owns the token (gatecheck resolves the namespace from HF_TOKEN; live 2026-12-27: token owner = IO-AIR, GitHub login = vidsix)) and tag (`v4.4`).
-5. The dataset card goes live on HF within ~3 minutes (card-publish job: skeleton + registry + docs + assets + `BUILD_STATUS.md`); come back in ~6–8 h: gates must show ALL PASS, approve the `publish-gate` environment, and the pointer bundle is pushed to the same repo and `BUILD_STATUS.md` flips to COMPLETE.
+5. The dataset card goes live on HF within ~3 minutes (card-publish job: skeleton + registry + docs + assets + `BUILD_STATUS.md`); come back in ~2–4 h: gates must show ALL PASS, approve the `publish-gate` environment, and the pointer bundle is pushed to the same repo and `BUILD_STATUS.md` flips to COMPLETE.
 
 ## 0. Build repo layout
 
@@ -67,29 +67,31 @@ zstandard, huggingface_hub>=0.26, requests
 Run `probe.py --sample-paths policy/sample_paths.json --manifest pass0_manifest.json --out build_log_probe.json`: it discovers each source's shard tree LIVE (HfApi repo listing first — authoritative; datasets-server `/parquet` fallback — note its conversion is partial for large repos, live-verified for DCLM), reads footers over HTTP range requests, runs probes P1–P13, and writes the shard manifest that feeds the pass-1 chunk plan. P13 enumerates propella annotation languages + join counts; P12 measures stack-v3 pop-tier pools during pass 1. Outcomes:
 
 - Expected → record in `build_log.json`.
-- Fallback → policy auto-downgrades (e.g., P10 finepdfs scores missing → tier-2 langs join tier-3 uniform sampling; P9 dclm quantiles off → re-derive thresholds as measured quantiles; P12 pop-tier short → stars ladder 200→100/25→15/5→2 + nemotron prefix backfill; P13 language gaps → tier-1b universal gates). **Never abort the run**; downgrade is recorded per slice.
+- Fallback → policy auto-downgrades (e.g., P10 finepdfs scores missing → tier-2 langs join tier-3 deterministic sampling; P9 dclm quantiles off → re-derive thresholds as measured quantiles; P12 pop-tier short → stars ladder 200→100/25→15/5→2 + nemotron prefix backfill; P13 language gaps → lang_table default threshold 0.3). **Never abort the run**; downgrade is recorded per slice.
 - Hard abort ONLY on schema-hash mismatch vs `registry.json` revision pin (means the source moved — re-pin).
 
-## 5. Phase B — pass 1 metadata scan (job matrix, ~6–8h total)
+## 5. Phase B — pass 1 metadata scan (job matrix, ~1–3h total at slim bandwidth)
 
 Chunking table (chunks sized to finish ≪ 6h; matrix cap 256 respected):
 
-| slice | projected columns (content NEVER read) | chunks | est. streamed |
+| slice | projected columns (content NEVER read; v2.1-slim = policy-consumed only) | chunks | est. streamed |
 |---|---|---|---|
-| web_quality | int_score, score, length, url | ~30 | ~0.10TB |
-| web_diversity / dclm | fasttext score, url (10 global shards) | ~10 | ~0.08TB |
-| web_diversity / fineweb-2 | propella join, minhash_cluster_size, lang conf, length | ~60 | ~0.30TB |
-| web_diversity / finewiki | propella join / native gates | ~5 | ~0.02TB |
-| code / stack-v3 | `github_metadata.*`, `num_files`, `files[].language/size_bytes/license_type/is_vendor` (leaf projection) | ~60 | ~1.20TB |
-| code / stack-edu | float score, length | ~5 | ~0.01TB |
-| code / nemotron-code-v3 | size, license, hash columns | ~10 | ~0.05TB |
-| pdfs | fw_edu_scores, url, language (finepdfs-edu + finepdfs full) | ~20 | ~0.07TB |
-| math (all five sources) | config-level selection + score cols; `megamath-web/` dir listing | ~15 | ~0.10TB |
-| synth_reasoning | `metadata.category`, uuid, length (Specialized-v1) | ~5 | ~0.01TB |
+| web_quality | int_score, token_count, language_score | ~30 | ~0.01TB |
+| web_diversity / dclm | fasttext score (10 global shards) | ~10 | ~0.01TB |
+| web_diversity / fineweb-2 | language, language_score, minhash_cluster_size | ~60 | ~0.04TB |
+| web_diversity / finewiki | language | ~5 | ~0.01TB |
+| code / stack-v3 | `github_metadata`, `num_files` | ~60 | ~0.08TB |
+| code / stack-edu | float score | ~5 | ~0.01TB |
+| code / nemotron-code-v3 | repo, language | ~10 | ~0.01TB |
+| pdfs | fw_edu_scores, language, token_count (finepdfs-edu + finepdfs full) | ~20 | ~0.04TB |
+| math (all five sources) | int_score/score/config band routing | ~15 | ~0.03TB |
+| synth_reasoning | metadata.category (Specialized-v1) | ~5 | ~0.01TB |
+
+Total ≈ **0.25 TB** (v2.1-slim; ~80% below the v4.3 fat projection) — measured live: a 77-shard FineWeb-Edu chunk fetched 1,193 MB vs 9,092 MB on the fat path (87% cut), chunks complete in ~30 min even through an HF throttle wave.
 
 Notes:
-- propella-annotations is downloaded once (~GBs) and used as the join table for web_diversity and pdfs; P13 derives the tier-1 language set from it.
-- Stack-v3 projection can halve to ~0.6TB by scanning only pop-tier repos first (stars ≥ 5) — enable `POP_ONLY=true` if the full run threatens the time budget.
+- Per-language quality gates ship in `build/lang_table.json` (1,929 real tuned LID thresholds extracted from the FineWeb-2 repo configs); emit joins them per row against the `language_score` column. The propella per-document join is deferred to v4.5 (5.9B-row corpus; cross-source URL dedup rides with it).
+- Stack-v3 pop gating runs in emit (stars ladder); `POP_ONLY=true` halves streamed bytes for stack-v3 scan chunks.
 - P12 outputs: repo count + token bytes per pop tier (stars≥200 / ≥25 / ≥5), pinned in `build_log.json`; the emit step applies the fallback ladder only if a tier is short.
 - Artifacts: `pass1/<slice>/<chunk>.parquet` via `actions/upload-artifact` (NOT `actions/cache` — its 10GB repo limit is a real constraint; artifacts have no such cap for public repos; set retention 90 days).
 
@@ -170,10 +172,11 @@ Maintenance workflow `build/workflows/card_fix.yml` (active copy:
 | pop-tier pool short (P12) | stars ladder 200→100 / 25→15 / 5→2; nemotron-code prefix backfill; last resort stack-v3-full (PII pass required) |
 | dclm score quantiles off spec | P9 fallback: thresholds = measured quantiles; or swap the EN diversity floor to the FineWeb-Edu 3–4 band (same pool, ODC-BY) |
 | finepdfs full lacks fw_edu_scores | P10 fallback: tier-2 languages join tier-3 uniform-25% sampling |
-| propella language gaps (P13) | tier-1b universal gates for unannotated majors (cap 30B); tier sets always measured |
+| propella language gaps (P13) | per-language lang_table thresholds carry every language (default 0.3); tier sets always measured |
+| propella join deferred (v4.4) | native per-language LID gates; per-document 18-property join lands in v4.5 |
 | 6h job cap hit | chunk smaller (all chunks sized at ≤ 4h by default) |
 | artifact expiry (90d) | publish bundle immediately after G1–G9; bundle is the durable artifact |
-| propella join misses (P8 < 99%) | normalization pass; still-missing tier-1 rows use the universal gate |
+| lang_table misses a language (rare) | default threshold 0.3; tiers measured at build time |
 | a CC-BY source's license terms change (P11 re-confirm) | swap the affected subset per its documented fallback ladder (all selected subsets have defined, license-clean fallbacks) |
 
 ## 11. Cost & time summary
@@ -184,7 +187,7 @@ Maintenance workflow `build/workflows/card_fix.yml` (active copy:
 | pass 1 | ~220 chunk-jobs × ≤ 4h, ~1.95TB streamed (~1.1TB with POP_ONLY) |
 | pass 2 | 6 jobs × minutes |
 | pass 3 | ~30 jobs × minutes (~50–80k HEAD requests) |
-| wall clock | **~6–8 hours end to end** |
+| wall clock | **~2–4 hours end to end** (slim pass-1; measured live 2026-12-28) |
 | cost | **$0** (public repo) |
 | hosted footprint | **~2.5GB** on HF public (free) |
 | trainer-side rehydration | ~12TB raw / ~3.6TB zstd read from pointed row-groups only (L3) |
