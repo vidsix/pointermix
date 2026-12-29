@@ -553,8 +553,11 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
             tbl = pf.read(columns=avail)
             if pop_only and projection == "stack-v3":
                 import pyarrow.compute as pc
-                stars = tbl.column("github_metadata").field("stars") \
-                    if "github_metadata" in tbl.column_names else None
+                gm = tbl.column("github_metadata")
+                stars = None
+                if "github_metadata" in tbl.column_names and pa.types.is_struct(gm.type) \
+                        and any(f.name == "stars" for f in gm.type):
+                    stars = pc.struct_field(gm.combine_chunks(), "stars")
                 if stars is not None:
                     tbl = tbl.filter(pc.greater(pc.fill_null(stars, 0), 5))
             n_rows += tbl.num_rows
@@ -564,7 +567,7 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
                   f"t={time.time() - t0:6.1f}s", file=sys.stderr, flush=True)
         finally:
             f.close()
-    out = pa.concat_tables(tables) if len(tables) > 1 else tables[0]
+    out = _concat_canonical(tables)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     pq.write_table(out, out_path)
     sc_path = out_path.replace(".parquet", "_shards.json")
@@ -575,6 +578,55 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
           f"({len(shard_paths)} shards, {n_rows:,} rows)", file=sys.stderr)
     return {"out": out_path, "rows": int(n_rows), "projection": projection,
             "sidecar": sc_path}
+
+
+def _canon_column(col, ref_type):
+    """Cast one column to the reference type, tolerating the cross-shard diffs
+    seen in the wild (2026-12-29, run #14): dictionary<string> vs plain string,
+    large_string vs string, int32 vs int64, and list<element: T> vs
+    list<item: T> (child-field-name diff from different parquet writers)."""
+    import pyarrow.compute as pc
+    if col.type == ref_type:
+        return col
+    try:
+        return pc.cast(col, ref_type)
+    except (pa.ArrowInvalid, pa.ArrowNotImplementedError, ValueError):
+        pass
+    src, dst = col.type, ref_type
+    if pa.types.is_list(src) and pa.types.is_list(dst) and col.null_count == 0:
+        arr = col.combine_chunks() if isinstance(col, pa.ChunkedArray) else col
+        flat = arr.flatten()
+        vals = pc.cast(flat, dst.value_type) if flat.type != dst.value_type else flat
+        return pa.ListArray.from_arrays(arr.offsets, vals, type=dst)
+    arr = col.combine_chunks() if isinstance(col, pa.ChunkedArray) else col
+    return pa.array(arr.to_pylist(), type=ref_type)
+
+
+def _concat_canonical(tables):
+    """Concat shard tables, canonicalizing each to the FIRST shard's schema.
+
+    fineweb-2 and finepdfs shards come from per-language files written by
+    different writers: the same projected column can be string in one shard
+    and dictionary<string> in the next, or list<element: double> vs
+    list<item: double>. Plain pa.concat_tables dies with ArrowInvalid at the
+    first differing shard (37 chunks lost in run #14: 3 fineweb_2 + 14
+    finepdfs + 20 stack-v3, the latter a ChunkedArray.field bug)."""
+    if len(tables) == 1:
+        return tables[0]
+    ref = tables[0].schema
+    out = []
+    for t in tables:
+        if t.schema == ref:
+            out.append(t)
+            continue
+        cols = {}
+        for f in ref:
+            if f.name in t.column_names:
+                cols[f.name] = _canon_column(t.column(f.name), f.type)
+            else:
+                cols[f.name] = pa.nulls(t.num_rows, f.type)
+        out.append(pa.table(cols, schema=ref))
+    return pa.concat_tables(out)
 
 
 SMOKE_REPOS = [
