@@ -74,12 +74,17 @@ CHUNK_BYTES = 40 * 1024**3 // 10   # ~40 min of streaming per chunk by default
 MAX_MATRIX_JOBS = 240              # GitHub Actions caps job matrices at 256 -> keep headroom
 
 _COALESCE_GAP = 256 * 1024          # merge prefetched ranges separated by <= 256 KiB
-_FETCH_WORKERS = 8                  # concurrent range GETs during prefetch (8: gentle
-                                    # on HF request throttling; 16 burst-caused a
-                                    # ~10-min 429 storm per job at fleet cold-start)
-_PACE_MIN = 0.03                   # min seconds between GET launches per job (33/s;
-                                    # 0.05 verified zero-429-failures live 2026-12-27,
-                                    # 0.03 shaves a third off shard wall time)
+_FETCH_WORKERS = 56                 # concurrent range GETs during prefetch. v2.2-slim2
+                                    # (2026-12-29): fineweb-2 shards interleave the text
+                                    # column between ~500-row row groups, so every shard
+                                    # costs ~12k range GETs regardless of projection.
+                                    # At 8 workers that is ~30 min/shard and the big
+                                    # language chunks hit the 6h GitHub job cap (run #12:
+                                    # 16 chunks cancelled). Anonymous per-IP buckets +
+                                    # Retry-After backoff absorb the higher fan-out.
+_PACE_MIN = 0.015                  # min seconds between GET launches per job (66/s cap;
+                                    # above the 56-worker steady rate so pacing never binds
+                                    # and the old 33/s ceiling stops capping big shards)
 _RETRIES = 15                      # wide curve: ride out runner-side 429 storms
 _RETRY_CAP = 120.0                 # max per-try wait (seconds)
 _JITTER_MAX = 40.0                 # job-start stagger: de-synchronize the fleet
