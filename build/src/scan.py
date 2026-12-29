@@ -454,7 +454,15 @@ def _slug(repo: str) -> str:
 
 
 def _column_ranges(md, avail: set[str]) -> list[tuple[int, int]]:
-    """Byte ranges of every column chunk whose top-level field is projected."""
+    """Byte ranges of every column chunk whose top-level field is projected.
+
+    v2.1-slim3 (2026-12-29): file_offset is NOT trusted. Many writers leave it
+    at 0 (or stale), and min(file_offset, page offsets) then yields start=0 —
+    the prefetch pulled ~8 MB of TEXT from the file head per shard while every
+    real projected page fell through to a serialized lazy GET (fineweb-2: ~12k
+    lazy GETs/shard, ~30 min/shard, 16 chunks dead at the 6h job cap in run
+    #12/#13). Only page offsets (absolute, spec-reliable) are used; a chunk
+    with no page offsets is skipped (empty chunk)."""
     ranges = []
     for rg in range(md.num_row_groups):
         rg_md = md.row_group(rg)
@@ -463,14 +471,12 @@ def _column_ranges(md, avail: set[str]) -> list[tuple[int, int]]:
             root = col.path_in_schema.split(".")[0]
             if root not in avail:
                 continue
-            offs = [col.file_offset]
-            if col.dictionary_page_offset is not None:
-                offs.append(col.dictionary_page_offset)
-            if col.data_page_offset is not None:
-                offs.append(col.data_page_offset)
-            start = min(o for o in offs if o is not None)
-            end = max(start, col.file_offset) + col.total_compressed_size
-            ranges.append((start, end))
+            offs = [o for o in (col.dictionary_page_offset, col.data_page_offset)
+                    if o is not None]
+            if not offs:
+                continue
+            start = min(offs)
+            ranges.append((start, start + col.total_compressed_size))
     return ranges
 
 
@@ -599,7 +605,13 @@ def smoke() -> int:
                     print(f"SMOKE {repo}: NO PARQUET FILES FOUND", file=sys.stderr)
                     failures += 1
                     continue
-                shard = sorted(files)[0]
+                cand = sorted(files)[:50]
+                try:
+                    info = api.get_paths_info(repo_id=repo, paths=cand, repo_type="dataset")
+                    shard = max(zip(cand, [(i.size or 0) for i in info]),
+                                key=lambda t: t[1])[0]
+                except Exception:
+                    shard = cand[0]
                 url = _shard_url(repo, shard)
             t0 = time.time()
             f = HTTPRangeFile(url)
