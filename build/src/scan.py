@@ -146,6 +146,8 @@ class HTTPRangeFile:
         self.gets = 0
         self.bytes_fetched = 0
         self._spans: list[tuple[int, int]] = []   # sorted, disjoint, covered spans
+        self.lazy = 0                            # reads served by a lazy GET (prefetch miss)
+        self.lazy_samples: list[tuple[int, int]] = []   # first misses, for IO diagnostics
         self._lock = threading.Lock()
         self._closed = False
         self._pos = 0
@@ -219,6 +221,9 @@ class HTTPRangeFile:
         if start >= end:
             return b""
         if not _covered(self._spans, start, end):
+            self.lazy += 1
+            if len(self.lazy_samples) < 24:
+                self.lazy_samples.append((start, end))
             self._fetch(start, end)
         return os.pread(self._fd, end - start, start)
 
@@ -549,7 +554,7 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
             n_rows += tbl.num_rows
             tables.append(tbl)
             print(f"  shard {p.split('/')[-1][:60]:60s} rows={md.num_rows:>9,} "
-                  f"GETs={f.gets:>4} MB={f.bytes_fetched / 1e6:7.1f} "
+                  f"GETs={f.gets:>5} (lazy {f.lazy:>5}) MB={f.bytes_fetched / 1e6:7.1f} "
                   f"t={time.time() - t0:6.1f}s", file=sys.stderr, flush=True)
         finally:
             f.close()
@@ -606,6 +611,8 @@ def smoke() -> int:
             tbl = pf.read(columns=avail)
             rows = tbl.num_rows
             f.close()
+            print(f"SMOKE MISS {repo}: lazy={f.lazy} of GETs={f.gets} "
+                  f"samples={f.lazy_samples[:8]}", file=sys.stderr, flush=True)
             print(f"SMOKE OK {repo}: shard={shard.split('/')[-1][:48]} rows={rows:,} "
                   f"cols={avail} GETs={f.gets} MB={f.bytes_fetched / 1e6:.1f} "
                   f"t={time.time() - t0:.1f}s", file=sys.stderr, flush=True)
