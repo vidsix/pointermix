@@ -55,12 +55,12 @@
   }
  },
  "pointer_schema": {
-  "layout": "pointermix/{registry.json,slices/<slice>/{shards.parquet,keep.roaring,weights.u8.zst,scores.u8.zst},decon/,policy/,build_log.json}",
+  "layout": "pointermix/{registry.json,slices/<slice>/{shards.parquet,keep.roaring,weights.u8.shards,scores.u8.shards},decon/,policy/,build_log.json}",
   "pointer_definition": "pointer = (slice_id, shard_idx, row_idx); slice-constant metadata (repo, revision, license, gates) lives in registry.json; nothing in this dataset contains text",
   "shards.parquet": "one row per source shard: file path relative to source repo, n_rows, row-group offset table, xxhash64, byte size",
-  "keep.roaring": "roaring bitmap of kept row indices (the L3 keep-set = maximal level)",
-  "weights.u8.zst": "uint8 L3 sampling/rehydration weight per kept row, factor x10 (1.6 -> 16); clamp to 1.0 for L1/L2 views",
-  "scores.u8.zst": "uint8 native quality score subset per kept row (drives level views and trainer-side anneal/entropy ranking)",
+  "keep.roaring": "PMXK container of one roaring bitmap PER SHARD with LOCAL kept row indices (the L3 keep-set = maximal level); a pointer's slice-global row_idx = cumulative n_rows of the shard in shards.parquet order + local index. Per-shard bitmaps keep the index 32-bit although a slice pool (FineWeb-2: 20 TB / 9,577 shards) exceeds 2^32 rows",
+  "weights.u8.shards": "PMXW container: one zstd uint8 blob per shard, aligned to that shard's keep bitmap order; L3 sampling/rehydration weight per kept row, factor x10 (1.6 -> 16); clamp to 1.0 for L1/L2 views; omitted when every weight is 10",
+  "scores.u8.shards": "PMXS container: one zstd uint8 blob per shard, aligned to that shard's keep bitmap order; native quality score per kept row (drives level views and trainer-side anneal/entropy ranking); omitted when every score is 0",
   "integrity": "per-row blake3 DROPPED in v4: HF publishes a per-file SHA256 for every source parquet (authoritative, free); pass-3 verifies existence + footer row counts; loader spot-audits resolved rows against the file hash",
   "flat_export": "a flat (level, source_id, row_index, weight) parquet can be derived from the bitmaps with scripts/export_flat.py for users who prefer the flat schema; not shipped by default",
   "bundle_size_gb": 2.5,
