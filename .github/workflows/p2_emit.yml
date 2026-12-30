@@ -1,6 +1,10 @@
 name: p2-emit
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Source run id whose pass1-* artifacts to emit from (e.g. a one-click build run)'
+        required: true
   workflow_run:
     workflows: ['p1-scan']
     types: [completed]
@@ -21,16 +25,17 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r build/src/requirements.txt
-      - uses: actions/download-artifact@v4
-        if: ${{ github.event_name == 'workflow_run' }}
-        with:
-          pattern: 'pass1-*'
-          merge-multiple: true
-          path: pass1/
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Emit pointers (bitmaps, weights, scores, manifests)
-        run: python build/src/emit.py --slice "${{ matrix.slice }}" --pass1 pass1/ --out bundle/slices/
+      - name: Reclaim runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+      - name: "Emit pointers (streams this slice's pass1-* artifacts from the source run, download -> consume -> delete)"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python build/src/emit.py --slice "${{ matrix.slice }}" --stream \
+            --run-id "${{ inputs.run_id || github.event.workflow_run.id }}" --out bundle/slices/
       - uses: actions/upload-artifact@v4
         with:
           name: 'bundle-${{ matrix.slice }}'
