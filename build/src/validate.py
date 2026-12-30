@@ -6,8 +6,11 @@ import json
 import os
 import sys
 
+import numpy as np
 import pyarrow.parquet as pq
-from pyroaring import BitMap
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from loader import read_keep_container  # noqa: E402  (the shipped reader — same contract)
 
 LEVELS = {"L1": 500, "L2": 1500, "L3": 3000}
 DECON_SUITE = ["MMLU", "MMLU-Pro", "GSM8K", "MATH", "AIME", "AGIEval", "GPQA", "HumanEval",
@@ -37,11 +40,21 @@ def check_gates(bundle_dir: str) -> dict:
     for s in reg["slices"]:
         d = f"{bundle_dir}/slices/{s['id']}"
         shards = pq.read_table(f"{d}/shards.parquet").to_pylist()
-        bm = BitMap.deserialize(open(f"{d}/keep.roaring", "rb").read())
-        total = sum(sh["n_rows"] for sh in shards)
-        if not all(i < total for i in bm):
+        # v2 keep container: one LOCAL-index roaring bitmap per shard. G3 = every kept
+        # local index is inside its own shard; G9 = uniqueness, structural for roaring
+        # bitmaps (a set) — re-verified by a count check against stats.json.
+        bms = read_keep_container(f"{d}/keep.roaring")
+        if len(bms) != len(shards):
             g3 = False
-        if len(bm) != len(set(bm)):           # roaring guarantees; belt-and-braces for G9
+        kept_total = 0
+        for sh, bm in zip(shards, bms):         # O(shard): ascending local indices => set
+            arr = np.asarray(bm.to_array(), dtype=np.int64)
+            kept_total += len(arr)
+            if len(arr) != len(bm) or (len(arr) and arr[-1] >= int(sh["n_rows"])):
+                g3 = False
+            if len(arr) and bool(np.any(np.diff(arr) <= 0)):
+                g9 = False
+        if kept_total != json.load(open(f"{d}/stats.json"))["kept_rows"]:
             g9 = False
     results["G3"], results["G9"] = g3, g9
     results["G4"] = log.get("nesting_test", {}).get("pass", False)
