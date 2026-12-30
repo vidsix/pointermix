@@ -83,9 +83,9 @@ Every serious pretraining run in 2026 assembles the same way: start from a handf
 
 PointerMix does that work **once, deterministically, and without moving any text**. The dataset ships:
 
-- `keep.roaring` — the exact row indices to keep in every source shard (the filter decisions, frozen);
-- `scores.u8.zst` — the native quality score of every kept row (drives level views and trainer-side anneal/entropy ranking);
-- `weights.u8.zst` — the sampling/upweight factor for L3 (FineWeb-2-style rehydration, capped ×1.6);
+- `keep.roaring` — the exact row indices to keep in every source shard (one roaring bitmap per shard, local indices; the filter decisions, frozen);
+- `scores.u8.shards` — the native quality score of every kept row, one zstd u8 blob per shard (drives level views and trainer-side anneal/entropy ranking);
+- `weights.u8.shards` — the sampling/upweight factor for L3 (FineWeb-2-style rehydration, capped ×1.6), one zstd u8 blob per shard;
 - `shards.parquet` — shard manifests (paths, row-group maps, byte sizes) so a trainer reads **only the pointed row-groups**: ~12 TB raw / ~3.6 TB zstd for L3 instead of the full ~30 TB pool.
 
 ![You ship 2.5 GB, not 30 TB](assets/storage.png)
@@ -251,9 +251,9 @@ pointermix/
 ├── registry.json                  # machine-readable spec (this card's source of truth)
 ├── slices/<slice>/
 │   ├── shards.parquet             # shard path, n_rows, row-group map, xxhash64, bytes
-│   ├── keep.roaring               # keep-bitmap of row indices (the pointers)
-│   ├── weights.u8.zst             # L3 weight per kept row (factor x10), only where baked weights exist
-│   └── scores.u8.zst              # native score subset, only where native scores exist
+│   ├── keep.roaring               # per-shard LOCAL row-index bitmaps (the pointers; PMXK container)
+│   ├── weights.u8.shards          # L3 weight per kept row (factor x10), per-shard u8 blobs, only where baked weights exist
+│   └── scores.u8.shards           # native score subset, per-shard u8 blobs, only where native scores exist
 ├── decon/                         # 2026 benchmark ledger (hash enforcement ships in v4.5)
 ├── policy/                        # filter predicates as code
 ├── loader.py                      # reference loader (realize L1/L2/L3 + rehydrate)
