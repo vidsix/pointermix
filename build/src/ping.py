@@ -14,26 +14,38 @@ import argparse
 import glob
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 import pyarrow.parquet as pq
 
 from footer import footer_info
 
 
-def ping_slice(slice_dir: str, registry: dict) -> dict:
+PING_WORKERS = int(os.environ.get("PING_WORKERS", "16"))
+
+
+def _ping_one(s: dict) -> tuple[str | None, str | None]:
+    try:
+        info = footer_info(s["source"], s["shard_path"])
+        if info["n_rows"] != s["n_rows"]:
+            raise ValueError(f"row count drift {info['n_rows']} != {s['n_rows']}")
+        return None, None
+    except Exception as e:  # noqa: BLE001 — any failure counts against G8
+        return s["shard_path"], str(e)
+
+
+def ping_slice(slice_dir: str, registry: dict, workers: int | None = None) -> dict:
+    """HEAD-equivalent footer check on every pointed shard, concurrently: the real
+    manifests carry ~31.5k shards (FineWeb-2 alone 9,577); sequential pings would
+    take hours and the job has a 6h cap."""
     shards = pq.read_table(f"{slice_dir}/shards.parquet").to_pylist()
-    ok = fail = 0
     errors = []
-    for s in shards:
-        repo = s["source"]
-        try:
-            info = footer_info(repo, s["shard_path"])
-            if info["n_rows"] != s["n_rows"]:
-                raise ValueError(f"row count drift {info['n_rows']} != {s['n_rows']}")
-            ok += 1
-        except Exception as e:  # noqa: BLE001 — any failure counts against G8
-            fail += 1
-            errors.append({"shard": s["shard_path"], "error": str(e)})
+    with ThreadPoolExecutor(max_workers=workers or PING_WORKERS) as ex:
+        for shard, err in ex.map(_ping_one, shards, chunksize=8):
+            if shard is not None:
+                errors.append({"shard": shard, "error": err})
+    fail = len(errors)
+    ok = len(shards) - fail
     return {"slice": slice_dir, "ok": ok, "fail": fail,
             "pass_rate": ok / max(ok + fail, 1), "errors": errors[:10]}
 
