@@ -14,15 +14,31 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from loader import PointerMix  # noqa: E402
 
 
-def export_flat(bundle: str, level: str, out_path: str) -> None:
+def export_flat(bundle: str, level: str, out_path: str, batch_rows: int = 200_000) -> None:
+    """Stream the level's pointers (via loader.iter_level, O(shard) memory) into a flat
+    parquet, so billion-row keep-sets export without materializing Pointer lists."""
     pm = PointerMix(bundle)
-    view = pm.realize(level)
-    rows = [{"level": level, "slice": sid, "source": p.source, "shard_idx": p.shard_idx,
-             "row_idx": p.row_idx, "score": p.score, "weight": p.weight}
-            for sid, ptrs in view.items() for p in ptrs]
-    t = pa.table({k: [r[k] for r in rows] for k in rows[0]})
-    pq.write_table(t, out_path)
-    print(f"wrote {len(rows):,} flat pointers -> {out_path}")
+    writer, n = None, 0
+    buf = {k: [] for k in ("level", "slice", "source", "shard_idx", "row_idx", "score", "weight")}
+    for sid in (s["id"] for s in pm.registry["slices"]):
+        for p in pm.iter_level(level, sid):
+            buf["level"].append(level); buf["slice"].append(sid); buf["source"].append(p.source)
+            buf["shard_idx"].append(p.shard_idx); buf["row_idx"].append(p.row_idx)
+            buf["score"].append(p.score); buf["weight"].append(p.weight)
+            if len(buf["level"]) >= batch_rows:
+                t = pa.table(buf)
+                writer = writer or pq.ParquetWriter(out_path, t.schema)
+                writer.write_table(t)
+                n += len(buf["level"])
+                buf = {k: [] for k in buf}
+    if buf["level"]:
+        t = pa.table(buf)
+        writer = writer or pq.ParquetWriter(out_path, t.schema)
+        writer.write_table(t)
+        n += len(buf["level"])
+    if writer:
+        writer.close()
+    print(f"wrote {n:,} flat pointers -> {out_path}")
 
 
 if __name__ == "__main__":
