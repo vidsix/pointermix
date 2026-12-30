@@ -19,6 +19,12 @@ CFG = {
     "pool_w": 10,           # 1.0 x10 - 3-bands, OWM, megamath-web
 }
 
+# Whole-source constant outcomes emit.py consumes straight from the sidecar. MegaMath
+# and OpenWebMath shards carry NONE of the projected score columns (run #15 pass-1
+# chunks for them came out column-less), so every row takes the pool branch with the
+# missing-score default (score None -> 3*51 = 153, weight 1.0). Verified == apply().
+CONSTANT_KINDS = {"megamath": (True, 153, 10), "owm": (True, 153, 10)}
+
 
 def apply(row, cfg):
     src = row.get("__source_kind", "finemath3")
