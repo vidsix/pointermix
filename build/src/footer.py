@@ -8,18 +8,30 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 
 import fsspec
 import pyarrow.parquet as pq
 
 
-def footer_info(repo: str, path: str) -> dict:
+def footer_info(repo: str, path: str, retries: int = 6) -> dict:
     """Schema names, n_rows, per-row-group sizes, byte size — metadata only.
 
     Accepts a repo-relative path (resolved against hf://datasets/<repo>) or a full
-    https URL (datasets-server parquet URLs). Never reads data pages.
+    https URL (datasets-server parquet URLs). Never reads data pages. HF rate-limit
+    (429) / transient errors are retried with backoff — pass 3 pings ~31.5k shards.
     """
     url = path if path.startswith("http") else f"hf://datasets/{repo}/{path}"
+    for attempt in range(retries):
+        try:
+            return _footer_info(url, path)
+        except Exception as e:  # noqa: BLE001 — retried; the caller counts failures
+            if attempt == retries - 1 or "404" in str(e) or "Not Found" in str(e):
+                raise
+            time.sleep(min(60, 3 * 2 ** attempt))
+
+
+def _footer_info(url: str, path: str) -> dict:
     with fsspec.open(url, "rb") as f:
         size = f.size()
         pf = pq.ParquetFile(f)
