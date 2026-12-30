@@ -14,6 +14,35 @@ CFG = {
     "ladder": {"stars_L3": 5, "stars_L2": 25, "stars_L1": 200},   # P12 override point
 }
 
+# Whole-source constant outcomes (emit.py consumes only the sidecar for these; the
+# per-row ladder below would return exactly this for every row of that source kind).
+CONSTANT_KINDS = {"nemotron-code": (True, 0, 10)}   # documented row-order prefix source, unscored
+
+
+SHAPE_COLUMNS = {"github_metadata", "num_files", "license_type", "is_vendor", "is_fork", "stars",
+                "__repo_bytes"}      # repo-shape inputs: absent on stack-edu (per-file) rows
+
+
+def apply_batch(tbl, cfg):
+    """Vectorized twin for the stack-edu shape ONLY (score column, no repo-shape columns):
+    keep if score >= stack_edu_min_L3; u8 = int(score*51); weight 14 if >= anchor else 10.
+    Any other shape raises NotImplementedError and emit.py falls back to apply() per row.
+    Verified against apply() by build/scripts/test_policy_vector.py."""
+    import numpy as np
+    import pyarrow.compute as pc
+    # emit null-fills missing policy columns, so "present" means at least one valid value
+    present = {c for c in tbl.column_names if c in SHAPE_COLUMNS
+               and pc.any(pc.is_valid(tbl.column(c))).as_py()}
+    if present or "score" not in tbl.column_names:
+        raise NotImplementedError(f"code.apply_batch covers the stack-edu score-only shape only (has {sorted(present)})")
+    col = tbl.column("score")
+    sc = np.asarray(pc.fill_null(col, -1.0)).astype(np.float64)
+    valid = np.asarray(pc.is_valid(col)).astype(bool)
+    keep = valid & (sc >= cfg["stack_edu_min_L3"])
+    scores = np.clip(np.minimum(np.trunc(sc * 51), 255), 0, 255).astype(np.uint8)
+    weights = np.where(valid & (sc >= cfg["stack_edu_anchor"]), cfg["stack_edu_weight_hi"], 10).astype(np.uint8)
+    return keep, scores, weights
+
 
 def _stars_u8(stars, cfg):
     import math
