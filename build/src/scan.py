@@ -44,6 +44,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
@@ -550,7 +551,8 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
                                                 for i in range(md.num_row_groups)],
                             "bytes": f._size})
             f.prefetch(_column_ranges(md, set(avail)))
-            tbl = pf.read(columns=avail)
+            tbl = pf.read(columns=avail) if avail else pa.table(
+                {"_rows": pa.array(np.zeros(md.num_rows, dtype=np.uint8))})   # row-count carrier
             if pop_only and projection == "stack-v3":
                 import pyarrow.compute as pc
                 gm = tbl.column("github_metadata")
