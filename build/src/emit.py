@@ -486,6 +486,13 @@ def _process_chunk(side: dict, table_path: str, pol, slice_id: str, sink: SliceS
     assert _slug(side["source"]) in os.path.basename(table_path), \
         f"{table_path}: sidecar source {side['source']} does not match the file name"
     n_rows_total = sum(s["n_rows"] for s in side["shards"])
+    flagged = [s["shard_path"] for s in side["shards"] if s.get("pop_filtered")]
+    if flagged:
+        # POP_ONLY stack-v3 chunks drop stars<5 rows at scan time; the survivors' source
+        # ordinals are gone, so no pointer built from them could be correct. Rescan with
+        # POP_ONLY=false (the policy applies the same stars>=5 ladder at emit time).
+        raise ValueError(f"{table_path}: {len(flagged)} POP_ONLY-filtered shards (e.g. {flagged[0]}) "
+                         "cannot emit pointers (source row ordinals lost); rescan with POP_ONLY=false")
     const = _constant_outcome(pol, side["source"])
     if const is not None:
         # whole-source constant outcome: only the sidecar's footer row counts matter;
