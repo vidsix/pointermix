@@ -546,13 +546,13 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
             pf = pq.ParquetFile(f)
             avail = [c for c in cols if c in pf.schema_arrow.names]
             md = pf.metadata
-            sidecar.append({"shard_path": p, "n_rows": md.num_rows,
-                            "row_group_sizes": [md.row_group(i).num_rows
-                                                for i in range(md.num_row_groups)],
-                            "bytes": f._size})
             f.prefetch(_column_ranges(md, set(avail)))
             tbl = pf.read(columns=avail) if avail else pa.table(
                 {"_rows": pa.array(np.zeros(md.num_rows, dtype=np.uint8))})   # row-count carrier
+            entry = {"shard_path": p, "n_rows": md.num_rows,
+                     "row_group_sizes": [md.row_group(i).num_rows
+                                         for i in range(md.num_row_groups)],
+                     "bytes": f._size}
             if pop_only and projection == "stack-v3":
                 import pyarrow.compute as pc
                 gm = tbl.column("github_metadata")
@@ -562,6 +562,16 @@ def scan_chunk(source_repo: str, shard_paths: list[str], projection: str,
                     stars = pc.struct_field(gm.combine_chunks(), "stars")
                 if stars is not None:
                     tbl = tbl.filter(pc.greater(pc.fill_null(stars, 0), 5))
+                # POP_ONLY drops rows BEFORE the chunk parquet is written: the surviving rows'
+                # source ordinals are lost, so such a chunk can never emit pointers. The sidecar
+                # records the POST-filter count (parquet == sidecar) and flags the chunk; emit.py
+                # refuses flagged chunks loudly instead of building wrong pointers (run #16
+                # emit(code) died on 'parquet rows 164002 != sidecar 8774539').
+                if tbl.num_rows != md.num_rows:
+                    entry["pop_filtered"] = True
+                    entry["source_n_rows"] = md.num_rows
+                    entry["n_rows"] = tbl.num_rows
+            sidecar.append(entry)
             n_rows += tbl.num_rows
             tables.append(tbl)
             print(f"  shard {p.split('/')[-1][:60]:60s} rows={md.num_rows:>9,} "
