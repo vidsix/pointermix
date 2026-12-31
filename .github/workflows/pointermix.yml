@@ -16,6 +16,10 @@ on:
         type: boolean
         required: false
         default: false
+      prev_run:
+        description: 'Previous run id whose pass1-* artifacts to reuse (integrity-checked byte-identical chunks; anything else is re-scanned). Empty = scan everything.'
+        required: false
+        default: ''
 concurrency:
   group: pointermix-build
   cancel-in-progress: false
@@ -154,7 +158,12 @@ jobs:
       fail-fast: false
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      POP_ONLY: 'true'
+      # POP_ONLY must stay false: it filtered stack-v3 rows at scan time (stars >= 5) while the
+      # sidecar kept the unfiltered counts, and the survivors' source row ordinals were lost —
+      # run #16's emit (code) died on 'parquet rows 164002 != sidecar 8774539'. The code policy
+      # applies the same stars ladder at emit time, so the kept set is identical either way.
+      POP_ONLY: 'false'
+      PMX_PREV_RUN: ${{ inputs.prev_run }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -167,7 +176,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r build/src/requirements.txt
+      - name: Reuse pass-1 artifact from a previous run (integrity-checked; any problem -> re-scan)
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build/scripts/reuse_pass1.py --prev-run "$PMX_PREV_RUN" --chunk "${{ matrix.slice-chunk }}" --out pass1/
       - name: Pass 1 - metadata column projection (content NEVER read)
+        if: steps.reuse.outputs.hit != '1'
         run: |
           python build/src/scan.py --slice-chunk "${{ matrix.slice-chunk }}" \
             --plan-file pass1_plan.json --out pass1/
