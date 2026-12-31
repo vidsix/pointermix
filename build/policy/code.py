@@ -23,25 +23,88 @@ SHAPE_COLUMNS = {"github_metadata", "num_files", "license_type", "is_vendor", "i
                 "__repo_bytes"}      # repo-shape inputs: absent on stack-edu (per-file) rows
 
 
-def apply_batch(tbl, cfg):
-    """Vectorized twin for the stack-edu shape ONLY (score column, no repo-shape columns):
-    keep if score >= stack_edu_min_L3; u8 = int(score*51); weight 14 if >= anchor else 10.
-    Any other shape raises NotImplementedError and emit.py falls back to apply() per row.
-    Verified against apply() by build/scripts/test_policy_vector.py."""
+def _stack_v3_batch(tbl, cfg, present):
+    """Vectorized twin of apply()'s stack-v3 ladder (repo-shape rows; score column all-null):
+    drop forks / vendors / out-of-range file counts / oversize repos, keep stars >= stars_L3;
+    u8 = _stars_u8(stars); weight 16/13/10 on the stars ladder.
+    Column semantics mirror apply(): null num_files skips the file-count gate, null stars -> 0,
+    struct-null github_metadata -> all fields None."""
     import numpy as np
+    import pyarrow as pa
+    import pyarrow.compute as pc
+
+    def col(name):
+        return tbl.column(name) if name in tbl.column_names else None
+
+    def struct_field(name, field):
+        c = col(name)
+        if c is None:
+            return None
+        arr = c.combine_chunks() if isinstance(c, pa.ChunkedArray) else c
+        if not pa.types.is_struct(arr.type) or not any(f.name == field for f in arr.type):
+            return None
+        return pc.struct_field(arr, field)
+
+    stars_arr = struct_field("github_metadata", "stars")
+    stars = np.asarray(pc.cast(pc.fill_null(stars_arr, 0), pa.int64()), dtype=np.int64) \
+        if stars_arr is not None else np.zeros(tbl.num_rows, dtype=np.int64)
+    fork_arr = struct_field("github_metadata", "is_fork")
+    is_fork = np.asarray(pc.fill_null(fork_arr, False)).astype(bool) if fork_arr is not None \
+        else np.zeros(tbl.num_rows, dtype=bool)
+    if "is_fork" in present:                             # flat fallback column (never projected today)
+        is_fork = is_fork | np.asarray(pc.fill_null(col("is_fork"), False)).astype(bool)
+    nf_arr = col("num_files")
+    if nf_arr is not None and pc.any(pc.is_valid(nf_arr)).as_py():
+        nf_valid = np.asarray(pc.is_valid(nf_arr)).astype(bool)
+        nf = np.asarray(pc.cast(pc.fill_null(nf_arr, 0), pa.int64()), dtype=np.int64)
+    else:                                   # absent / all-null: file-count gate skipped (apply(): has_files False)
+        nf_valid = np.zeros(tbl.num_rows, dtype=bool)
+        nf = np.zeros(tbl.num_rows, dtype=np.int64)
+    files_bad = nf_valid & ((nf < cfg["min_files"]) | (nf > cfg["max_files"]))
+    drop = is_fork | files_bad
+    if "is_vendor" in present:
+        drop = drop | np.asarray(pc.fill_null(col("is_vendor"), False)).astype(bool)
+    if "__repo_bytes" in present:
+        drop = drop | (np.asarray(pc.fill_null(col("__repo_bytes"), 0)) > cfg["max_repo_bytes"])
+    if "license_type" in present:
+        raise NotImplementedError("code.apply_batch does not vectorize license_type lists (emit falls back)")
+    keep = (~drop) & (stars >= cfg["ladder"]["stars_L3"])
+    scores = np.clip(np.rint(42.5 * np.log10(stars.astype(np.float64) + 1.0)), 0, 255).astype(np.uint8)
+    weights = np.select([stars >= cfg["ladder"]["stars_L1"], stars >= cfg["ladder"]["stars_L2"]],
+                        [cfg["stars_weight_hi"], cfg["stars_weight_mid"]], 10).astype(np.uint8)
+    return keep, scores, weights
+
+
+def apply_batch(tbl, cfg):
+    """Vectorized twin for the two real chunk shapes:
+      * stack-edu (score column, no repo-shape columns): keep if score >= stack_edu_min_L3;
+        u8 = int(score*51); weight 14 if >= anchor else 10.
+      * stack-v3 (github_metadata{stars,is_fork} + num_files, score column all-null): the
+        apply() pop ladder exactly (172.8M repo rows must fit the 6h emit cap).
+    Any other (mixed / unexpected) shape raises NotImplementedError and emit.py falls back to
+    apply() per row. Verified against apply() by build/scripts/test_policy_vector.py."""
+    import numpy as np
+    import pyarrow as pa
     import pyarrow.compute as pc
     # emit null-fills missing policy columns, so "present" means at least one valid value
     present = {c for c in tbl.column_names if c in SHAPE_COLUMNS
                and pc.any(pc.is_valid(tbl.column(c))).as_py()}
-    if present or "score" not in tbl.column_names:
-        raise NotImplementedError(f"code.apply_batch covers the stack-edu score-only shape only (has {sorted(present)})")
-    col = tbl.column("score")
-    sc = np.asarray(pc.fill_null(col, -1.0)).astype(np.float64)
-    valid = np.asarray(pc.is_valid(col)).astype(bool)
-    keep = valid & (sc >= cfg["stack_edu_min_L3"])
-    scores = np.clip(np.minimum(np.trunc(sc * 51), 255), 0, 255).astype(np.uint8)
-    weights = np.where(valid & (sc >= cfg["stack_edu_anchor"]), cfg["stack_edu_weight_hi"], 10).astype(np.uint8)
-    return keep, scores, weights
+    score_ok = "score" in tbl.column_names and pc.any(pc.is_valid(tbl.column("score"))).as_py()
+    if score_ok and not present:
+        col = tbl.column("score")
+        sc = np.asarray(pc.fill_null(col, -1.0)).astype(np.float64)
+        valid = np.asarray(pc.is_valid(col)).astype(bool)
+        keep = valid & (sc >= cfg["stack_edu_min_L3"])
+        scores = np.clip(np.minimum(np.trunc(sc * 51), 255), 0, 255).astype(np.uint8)
+        weights = np.where(valid & (sc >= cfg["stack_edu_anchor"]), cfg["stack_edu_weight_hi"], 10).astype(np.uint8)
+        return keep, scores, weights
+    if not score_ok and {"github_metadata", "num_files"} <= set(tbl.column_names):
+        try:
+            return _stack_v3_batch(tbl, cfg, present)
+        except pa.ArrowException as e:          # unknown column type -> emit's per-row fallback
+            raise NotImplementedError(f"code.apply_batch: stack-v3 shape not vectorizable ({e})") from e
+    raise NotImplementedError(f"code.apply_batch covers the stack-edu score-only and stack-v3 "
+                              f"repo-shape forms only (has {sorted(present)}, score={score_ok})")
 
 
 def _stars_u8(stars, cfg):
