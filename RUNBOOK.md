@@ -91,7 +91,7 @@ Total ≈ **0.25 TB** (v2.1-slim; ~80% below the v4.3 fat projection) — measur
 
 Notes:
 - Per-language quality gates ship in `build/lang_table.json` (1,929 real tuned LID thresholds extracted from the FineWeb-2 repo configs); emit joins them per row against the `language_score` column. The propella per-document join is deferred to v4.5 (5.9B-row corpus; cross-source URL dedup rides with it).
-- Stack-v3 pop gating runs in emit (stars ladder); `POP_ONLY=true` halves streamed bytes for stack-v3 scan chunks.
+- Stack-v3 pop gating runs ONLY in emit (stars ladder). `POP_ONLY` must stay false: a scan-time stars filter drops rows before the chunk parquet is written, the survivors' source row ordinals are lost, and no pointer built from such a chunk can be correct (run #16: sidecar kept unfiltered counts, emit (code) died on `parquet rows 164002 != sidecar 8774539`). scan.py now records post-filter counts + a `pop_filtered` flag and emit.py refuses flagged chunks.
 - P12 outputs: repo count + token bytes per pop tier (stars≥200 / ≥25 / ≥5), pinned in `build_log.json`; the emit step applies the fallback ladder only if a tier is short.
 - Artifacts: `pass1/<slice>/<chunk>.parquet` via `actions/upload-artifact` (NOT `actions/cache` — its 10GB repo limit is a real constraint; artifacts have no such cap for public repos; set retention 90 days).
 
@@ -184,7 +184,7 @@ Maintenance workflow `build/workflows/card_fix.yml` (active copy:
 | item | value |
 |---|---|
 | pass 0 | 1 job × ~20 min |
-| pass 1 | ~220 chunk-jobs × ≤ 4h, ~1.95TB streamed (~1.1TB with POP_ONLY) |
+| pass 1 | ~220 chunk-jobs × ≤ 4h, ~1.95TB streamed (a re-run with `prev_run` reuses integrity-checked chunks from that run and re-scans only the rest) |
 | pass 2 | 6 jobs × minutes |
 | pass 3 | ~30 jobs × minutes (~50–80k HEAD requests) |
 | wall clock | **~2–4 hours end to end** (slim pass-1; measured live 2026-12-28) |
