@@ -184,13 +184,44 @@ def main():
     check("code.apply_batch accepts the stack-edu score-only shape", shape_ok)
     if shape_ok:
         compare("code/stack-edu apply_batch==apply", pol, "HuggingFaceTB/stack-edu", "code", se)
-    stacked = se.append_column("num_files", pa.array([3] * N, type=pa.int64()))
+
+    # ------------------------------------------- code: stack-v3 repo shape (172.8M rows)
+    # github_metadata struct with stars/is_fork (+ nulls, struct nulls) and num_files boundaries;
+    # score column absent (null-filled by emit) -> the apply() stars ladder.
+    gm_type = pa.struct([pa.field("stars", pa.int64()), pa.field("is_fork", pa.bool_()),
+                         pa.field("owner", pa.string())])
+    sv = pa.table({
+        "github_metadata": pa.array([pick(rng, [None, {"stars": st, "is_fork": fk, "owner": "o"}])
+                                    for st, fk in zip([pick(rng, [None, 0, 4, 5, 24, 25, 199, 200, 201, 1000, 10**6])
+                                                      for _ in range(N)],
+                                                     [pick(rng, [None, True, False]) for _ in range(N)])],
+                                   type=gm_type),
+        "num_files": pa.array([pick(rng, [None, 2, 3, 9999, 10000, 10001, 0, -1]) for _ in range(N)],
+                              type=pa.int64()),
+    })
     try:
-        pol.apply_batch(emit._null_fill(stacked, pol), pol.CFG)
+        pol.apply_batch(emit._null_fill(sv, pol), pol.CFG)
+        sv_ok = True
+    except NotImplementedError:
+        sv_ok = False
+    check("code.apply_batch accepts the stack-v3 repo-shape", sv_ok)
+    if sv_ok:
+        compare("code/stack-v3 apply_batch==apply", pol, "HuggingFaceCode/stack-v3-train", "code", sv)
+    # struct without the stars field (older shard schema): stars -> 0 -> every row drops, like apply()
+    sv_nostars = pa.table({"github_metadata": pa.array([{"is_fork": False} for _ in range(200)],
+                                                      type=pa.struct([pa.field("is_fork", pa.bool_())]))})
+    try:
+        k_ns, _, _ = pol.apply_batch(emit._null_fill(sv_nostars, pol), pol.CFG)
+        check("code.apply_batch stack-v3 without stars drops all (== apply)", not bool(np.asarray(k_ns).any()))
+    except NotImplementedError:
+        check("code.apply_batch stack-v3 without stars drops all (== apply)", False, "NotImplementedError")
+    mixed = sv.append_column("score", pa.array([4.0] * N, type=pa.float64()))
+    try:
+        pol.apply_batch(emit._null_fill(mixed, pol), pol.CFG)
         refused = False
     except NotImplementedError:
         refused = True
-    check("code.apply_batch refuses repo-shape rows (emit falls back to apply)", refused)
+    check("code.apply_batch refuses mixed score+repo-shape rows (emit falls back to apply)", refused)
 
     # -------------------------------- CONSTANT_KINDS == per-row apply on a bare row
     for pol, source, slice_id in ((policy.math, "IFM/MegaMath", "math"), (policy.math, "open-web-math/open-web-math", "math"),
