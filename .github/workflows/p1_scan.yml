@@ -44,7 +44,9 @@ jobs:
       fail-fast: false
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      POP_ONLY: 'true'
+      # Must stay false (see pointermix.yml): POP_ONLY-filtered stack-v3 chunks lose the
+      # survivors' source row ordinals and are refused by emit.py.
+      POP_ONLY: 'false'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
